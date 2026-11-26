@@ -92,42 +92,87 @@ const idHref = getRoutePath(currentRoute, 'id');
     </div>
   </div>
 
-  <div class="nav-mobile" data-mobile-menu aria-hidden="true">
-    <div class="container nav-mobile-inner">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class:list={['nav-mobile-link', { 'is-active': isNavActive(item.key) }]}
-          aria-current={isNavActive(item.key) ? 'page' : undefined}
-          data-mobile-link
-        >
-          {item.label}
-        </a>
-      ))}
-      <a
-        href={resumeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="nav-mobile-cv"
+  <div class="nav-drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+
+  <aside class="nav-drawer" data-mobile-menu aria-hidden="true" aria-label="Mobile Navigation Drawer">
+    <div class="nav-drawer-header">
+      <span class="nav-drawer-title">{identity.shortName}</span>
+      <button
+        type="button"
+        class="nav-drawer-close"
+        aria-label="Close menu"
+        data-drawer-close
       >
-        <FileText size={15} stroke-width={1.7} />
-        <span>{content.hero.ctaResume}</span>
-      </a>
+        <X size={20} stroke-width={1.7} />
+      </button>
     </div>
-  </div>
+
+    <div class="nav-drawer-inner">
+      <nav class="nav-drawer-links" aria-label="Mobile navigation">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav-drawer-link', { 'is-active': isNavActive(item.key) }]}
+            aria-current={isNavActive(item.key) ? 'page' : undefined}
+            data-mobile-link
+          >
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <div class="nav-drawer-footer">
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-drawer-cv"
+        >
+          <FileText size={16} stroke-width={1.7} />
+          <span>{content.hero.ctaResume}</span>
+        </a>
+
+        <div class="nav-drawer-lang">
+          <span class="nav-drawer-lang-label">{content.nav.langSwitchAria}:</span>
+          <div class="lang-switch">
+            <a
+              href={enHref}
+              class:list={['lang-link', { 'is-current': locale === 'en' }]}
+              aria-current={locale === 'en' ? 'page' : undefined}
+              data-lang-choice="en"
+            >
+              EN
+            </a>
+            <a
+              href={idHref}
+              class:list={['lang-link', { 'is-current': locale === 'id' }]}
+              aria-current={locale === 'id' ? 'page' : undefined}
+              data-lang-choice="id"
+            >
+              ID
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
 </header>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const drawer = document.querySelector<HTMLElement>('[data-mobile-menu]');
+  const backdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
   const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
 
   const setOpen = (open: boolean) => {
-    if (!toggle || !mobileMenu) return;
+    if (!toggle || !drawer) return;
     toggle.setAttribute('aria-expanded', String(open));
-    mobileMenu.setAttribute('aria-hidden', String(!open));
+    drawer.setAttribute('aria-hidden', String(!open));
     toggle.classList.toggle('is-open', open);
-    mobileMenu.classList.toggle('is-open', open);
+    drawer.classList.toggle('is-open', open);
+    backdrop?.classList.toggle('is-open', open);
+    document.body.classList.toggle('drawer-open', open);
   };
 
   toggle?.addEventListener('click', () => {
@@ -135,8 +180,17 @@ const idHref = getRoutePath(currentRoute, 'id');
     setOpen(!isOpen);
   });
 
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  backdrop?.addEventListener('click', () => setOpen(false));
+
   mobileLinks.forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
   });
 
   const langLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
@@ -312,17 +366,33 @@ const idHref = getRoutePath(currentRoute, 'id');
     display: none;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
     color: var(--forest);
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-subtle);
     background-color: var(--bg-surface);
-    transition: background-color var(--transition-fast);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      transform var(--transition-fast);
   }
 
   .menu-toggle:hover {
     background-color: var(--forest-soft);
+    border-color: var(--forest);
+  }
+
+  .menu-toggle .icon-open,
+  .menu-toggle .icon-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    line-height: 0;
   }
 
   .menu-toggle .icon-close {
@@ -334,61 +404,172 @@ const idHref = getRoutePath(currentRoute, 'id');
   }
 
   .menu-toggle.is-open .icon-close {
-    display: inline-flex;
+    display: flex;
   }
 
-  .nav-mobile {
-    display: none;
-    overflow: hidden;
-    max-height: 0;
+  /* Backdrop Overlay */
+  .nav-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(18, 38, 28, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     opacity: 0;
-    background-color: var(--bg-ivory);
-    border-bottom: 1px solid var(--border-subtle);
+    visibility: hidden;
     transition:
-      max-height var(--transition-base),
-      opacity var(--transition-fast);
+      opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 998;
   }
 
-  .nav-mobile.is-open {
-    max-height: 400px;
+  .nav-drawer-backdrop.is-open {
     opacity: 1;
+    visibility: visible;
   }
 
-  .nav-mobile-inner {
+  /* Full Drawer Slide Right-to-Left */
+  .nav-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(88vw, 360px);
+    height: 100dvh;
+    background-color: var(--bg-ivory);
+    box-shadow: -10px 0 35px -10px rgba(18, 38, 28, 0.28);
     display: flex;
     flex-direction: column;
-    padding-top: 0.5rem;
-    padding-bottom: 1.5rem;
+    z-index: 999;
+    transform: translate3d(100%, 0, 0);
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    border-left: 1px solid var(--border-subtle);
   }
 
-  .nav-mobile-link {
-    padding: 0.85rem 0;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
+  .nav-drawer.is-open {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .nav-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem 1.4rem;
     border-bottom: 1px solid var(--border-subtle);
-    transition: color var(--transition-fast), padding-left var(--transition-fast);
   }
 
-  .nav-mobile-link.is-active,
-  .nav-mobile-link:hover {
+  .nav-drawer-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -0.01em;
+  }
+
+  .nav-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    line-height: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .nav-drawer-close:hover {
+    background-color: var(--forest-soft);
+    color: var(--forest);
+  }
+
+  .nav-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 1.2rem 1.4rem 2rem;
+    overflow-y: auto;
+  }
+
+  .nav-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav-drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    border-radius: var(--radius-sm);
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      padding-left var(--transition-fast);
+  }
+
+  .nav-drawer-link:hover {
+    color: var(--forest);
+    background-color: var(--forest-soft);
+    padding-left: 1.1rem;
+  }
+
+  .nav-drawer-link.is-active {
     color: var(--forest);
     font-weight: 600;
-    padding-left: 0.35rem;
+    background-color: var(--forest-soft);
   }
 
-  .nav-mobile-cv {
-    margin-top: 1rem;
+  .nav-drawer-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .nav-drawer-cv {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.78rem 1.2rem;
+    gap: 0.55rem;
+    padding: 0.82rem 1.25rem;
     background-color: var(--forest);
     color: var(--ink-on-forest);
     border-radius: var(--radius-pill);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 600;
+    transition:
+      background-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .nav-drawer-cv:hover {
+    background-color: var(--forest-deep);
+    transform: translateY(-1px);
+  }
+
+  .nav-drawer-lang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .nav-drawer-lang-label {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
   }
 
   @media (max-width: 860px) {
@@ -399,10 +580,6 @@ const idHref = getRoutePath(currentRoute, 'id');
 
     .menu-toggle {
       display: inline-flex;
-    }
-
-    .nav-mobile {
-      display: block;
     }
   }
 </style>
