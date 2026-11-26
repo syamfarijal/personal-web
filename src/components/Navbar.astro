@@ -165,6 +165,23 @@ const idHref = getRoutePath(currentRoute, 'id');
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
   const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
 
+  // Teleport drawer and backdrop to document.body so sticky header transforms don't trap them
+  if (drawer && drawer.parentElement !== document.body) {
+    document.body.appendChild(drawer);
+  }
+  if (backdrop && backdrop.parentElement !== document.body) {
+    document.body.appendChild(backdrop);
+  }
+
+  let scrollPosition = 0;
+
+  const preventTouch = (e: TouchEvent) => {
+    // Prevent scrolling page behind drawer
+    if (!drawer?.contains(e.target as Node)) {
+      e.preventDefault();
+    }
+  };
+
   const setOpen = (open: boolean) => {
     if (!toggle || !drawer) return;
     toggle.setAttribute('aria-expanded', String(open));
@@ -172,7 +189,26 @@ const idHref = getRoutePath(currentRoute, 'id');
     toggle.classList.toggle('is-open', open);
     drawer.classList.toggle('is-open', open);
     backdrop?.classList.toggle('is-open', open);
-    document.body.classList.toggle('drawer-open', open);
+
+    if (open) {
+      scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollPosition}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('touchmove', preventTouch, { passive: false });
+    } else {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, scrollPosition);
+      document.removeEventListener('touchmove', preventTouch);
+    }
   };
 
   toggle?.addEventListener('click', () => {
