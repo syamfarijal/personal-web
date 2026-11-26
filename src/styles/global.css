@@ -96,8 +96,8 @@ html {
 }
 
 ::selection {
-  background-color: rgba(22, 51, 38, 0.16);
-  color: var(--forest);
+  background-color: #121417;
+  color: #ffffff;
 }
 
 body {

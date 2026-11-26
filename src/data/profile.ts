@@ -256,9 +256,9 @@ export const identity = {
     en: '/documents/cv-syam-complete.pdf',
     id: '/documents/cv-syam-complete-id.pdf',
   },
-  locationShort: 'Cikeas Udik, Gunung Putri, Kab. Bogor',
-  locationFull: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor, Jawa Barat',
-  preferredLocations: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
+  locationShort: 'Bogor, West Java, Indonesia',
+  locationFull: 'Gunung Putri, Bogor, West Java 16966, Indonesia',
+  preferredLocations: ['Greater Jakarta (Jabodetabek)', 'Surabaya', 'Sidoarjo', 'Remote'],
   ogImage: '/images/hospitality-hero.jpg',
 };
 
@@ -348,11 +348,11 @@ export const profiles: Record<Locale, ProfileContent> = {
       ],
       locationCard: {
         kicker: 'Base & Mobility',
-        currentLabel: 'Currently based in',
-        currentValue: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor',
-        preferredLabel: 'Most comfortable working in',
-        preferredAreas: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
-        openNote: 'Also open to opportunities in other locations, with a long-term goal of working in Japan.',
+        currentLabel: 'Current Base',
+        currentValue: 'Gunung Putri, Bogor, Indonesia',
+        preferredLabel: 'Preferred Work Locations',
+        preferredAreas: ['Jabodetabek (Jakarta/Bogor)', 'Surabaya', 'Sidoarjo', 'Remote'],
+        openNote: 'Open to on-site, hybrid, or relocation opportunities across Indonesia and abroad.',
       },
       goals: [
         {
@@ -721,7 +721,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       copyAria: 'Copy email address',
       whatsappLabel: 'WhatsApp',
       resumeLabel: 'Download CV (ATS)',
-      location: 'Based in Kab. Bogor · Comfortable in Bogor, Jakarta, Surabaya, Sidoarjo & open to other locations',
+      location: 'Based in Bogor · Open to Jabodetabek, Surabaya, Sidoarjo, Remote & Relocation',
       responseTime: 'Usually responds within 24 hours',
       footerNote: 'Crafted calmly with Astro.',
       backToTop: 'Back to top',
@@ -830,12 +830,12 @@ export const profiles: Record<Locale, ProfileContent> = {
         'Saya membawa ketenangan dan ketelitian yang sama untuk pekerjaan digital maupun pekerjaan sehari-hari—mulai dari sanitasi data dan optimasi perangkat keras komputer hingga menjaga kebersihan dan kenyamanan lingkungan kerja.',
       ],
       locationCard: {
-        kicker: 'Domisili & Mobilitas',
-        currentLabel: 'Berdomisili saat ini di',
-        currentValue: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor',
-        preferredLabel: 'Area kerja utama yang nyaman',
-        preferredAreas: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
-        openNote: 'Terbuka juga untuk penempatan di lokasi lain, dengan tujuan jangka panjang berkarier di Jepang.',
+        kicker: 'Domisili & Mobilitas Kerja',
+        currentLabel: 'Domisili Saat Ini',
+        currentValue: 'Gunung Putri, Bogor, Jawa Barat',
+        preferredLabel: 'Wilayah Penempatan Pilihan',
+        preferredAreas: ['Jabodetabek (Jakarta/Bogor)', 'Surabaya', 'Sidoarjo', 'Remote'],
+        openNote: 'Siap bekerja on-site, hybrid, remote, maupun relokasi kerja sesuai kebutuhan posisi.',
       },
       goals: [
         {
@@ -1204,7 +1204,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       copyAria: 'Salin alamat email',
       whatsappLabel: 'WhatsApp',
       resumeLabel: 'Unduh CV (ATS)',
-      location: 'Domisili Kab. Bogor · Nyaman di Bogor, Jakarta, Surabaya, Sidoarjo & terbuka lokasi lain',
+      location: 'Domisili Bogor · Siap penempatan Jabodetabek, Surabaya, Sidoarjo, Remote & Relokasi',
       responseTime: 'Biasanya merespons dalam 24 jam',
       footerNote: 'Dibangun dengan tenang menggunakan Astro.',
       backToTop: 'Kembali ke atas',
