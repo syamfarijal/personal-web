@@ -1,33 +1,632 @@
 ---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Compass,
+  ShieldCheck,
+  Languages,
+  FileSpreadsheet,
+  PenTool,
+  Laptop,
+  Home,
+  FileText,
+} from 'lucide-astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Hero from './Hero.astro';
-import About from './About.astro';
-import Works from './Works.astro';
-import Education from './Education.astro';
-import Experience from './Experience.astro';
-import Skills from './Skills.astro';
-import Personal from './Personal.astro';
 import Footer from './Footer.astro';
-import type { Locale } from '../data/profile';
+import { getProfile, identity, type Locale } from '../data/profile';
+import { getAbsoluteUrl, getRoutePath, SITE_URL } from '../data/seo';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const content = getProfile(locale);
+const { homeSections, about, works, skills } = content;
+const featuredProject = works.items[0];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `${identity.shortName} Portfolio`,
+    url: SITE_URL,
+    inLanguage: locale === 'id' ? 'id-ID' : 'en-US',
+    description: content.metaDescription,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: identity.fullName,
+    alternateName: [identity.shortName, identity.nickname],
+    url: getAbsoluteUrl(getRoutePath('home', locale)),
+    email: `mailto:${identity.email}`,
+    telephone: identity.phoneRaw,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Cikeas Udik, Kec. Gn. Putri',
+      addressLocality: 'Kabupaten Bogor',
+      addressRegion: 'Jawa Barat',
+      addressCountry: 'ID',
+    },
+    jobTitle:
+      locale === 'id'
+        ? 'Hospitality, Desain Grafis & Pengembang Aplikasi'
+        : 'Hospitality Operations, Graphic Designer & App Developer',
+    knowsAbout: [
+      'Hospitality Operations',
+      'Graphic Design',
+      'Web Development',
+      'Desktop Applications',
+      'Administration',
+      'Point of Sales (POS)',
+      'Japanese Language',
+    ],
+    alumniOf: [
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Institut Teknologi Insan Cendekia Mandiri Sidoarjo',
+      },
+      {
+        '@type': 'EducationalOrganization',
+        name: 'SMK Pawiyatan Surabaya',
+      },
+    ],
+  },
+];
 ---
 
-<Layout locale={locale}>
-  <Navbar locale={locale} />
-  <main>
+<Layout locale={locale} routeKey="home" jsonLd={jsonLd}>
+  <Navbar locale={locale} currentRoute="home" />
+
+  <main id="main-content">
     <Hero locale={locale} />
-    <About locale={locale} />
-    <Works locale={locale} />
-    <Education locale={locale} />
-    <Experience locale={locale} />
-    <Skills locale={locale} />
-    <Personal locale={locale} />
+
+    <!-- Bento Highlights -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <p class="section-kicker">{homeSections.bentoKicker}</p>
+            <h2 class="section-heading">{homeSections.bentoHeading}</h2>
+          </div>
+          <a href={getRoutePath('about', locale)} class="editorial-link">
+            <span>{content.nav.about}</span>
+            <ArrowRight size={16} stroke-width={1.75} />
+          </a>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Provenance Dark Feature Card -->
+          <article class="bento-card bento-dark" data-reveal style="--reveal-delay: 60ms">
+            <div class="bento-top">
+              <span class="bento-kicker-light">{about.provenance.kicker}</span>
+              <ShieldCheck size={18} stroke-width={1.6} />
+            </div>
+            <blockquote class="bento-quote">{about.provenance.quote}</blockquote>
+            <p class="bento-body-light">{about.provenance.lead}</p>
+          </article>
+
+          <!-- Current Focus -->
+          <article class="bento-card surface-card" data-reveal style="--reveal-delay: 120ms">
+            <div class="bento-top">
+              <span class="bento-kicker">{about.goals[0].label}</span>
+              <Compass size={18} stroke-width={1.6} class="bento-icon" />
+            </div>
+            <h3 class="bento-title">{about.goals[0].title}</h3>
+            <p class="bento-body">{about.goals[0].description}</p>
+          </article>
+
+          <!-- Japan Readiness -->
+          <article class="bento-card surface-card" data-reveal style="--reveal-delay: 180ms">
+            <div class="bento-top">
+              <span class="bento-kicker">{about.goals[1].label}</span>
+              <span class="jp-badge">{about.japanFocus.targetBadge}</span>
+            </div>
+            <div class="jp-title-group">
+              <h3 class="bento-title">{about.goals[1].title}</h3>
+              {about.goals[1].jpNote && <span class="jp-note">{about.goals[1].jpNote}</span>}
+            </div>
+            <p class="bento-body">{about.goals[1].description}</p>
+            <div class="jp-footer">
+              <Languages size={15} stroke-width={1.7} />
+              <span>Hiragana · Katakana · JLPT N4</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Case Study Spotlight -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <p class="section-kicker">{homeSections.spotlightKicker}</p>
+            <h2 class="section-heading">{homeSections.spotlightHeading}</h2>
+          </div>
+          <a href={getRoutePath('work', locale)} class="editorial-link">
+            <span>{homeSections.spotlightAllWork}</span>
+            <ArrowRight size={16} stroke-width={1.75} />
+          </a>
+        </div>
+
+        <article class="spotlight-card surface-card" data-reveal style="--reveal-delay: 80ms">
+          <div class="spotlight-visual">
+            <div class="window-chrome">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+              <span class="window-label">Roomio — Tauri v2 + SQLite</span>
+            </div>
+            <a href={getRoutePath('roomio', locale)} class="spotlight-img-link" aria-label={featuredProject.title}>
+              <img
+                src={featuredProject.coverImage}
+                alt={featuredProject.coverAlt}
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
+
+          <div class="spotlight-body">
+            <div class="spotlight-meta">
+              <span class="meta-cat">{featuredProject.category}</span>
+              <span class="meta-year">{featuredProject.year}</span>
+            </div>
+            <h3 class="spotlight-title">{featuredProject.shortTitle}</h3>
+            <p class="spotlight-summary">{featuredProject.summary}</p>
+            <p class="spotlight-impact">{featuredProject.impact}</p>
+
+            <div class="spotlight-tags">
+              {featuredProject.tags.slice(0, 5).map((tag) => (
+                <span class="tag-pill">{tag}</span>
+              ))}
+            </div>
+
+            <div class="spotlight-actions">
+              <a href={getRoutePath('roomio', locale)} class="btn-primary">
+                <span>{homeSections.spotlightCta}</span>
+                <ArrowUpRight size={16} stroke-width={1.8} />
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Disciplines Snapshot -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <p class="section-kicker">{homeSections.capabilitiesKicker}</p>
+            <h2 class="section-heading">{homeSections.capabilitiesHeading}</h2>
+          </div>
+          <a href={`${getRoutePath('about', locale)}#skills`} class="editorial-link">
+            <span>{homeSections.capabilitiesCta}</span>
+            <ArrowRight size={16} stroke-width={1.75} />
+          </a>
+        </div>
+
+        <div class="pillars-grid">
+          {skills.categories.map((cat, idx) => (
+            <article class="pillar-card surface-card" data-reveal style={`--reveal-delay: ${idx * 70}ms`}>
+              <span class="pillar-icon" aria-hidden="true">
+                {cat.icon === 'spreadsheet' && <FileSpreadsheet size={18} stroke-width={1.65} />}
+                {cat.icon === 'pen' && <PenTool size={18} stroke-width={1.65} />}
+                {cat.icon === 'laptop' && <Laptop size={18} stroke-width={1.65} />}
+                {cat.icon === 'home' && <Home size={18} stroke-width={1.65} />}
+              </span>
+              <h3 class="pillar-title">{cat.title}</h3>
+              <p class="pillar-sub">{cat.subtitle}</p>
+              <div class="pillar-tags">
+                {cat.items.slice(0, 4).map((item) => (
+                  <span class="pillar-chip">{item}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <div class="cta-banner-copy">
+            <p class="section-kicker">{homeSections.ctaBannerKicker}</p>
+            <h2 class="cta-banner-heading">{homeSections.ctaBannerHeading}</h2>
+            <p class="cta-banner-desc">{homeSections.ctaBannerDesc}</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href={getRoutePath('contact', locale)} class="btn-primary">
+              <span>{homeSections.ctaBannerPrimary}</span>
+              <ArrowRight size={16} stroke-width={1.8} />
+            </a>
+            <a
+              href={identity.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost"
+            >
+              <FileText size={15} stroke-width={1.7} />
+              <span>{homeSections.ctaBannerSecondary}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
   <Footer locale={locale} />
 </Layout>
+
+<style>
+  .section-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-head-row .section-heading {
+    margin-bottom: 0;
+  }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .bento-card {
+    padding: clamp(1.5rem, 2.8vw, 2rem);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .bento-dark {
+    background-color: var(--bg-forest);
+    color: var(--ink-on-forest);
+    border: 1px solid var(--bg-forest-elevated);
+    box-shadow: var(--shadow-float);
+  }
+
+  .bento-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .bento-kicker,
+  .bento-kicker-light {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .bento-kicker {
+    color: var(--brass);
+  }
+
+  .bento-kicker-light {
+    color: var(--brass-light);
+  }
+
+  .bento-icon {
+    color: var(--forest);
+    opacity: 0.85;
+  }
+
+  .bento-quote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-style: italic;
+    line-height: 1.42;
+    color: var(--ink-on-forest);
+  }
+
+  .bento-body-light {
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--ink-on-forest-muted);
+    margin-top: auto;
+  }
+
+  .bento-title {
+    font-size: 1.45rem;
+    line-height: 1.24;
+    color: var(--ink-primary);
+  }
+
+  .bento-body {
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--ink-secondary);
+  }
+
+  .jp-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--forest);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-strong);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .jp-title-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .jp-note {
+    font-family: var(--font-jp);
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .jp-footer {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--forest);
+  }
+
+  /* Spotlight Card */
+  .spotlight-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .spotlight-visual {
+    background-color: #101713;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .window-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.72rem 1rem;
+    background-color: #16201a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .dot-r { background-color: #e06c75; }
+  .dot-y { background-color: #e5c07b; }
+  .dot-g { background-color: #98c379; }
+
+  .window-label {
+    margin-left: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .spotlight-img-link {
+    display: block;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .spotlight-img-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .spotlight-card:hover .spotlight-img-link img {
+    transform: scale(1.025);
+  }
+
+  .spotlight-body {
+    padding: clamp(1.75rem, 3.2vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spotlight-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .meta-cat {
+    color: var(--brass);
+  }
+
+  .meta-year {
+    color: var(--ink-muted);
+  }
+
+  .spotlight-title {
+    font-size: clamp(1.65rem, 2.4vw, 2.1rem);
+    color: var(--ink-primary);
+  }
+
+  .spotlight-summary {
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+  }
+
+  .spotlight-impact {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--forest);
+    padding: 0.75rem 0.95rem;
+    background-color: var(--bg-ivory);
+    border-left: 2.5px solid var(--forest);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .spotlight-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .spotlight-actions {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  /* Core Disciplines Pillars */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .pillar-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pillar-icon {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
+    color: var(--forest);
+  }
+
+  .pillar-title {
+    font-size: 1.28rem;
+    color: var(--ink-primary);
+  }
+
+  .pillar-sub {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .pillar-tags {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pillar-chip {
+    font-size: 0.76rem;
+    color: var(--ink-secondary);
+    background-color: var(--bg-ivory);
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    background-color: var(--bg-linen);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 4.5vw, 3.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-banner-copy {
+    max-width: 58ch;
+  }
+
+  .cta-banner-heading {
+    font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-banner-desc {
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+
+  .cta-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 1024px) {
+    .bento-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .bento-dark {
+      grid-column: 1 / -1;
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spotlight-card {
+      grid-template-columns: 1fr;
+    }
+
+    .spotlight-visual {
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bento-grid,
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

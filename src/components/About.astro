@@ -1,5 +1,5 @@
 ---
-import { Compass, MapPin, Languages, CheckSquare, ShieldCheck } from 'lucide-astro';
+import { Compass, MapPin, Languages, Check, ShieldCheck, Globe } from 'lucide-astro';
 import { getProfile, type Locale } from '../data/profile';
 
 interface Props {
@@ -10,106 +10,120 @@ const { locale } = Astro.props;
 const { about } = getProfile(locale);
 ---
 
-<section id="about" class="section section-tinted">
+<section id="about" class="section">
   <div class="container">
-    <!-- Top Row: Narrative on left, 2 Goal cards on right -->
-    <div class="about-grid">
-      <div class="about-story" data-reveal>
-        <p class="section-kicker">{about.kicker}</p>
-        <h2 class="section-heading">{about.heading}</h2>
-
-        <div class="about-paragraphs">
-          {about.paragraphs.map((paragraph) => (
-            <p>{paragraph}</p>
+    <!-- Top Editorial Row: Story + Base & Mobility Card -->
+    <div class="story-row">
+      <div class="story-copy" data-reveal>
+        <p class="section-kicker">{about.storyKicker}</p>
+        <div class="story-paragraphs">
+          {about.paragraphs.map((paragraph, idx) => (
+            <p class:list={[{ 'lead-paragraph': idx === 0 }]}>{paragraph}</p>
           ))}
         </div>
       </div>
 
-      <div class="goals-stack">
-        {about.goals.map((goal, index) => (
-          <article
-            class="goal-card"
-            data-reveal
-            style={`--reveal-delay: ${(index + 1) * 100}ms`}
-          >
-            <div class="goal-top">
-              <span class="goal-label">{goal.label}</span>
-              <span class="goal-icon" aria-hidden="true">
-                {index === 0 ? (
-                  <Compass size={18} stroke-width={1.6} />
-                ) : (
-                  <MapPin size={18} stroke-width={1.6} />
-                )}
-              </span>
-            </div>
+      <aside class="location-panel surface-card" data-reveal style="--reveal-delay: 90ms">
+        <div class="panel-top">
+          <span class="panel-kicker">{about.locationCard.kicker}</span>
+          <span class="panel-icon" aria-hidden="true">
+            <MapPin size={17} stroke-width={1.7} />
+          </span>
+        </div>
 
-            <div class="goal-title-wrap">
-              <h3 class="goal-title">{goal.title}</h3>
-              {goal.jpNote && <span class="goal-jp">{goal.jpNote}</span>}
-            </div>
+        <div class="location-block">
+          <p class="loc-label">{about.locationCard.currentLabel}</p>
+          <p class="loc-current">{about.locationCard.currentValue}</p>
+        </div>
 
-            <p class="goal-desc">{goal.description}</p>
-          </article>
-        ))}
-      </div>
+        <div class="location-block">
+          <p class="loc-label">{about.locationCard.preferredLabel}</p>
+          <div class="loc-chips">
+            {about.locationCard.preferredAreas.map((area) => (
+              <span class="tag-pill">{area}</span>
+            ))}
+          </div>
+        </div>
+
+        <p class="loc-open-note">
+          <Globe size={14} stroke-width={1.7} />
+          <span>{about.locationCard.openNote}</span>
+        </p>
+      </aside>
     </div>
 
-    <!-- Secondary Row: Japan Preparation & Provenance Philosophy -->
-    <div class="about-details-grid">
-      <!-- Japan Readiness Card -->
-      <article class="detail-card" data-reveal style="--reveal-delay: 140ms">
-        <header class="detail-card-head">
-          <div class="detail-title-group">
-            <span class="detail-icon" aria-hidden="true">
-              <Languages size={18} stroke-width={1.6} />
-            </span>
-            <div>
-              <p class="detail-kicker">{about.japanFocus.kicker}</p>
-              <h3 class="detail-heading">{about.japanFocus.title}</h3>
-            </div>
-          </div>
-          <span class="detail-badge">{about.japanFocus.targetBadge}</span>
-        </header>
-
-        <div class="detail-list">
-          {about.japanFocus.items.map((item) => (
-            <div class="detail-item">
-              <span class="item-check-icon" aria-hidden="true">
-                <CheckSquare size={15} stroke-width={1.75} />
-              </span>
-              <div>
-                <h4 class="item-label">{item.label}</h4>
-                <p class="item-desc">{item.desc}</p>
+    <!-- Bento Grid: Goals & Japan Readiness + Provenance Manifesto -->
+    <div class="about-bento">
+      <!-- Left Column: Direction & Japan Readiness -->
+      <div class="bento-col-left">
+        <article class="direction-card surface-card" data-reveal style="--reveal-delay: 120ms">
+          {about.goals.map((goal, index) => (
+            <div class="direction-row">
+              <div class="direction-head">
+                <span class="panel-kicker">{goal.label}</span>
+                {index === 0 ? (
+                  <Compass size={16} stroke-width={1.7} class="dir-icon" />
+                ) : (
+                  goal.jpNote && <span class="dir-jp">{goal.jpNote}</span>
+                )}
               </div>
+              <h2 class="direction-title">{goal.title}</h2>
+              <p class="direction-desc">{goal.description}</p>
             </div>
           ))}
-        </div>
-      </article>
+        </article>
 
-      <!-- Provenance & Trust Card -->
-      <article class="detail-card detail-card-provenance" data-reveal style="--reveal-delay: 200ms">
-        <header class="detail-card-head">
-          <div class="detail-title-group">
-            <span class="detail-icon" aria-hidden="true">
-              <ShieldCheck size={18} stroke-width={1.6} />
-            </span>
-            <div>
-              <p class="detail-kicker">{about.provenance.kicker}</p>
-              <h3 class="detail-heading">{about.provenance.title}</h3>
+        <article class="japan-card surface-card" data-reveal style="--reveal-delay: 170ms">
+          <div class="japan-head">
+            <div class="japan-head-left">
+              <span class="panel-icon" aria-hidden="true">
+                <Languages size={17} stroke-width={1.7} />
+              </span>
+              <div>
+                <p class="panel-kicker">{about.japanFocus.kicker}</p>
+                <h2 class="japan-title">{about.japanFocus.title}</h2>
+              </div>
             </div>
+            <span class="jp-target-pill">{about.japanFocus.targetBadge}</span>
           </div>
-        </header>
 
-        <blockquote class="detail-quote">
+          <ul class="japan-steps">
+            {about.japanFocus.items.map((item) => (
+              <li class="japan-step">
+                <span class="step-check" aria-hidden="true">
+                  <Check size={13} stroke-width={2.2} />
+                </span>
+                <div>
+                  <h3 class="step-label">{item.label}</h3>
+                  <p class="step-desc">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <!-- Right Column: Dark Forest Provenance Manifesto -->
+      <article class="provenance-card" data-reveal style="--reveal-delay: 150ms">
+        <div class="prov-top">
+          <span class="prov-kicker">{about.provenance.kicker}</span>
+          <span class="prov-icon" aria-hidden="true">
+            <ShieldCheck size={18} stroke-width={1.65} />
+          </span>
+        </div>
+
+        <h2 class="prov-heading">{about.provenance.title}</h2>
+
+        <blockquote class="prov-quote">
           {about.provenance.quote}
         </blockquote>
 
-        <p class="detail-lead">{about.provenance.lead}</p>
+        <p class="prov-lead">{about.provenance.lead}</p>
 
-        <ul class="provenance-practices">
-          {about.provenance.practices.map((practice) => (
-            <li class="practice-item">
-              <span class="practice-dash" aria-hidden="true"></span>
+        <ul class="prov-list">
+          {about.provenance.practices.map((practice, idx) => (
+            <li class="prov-item">
+              <span class="prov-num">0{idx + 1}</span>
               <span>{practice}</span>
             </li>
           ))}
@@ -120,20 +134,15 @@ const { about } = getProfile(locale);
 </section>
 
 <style>
-  .about-grid {
+  .story-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
   }
 
-  .about-story {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .about-paragraphs {
+  .story-paragraphs {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -142,263 +151,334 @@ const { about } = getProfile(locale);
     color: var(--ink-secondary);
   }
 
-  .goals-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .goal-card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: clamp(1.4rem, 2.8vw, 1.9rem);
-    transition:
-      transform var(--transition-base),
-      border-color var(--transition-fast),
-      box-shadow var(--transition-base);
-  }
-
-  .goal-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-    box-shadow: 0 18px 40px -30px rgba(23, 51, 38, 0.35);
-  }
-
-  .goal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.65rem;
-  }
-
-  .goal-label {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brass);
-  }
-
-  .goal-icon {
-    color: var(--forest);
-    opacity: 0.8;
-    display: inline-flex;
-  }
-
-  .goal-title-wrap {
-    margin-bottom: 0.6rem;
-  }
-
-  .goal-title {
-    font-size: 1.35rem;
+  .lead-paragraph {
+    font-size: clamp(1.06rem, 1.35vw, 1.15rem);
     color: var(--ink-primary);
-    line-height: 1.3;
-    margin: 0;
+    line-height: 1.8;
   }
 
-  .goal-jp {
-    display: inline-block;
-    font-family: var(--font-jp);
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--ink-muted);
-    letter-spacing: 0.08em;
-    margin-top: 0.25rem;
-  }
-
-  .goal-desc {
-    font-size: 0.94rem;
-    line-height: 1.75;
-    color: var(--ink-secondary);
-  }
-
-  /* Details Grid (Japan + Provenance) */
-  .about-details-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .detail-card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 3vw, 2.1rem);
-    display: flex;
-    flex-direction: column;
-    transition:
-      transform var(--transition-base),
-      border-color var(--transition-fast),
-      box-shadow var(--transition-base);
-  }
-
-  .detail-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-strong);
-    box-shadow: 0 18px 40px -30px rgba(23, 51, 38, 0.32);
-  }
-
-  .detail-card-provenance {
-    border-left: 3px solid var(--forest);
-  }
-
-  .detail-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    padding-bottom: 1.15rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .detail-title-group {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
-  }
-
-  .detail-icon {
-    width: 36px;
-    height: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--forest);
-    background-color: var(--bg-ivory);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-  }
-
-  .detail-kicker {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 0.25rem;
-  }
-
-  .detail-heading {
-    font-size: 1.3rem;
-    color: var(--ink-primary);
-    line-height: 1.28;
-    margin: 0;
-  }
-
-  .detail-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--forest);
-    background-color: var(--bg-ivory);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .detail-list {
+  /* Location Panel */
+  .location-panel {
+    padding: clamp(1.4rem, 2.5vw, 1.85rem);
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
   }
 
-  .detail-item {
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .panel-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .panel-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
+    color: var(--forest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .location-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .loc-label {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .loc-current {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+
+  .loc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.15rem;
+  }
+
+  .loc-open-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+
+  .loc-open-note :global(svg) {
+    margin-top: 0.22rem;
+    color: var(--forest);
+    flex-shrink: 0;
+  }
+
+  /* Bento Layout */
+  .about-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .bento-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .direction-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .direction-row {
+    padding: clamp(1.35rem, 2.5vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .direction-row + .direction-row {
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface-alt);
+  }
+
+  .direction-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .dir-icon {
+    color: var(--forest);
+    opacity: 0.8;
+  }
+
+  .dir-jp {
+    font-family: var(--font-jp);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .direction-title {
+    font-size: 1.42rem;
+    color: var(--ink-primary);
+  }
+
+  .direction-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+
+  /* Japan Card */
+  .japan-card {
+    padding: clamp(1.4rem, 2.6vw, 1.85rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    flex: 1;
+  }
+
+  .japan-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .japan-head-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .japan-title {
+    font-size: 1.32rem;
+    color: var(--ink-primary);
+    margin-top: 0.15rem;
+  }
+
+  .jp-target-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--forest);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-strong);
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  .japan-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .japan-step {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
   }
 
-  .item-check-icon {
+  .step-check {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background-color: var(--forest-soft);
     color: var(--forest);
-    margin-top: 0.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    opacity: 0.85;
+    margin-top: 0.15rem;
   }
 
-  .item-label {
+  .step-label {
     font-family: var(--font-sans);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--ink-primary);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
   }
 
-  .item-desc {
-    font-size: 0.88rem;
+  .step-desc {
+    font-size: 0.86rem;
     line-height: 1.65;
     color: var(--ink-secondary);
   }
 
-  .detail-quote {
-    margin: 0 0 1rem;
-    padding: 0.85rem 1.1rem;
-    background-color: var(--bg-linen);
-    border-radius: var(--radius-sm);
-    font-family: var(--font-serif);
-    font-size: 1.05rem;
-    font-style: italic;
-    line-height: 1.6;
-    color: var(--forest);
-  }
-
-  .detail-lead {
-    font-size: 0.92rem;
-    line-height: 1.75;
-    color: var(--ink-secondary);
-    margin-bottom: 1.25rem;
-  }
-
-  .provenance-practices {
-    list-style: none;
-    margin: 0;
-    padding: 1rem 0 0;
-    border-top: 1px solid var(--border-subtle);
+  /* Provenance Dark Forest Manifesto */
+  .provenance-card {
+    background-color: var(--bg-forest);
+    color: var(--ink-on-forest);
+    border: 1px solid var(--bg-forest-elevated);
+    border-radius: var(--radius-md);
+    padding: clamp(1.75rem, 3.2vw, 2.5rem);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 1.25rem;
+    box-shadow: var(--shadow-float);
   }
 
-  .practice-item {
+  .prov-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .prov-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass-light);
+  }
+
+  .prov-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba(247, 244, 236, 0.08);
+    border: 1px solid rgba(247, 244, 236, 0.15);
+    color: var(--brass-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prov-heading {
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+    color: var(--ink-on-forest);
+    line-height: 1.18;
+  }
+
+  .prov-quote {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    background-color: rgba(247, 244, 236, 0.06);
+    border-left: 2.5px solid var(--brass-light);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-on-forest);
+  }
+
+  .prov-lead {
+    font-size: 0.93rem;
+    line-height: 1.78;
+    color: var(--ink-on-forest-muted);
+  }
+
+  .prov-list {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid rgba(247, 244, 236, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .prov-item {
     display: flex;
     align-items: baseline;
-    gap: 0.65rem;
-    font-size: 0.89rem;
-    color: var(--ink-primary);
-    line-height: 1.6;
+    gap: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--ink-on-forest);
   }
 
-  .practice-dash {
-    width: 6px;
-    height: 1px;
-    background-color: var(--brass);
-    display: inline-block;
+  .prov-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--brass-light);
     flex-shrink: 0;
   }
 
-  @media (max-width: 900px) {
-    .about-grid {
+  @media (max-width: 960px) {
+    .story-row,
+    .about-bento {
       grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .about-details-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 580px) {
-    .detail-card-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.65rem;
     }
   }
 </style>

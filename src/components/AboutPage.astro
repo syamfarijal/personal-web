@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Education from './Education.astro';
+import Skills from './Skills.astro';
+import Personal from './Personal.astro';
+import Footer from './Footer.astro';
+import { getProfile, identity, type Locale } from '../data/profile';
+import { buildBreadcrumbSchema, getAbsoluteUrl, getRoutePath } from '../data/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getProfile(locale);
+
+const jumpLinks = [
+  { href: '#about', label: locale === 'id' ? 'Cerita & Prinsip' : 'Story & Principles' },
+  { href: '#experience', label: content.experience.kicker },
+  { href: '#education', label: content.education.kicker },
+  { href: '#skills', label: content.skills.kicker },
+  { href: '#personal', label: content.personal.kicker },
+];
+
+const jsonLd = [
+  buildBreadcrumbSchema([
+    { name: content.nav.home, path: getRoutePath('home', locale) },
+    { name: content.nav.about, path: getRoutePath('about', locale) },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: identity.fullName,
+      alternateName: identity.shortName,
+      url: getAbsoluteUrl(getRoutePath('about', locale)),
+      description: content.pages.about.description,
+    },
+  },
+];
+---
+
+<Layout
+  locale={locale}
+  routeKey="about"
+  title={content.pages.about.title}
+  description={content.pages.about.description}
+  ogType="profile"
+  jsonLd={jsonLd}
+>
+  <Navbar locale={locale} currentRoute="about" />
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-kicker" data-reveal>{content.about.kicker}</p>
+        <h1 class="page-hero-title" data-reveal style="--reveal-delay: 60ms">
+          {content.about.heading}
+        </h1>
+        <p class="page-hero-lead" data-reveal style="--reveal-delay: 120ms">
+          {content.about.lead}
+        </p>
+
+        <nav class="jump-nav" aria-label="Page sections" data-reveal style="--reveal-delay: 180ms">
+          {jumpLinks.map((item) => (
+            <a href={item.href} class="jump-pill">{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <About locale={locale} />
+    <Experience locale={locale} />
+    <Education locale={locale} />
+    <Skills locale={locale} />
+    <Personal locale={locale} />
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
+
+<style>
+  .jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 2rem;
+  }
+
+  .jump-pill {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .jump-pill:hover {
+    color: var(--forest);
+    border-color: var(--forest);
+    background-color: var(--forest-soft);
+  }
+</style>

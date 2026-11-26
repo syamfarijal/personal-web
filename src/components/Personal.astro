@@ -33,24 +33,22 @@ const { personal } = getProfile(locale);
         <p class="section-lead">{personal.intro}</p>
       </div>
 
-      <div class="interests-grid" data-reveal style="--reveal-delay: 100ms">
+      <div class="interests-grid" data-reveal style="--reveal-delay: 90ms">
         {personal.interests.map((interest) => (
-          <div class="interest-row">
+          <div class="interest-tile surface-card">
             <span class="interest-icon" aria-hidden="true">
-              {interest.icon === 'tv' && <Tv size={17} stroke-width={1.6} />}
-              {interest.icon === 'gamepad' && <Gamepad2 size={17} stroke-width={1.6} />}
-              {interest.icon === 'code' && <Code2 size={17} stroke-width={1.6} />}
-              {interest.icon === 'book' && <BookOpen size={17} stroke-width={1.6} />}
+              {interest.icon === 'tv' && <Tv size={17} stroke-width={1.65} />}
+              {interest.icon === 'gamepad' && <Gamepad2 size={17} stroke-width={1.65} />}
+              {interest.icon === 'code' && <Code2 size={17} stroke-width={1.65} />}
+              {interest.icon === 'book' && <BookOpen size={17} stroke-width={1.65} />}
             </span>
-            <div>
-              <h3 class="interest-title">{interest.title}</h3>
-              <p class="interest-note">{interest.note}</p>
-            </div>
+            <h3 class="interest-title">{interest.title}</h3>
+            <p class="interest-note">{interest.note}</p>
           </div>
         ))}
       </div>
 
-      <aside class="honest-note" data-reveal style="--reveal-delay: 180ms">
+      <aside class="honest-note" data-reveal style="--reveal-delay: 160ms">
         <p class="honest-eyebrow">{personal.honestNote.eyebrow}</p>
         <h3 class="honest-title">{personal.honestNote.title}</h3>
         <p class="honest-body">{personal.honestNote.body}</p>
@@ -62,7 +60,7 @@ const { personal } = getProfile(locale);
 <style>
   .personal-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(2.5rem, 5vw, 4.5rem);
     align-items: start;
   }
@@ -70,87 +68,92 @@ const { personal } = getProfile(locale);
   .personal-photo-wrap {
     margin: 0;
     position: sticky;
-    top: 108px;
+    top: 104px;
   }
 
   .personal-photo {
     aspect-ratio: 4 / 3;
-    box-shadow: 0 24px 50px -36px rgba(23, 51, 38, 0.32);
+    box-shadow: var(--shadow-float);
   }
 
   .personal-caption {
     margin-top: 0.85rem;
-    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     color: var(--ink-muted);
-    letter-spacing: 0.02em;
   }
 
   .personal-content {
     display: flex;
     flex-direction: column;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .interests-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border-subtle);
+    gap: 1rem;
   }
 
-  .interest-row {
+  .interest-tile {
+    padding: 1.25rem;
     display: flex;
-    align-items: flex-start;
-    gap: 0.85rem;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
   .interest-icon {
-    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
     color: var(--forest);
-    margin-top: 0.2rem;
-    opacity: 0.85;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
   }
 
   .interest-title {
     font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--ink-primary);
-    margin-bottom: 0.25rem;
   }
 
   .interest-note {
-    font-size: 0.88rem;
-    line-height: 1.65;
+    font-size: 0.85rem;
+    line-height: 1.6;
     color: var(--ink-secondary);
   }
 
   .honest-note {
     background-color: var(--bg-linen);
     border: 1px solid var(--border-subtle);
-    border-left: 2.5px solid var(--forest);
+    border-left: 3px solid var(--forest);
     border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
-    padding: clamp(1.4rem, 3vw, 1.9rem);
+    padding: clamp(1.4rem, 2.8vw, 1.9rem);
   }
 
   .honest-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--brass);
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.5rem;
   }
 
   .honest-title {
-    font-size: 1.42rem;
+    font-size: 1.45rem;
     color: var(--ink-primary);
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.6rem;
   }
 
   .honest-body {
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     line-height: 1.8;
     color: var(--ink-secondary);
   }

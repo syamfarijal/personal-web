@@ -1,0 +1,63 @@
+---
+import { ArrowLeft } from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  locale="en"
+  title="404 — Page Not Found | Syam Farijal"
+  description="The page you requested could not be found."
+  noindex={true}
+>
+  <Navbar locale="en" />
+
+  <main id="main-content" class="not-found">
+    <div class="container not-found-inner">
+      <p class="section-kicker">Error 404</p>
+      <h1 class="not-found-title">This page could not be found.</h1>
+      <p class="not-found-desc">
+        The link may be outdated or moved during the portfolio redesign. You can return to the home page in English or Bahasa Indonesia below.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn-primary">
+          <ArrowLeft size={16} stroke-width={1.8} />
+          <span>Back to Home (EN)</span>
+        </a>
+        <a href="/id/" class="btn-ghost">
+          <span>Beranda (ID)</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer locale="en" />
+</Layout>
+
+<style>
+  .not-found {
+    padding: clamp(5rem, 12vw, 9rem) 0;
+  }
+
+  .not-found-inner {
+    max-width: 620px;
+  }
+
+  .not-found-title {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin-bottom: 1rem;
+  }
+
+  .not-found-desc {
+    color: var(--ink-secondary);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

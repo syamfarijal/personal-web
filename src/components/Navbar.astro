@@ -1,57 +1,81 @@
 ---
-import { Menu, X } from 'lucide-astro';
+import { Menu, X, FileText } from 'lucide-astro';
 import { getProfile, identity, type Locale } from '../data/profile';
+import { getRoutePath, type RouteKey } from '../data/seo';
 
 interface Props {
   locale: Locale;
+  currentRoute?: RouteKey;
 }
 
-const { locale } = Astro.props;
+const { locale, currentRoute = 'home' } = Astro.props;
 const content = getProfile(locale);
 
-const links = [
-  { label: content.nav.about, href: '#about' },
-  { label: content.nav.works, href: '#works' },
-  { label: content.nav.education, href: '#education' },
-  { label: content.nav.experience, href: '#experience' },
-  { label: content.nav.skills, href: '#skills' },
-  { label: content.nav.personal, href: '#personal' },
-  { label: content.nav.contact, href: '#contact' },
+const navItems: { key: RouteKey; label: string; href: string }[] = [
+  { key: 'home', label: content.nav.home, href: getRoutePath('home', locale) },
+  { key: 'work', label: content.nav.work, href: getRoutePath('work', locale) },
+  { key: 'about', label: content.nav.about, href: getRoutePath('about', locale) },
+  { key: 'contact', label: content.nav.contact, href: getRoutePath('contact', locale) },
 ];
+
+const isNavActive = (key: RouteKey) => {
+  if (key === 'work' && (currentRoute === 'work' || currentRoute === 'roomio')) {
+    return true;
+  }
+  return currentRoute === key;
+};
+
+const enHref = getRoutePath(currentRoute, 'en');
+const idHref = getRoutePath(currentRoute, 'id');
 ---
 
 <header class="site-header" data-header>
   <div class="container header-inner">
-    <a href="#top" class="brand" aria-label={identity.fullName}>
+    <a href={getRoutePath('home', locale)} class="brand" aria-label={identity.fullName}>
+      <span class="brand-mark" aria-hidden="true">S</span>
       <span class="brand-name">{identity.shortName}</span>
     </a>
 
-    <div class="header-right">
-      <nav class="nav-desktop" aria-label="Primary navigation">
-        {links.map((link) => (
-          <a href={link.href} class="nav-link" data-nav-link>
-            {link.label}
-          </a>
-        ))}
-      </nav>
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-pill', { 'is-active': isNavActive(item.key) }]}
+          aria-current={isNavActive(item.key) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
 
+    <div class="header-right">
       <div class="lang-switch" role="navigation" aria-label={content.nav.langSwitchAria}>
         <a
-          href="/"
+          href={enHref}
           class:list={['lang-link', { 'is-current': locale === 'en' }]}
           aria-current={locale === 'en' ? 'page' : undefined}
         >
           EN
         </a>
-        <span class="lang-sep" aria-hidden="true">/</span>
         <a
-          href="/id/"
+          href={idHref}
           class:list={['lang-link', { 'is-current': locale === 'id' }]}
           aria-current={locale === 'id' ? 'page' : undefined}
         >
           ID
         </a>
       </div>
+
+      <a
+        href={identity.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-cv-btn"
+        title="Curriculum Vitae (ATS Friendly)"
+      >
+        <FileText size={14} stroke-width={1.75} />
+        <span>{content.nav.resume}</span>
+      </a>
 
       <button
         type="button"
@@ -60,19 +84,33 @@ const links = [
         aria-expanded="false"
         data-menu-toggle
       >
-        <span class="icon-open"><Menu size={20} stroke-width={1.6} /></span>
-        <span class="icon-close"><X size={20} stroke-width={1.6} /></span>
+        <span class="icon-open"><Menu size={20} stroke-width={1.7} /></span>
+        <span class="icon-close"><X size={20} stroke-width={1.7} /></span>
       </button>
     </div>
   </div>
 
   <div class="nav-mobile" data-mobile-menu aria-hidden="true">
     <div class="container nav-mobile-inner">
-      {links.map((link) => (
-        <a href={link.href} class="nav-mobile-link" data-mobile-link>
-          {link.label}
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-mobile-link', { 'is-active': isNavActive(item.key) }]}
+          aria-current={isNavActive(item.key) ? 'page' : undefined}
+          data-mobile-link
+        >
+          {item.label}
         </a>
       ))}
+      <a
+        href={identity.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-mobile-cv"
+      >
+        <FileText size={15} stroke-width={1.7} />
+        <span>{content.hero.ctaResume}</span>
+      </a>
     </div>
   </div>
 </header>
@@ -105,9 +143,9 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 40;
-    background-color: rgba(250, 248, 244, 0.84);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: rgba(248, 246, 241, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
     transition:
       background-color var(--transition-fast),
@@ -116,9 +154,9 @@ const links = [
   }
 
   .site-header.is-scrolled {
-    background-color: rgba(250, 248, 244, 0.95);
+    background-color: rgba(248, 246, 241, 0.94);
     border-bottom-color: var(--border-subtle);
-    box-shadow: 0 8px 28px -24px rgba(23, 51, 38, 0.35);
+    box-shadow: 0 10px 30px -24px rgba(19, 42, 31, 0.32);
   }
 
   .header-inner {
@@ -126,87 +164,100 @@ const links = [
     align-items: center;
     justify-content: space-between;
     height: 76px;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   .brand {
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.25rem;
-    font-family: var(--font-serif);
-    font-size: 1.55rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    align-items: center;
+    gap: 0.65rem;
     color: var(--forest);
     white-space: nowrap;
     transition: opacity var(--transition-fast);
   }
 
   .brand:hover {
-    opacity: 0.82;
+    opacity: 0.85;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--forest);
+    color: var(--ink-on-forest);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .nav-desktop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+  }
+
+  .nav-pill {
+    padding: 0.42rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .nav-pill:hover {
+    color: var(--forest);
+    background-color: var(--forest-soft);
+  }
+
+  .nav-pill.is-active {
+    background-color: var(--forest);
+    color: var(--ink-on-forest);
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: 2rem;
-  }
-
-  .nav-desktop {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-  }
-
-  .nav-link {
-    position: relative;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
-    padding: 0.35rem 0;
-    transition: color var(--transition-fast);
-  }
-
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1px;
-    background-color: var(--forest);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--transition-base);
-  }
-
-  .nav-link:hover,
-  .nav-link.is-active {
-    color: var(--forest);
-  }
-
-  .nav-link:hover::after,
-  .nav-link.is-active::after {
-    transform: scaleX(1);
-    transform-origin: left center;
+    gap: 0.75rem;
   }
 
   .lang-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding-left: 1.15rem;
-    border-left: 1px solid var(--border-subtle);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    padding: 0.2rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
   }
 
   .lang-link {
-    position: relative;
+    padding: 0.26rem 0.6rem;
+    border-radius: var(--radius-pill);
     color: var(--ink-muted);
-    padding: 0.2rem 0;
-    transition: color var(--transition-fast);
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
   }
 
   .lang-link:hover {
@@ -214,22 +265,33 @@ const links = [
   }
 
   .lang-link.is-current {
+    background-color: var(--bg-linen);
     color: var(--forest);
+    font-weight: 600;
   }
 
-  .lang-link.is-current::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1.5px;
+  .nav-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--forest);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .nav-cv-btn:hover {
     background-color: var(--forest);
-  }
-
-  .lang-sep {
-    color: var(--border-strong);
-    font-weight: 400;
+    border-color: var(--forest);
+    color: var(--ink-on-forest);
+    transform: translateY(-1px);
   }
 
   .menu-toggle {
@@ -239,7 +301,9 @@ const links = [
     width: 40px;
     height: 40px;
     color: var(--forest);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
     transition: background-color var(--transition-fast);
   }
 
@@ -272,7 +336,7 @@ const links = [
   }
 
   .nav-mobile.is-open {
-    max-height: 420px;
+    max-height: 400px;
     opacity: 1;
   }
 
@@ -284,35 +348,39 @@ const links = [
   }
 
   .nav-mobile-link {
-    padding: 0.8rem 0;
-    font-size: 0.95rem;
+    padding: 0.85rem 0;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--ink-secondary);
     border-bottom: 1px solid var(--border-subtle);
     transition: color var(--transition-fast), padding-left var(--transition-fast);
   }
 
-  .nav-mobile-link:last-child {
-    border-bottom: none;
-  }
-
+  .nav-mobile-link.is-active,
   .nav-mobile-link:hover {
     color: var(--forest);
+    font-weight: 600;
     padding-left: 0.35rem;
   }
 
-  @media (max-width: 900px) {
-    .nav-desktop {
+  .nav-mobile-cv {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.2rem;
+    background-color: var(--forest);
+    color: var(--ink-on-forest);
+    border-radius: var(--radius-pill);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 860px) {
+    .nav-desktop,
+    .nav-cv-btn {
       display: none;
-    }
-
-    .header-right {
-      gap: 0.85rem;
-    }
-
-    .lang-switch {
-      padding-left: 0;
-      border-left: none;
     }
 
     .menu-toggle {

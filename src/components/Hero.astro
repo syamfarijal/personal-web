@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, FileText } from 'lucide-astro';
 import { getProfile, identity, type Locale } from '../data/profile';
+import { getRoutePath } from '../data/seo';
 
 interface Props {
   locale: Locale;
@@ -10,160 +11,145 @@ const { locale } = Astro.props;
 const { hero } = getProfile(locale);
 ---
 
-<section id="top" class="hero">
-  <div class="container hero-grid">
-    <div class="hero-content">
-      <p class="section-kicker" data-reveal style="--reveal-delay: 40ms">
-        {hero.eyebrow}
-      </p>
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="availability-pill" data-reveal style="--reveal-delay: 20ms">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{hero.availabilityBadge}</span>
+        </div>
 
-      <h1 class="hero-title" data-reveal style="--reveal-delay: 120ms">
-        {hero.headline}
-      </h1>
+        <h1 class="hero-title" data-reveal style="--reveal-delay: 90ms">
+          {hero.headline} <em class="hero-accent">{hero.headlineAccent}</em>
+        </h1>
 
-      <p class="hero-intro" data-reveal style="--reveal-delay: 200ms">
-        {hero.intro}
-      </p>
+        <p class="hero-intro" data-reveal style="--reveal-delay: 160ms">
+          {hero.intro}
+        </p>
 
-      <div class="hero-actions" data-reveal style="--reveal-delay: 280ms">
-        <a href="#experience" class="btn-primary">
-          <span>{hero.ctaExperience}</span>
-          <ArrowRight size={16} stroke-width={1.75} />
-        </a>
-        <a href="#works" class="btn-ghost">
-          <span>{hero.ctaSkills}</span>
-        </a>
-        <a
-          href={identity.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-resume"
-          title="Curriculum Vitae (ATS Friendly)"
-        >
-          <FileText size={15} stroke-width={1.7} />
-          <span>{hero.ctaResume}</span>
-        </a>
+        <div class="hero-actions" data-reveal style="--reveal-delay: 220ms">
+          <a href={getRoutePath('work', locale)} class="btn-primary">
+            <span>{hero.ctaWork}</span>
+            <ArrowRight size={16} stroke-width={1.8} />
+          </a>
+          <a href={getRoutePath('about', locale)} class="btn-ghost">
+            <span>{hero.ctaAbout}</span>
+          </a>
+          <a
+            href={identity.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-subtle"
+            title="Curriculum Vitae (ATS Friendly)"
+          >
+            <FileText size={15} stroke-width={1.7} />
+            <span>{hero.ctaResume}</span>
+          </a>
+        </div>
       </div>
 
-      <dl class="hero-facts" data-reveal style="--reveal-delay: 360ms">
-        <div class="hero-fact">
-          <dt>{hero.factBackgroundLabel}</dt>
-          <dd>{hero.factBackgroundValue}</dd>
+      <figure class="hero-visual" data-reveal style="--reveal-delay: 150ms">
+        <div class="photo-frame hero-photo">
+          <img
+            src="/images/hospitality-hero.jpg"
+            alt={hero.photoAlt}
+            width="1200"
+            height="800"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
-        <div class="hero-fact">
-          <dt>{hero.factDirectionLabel}</dt>
-          <dd>{hero.factDirectionValue}</dd>
-        </div>
-      </dl>
+        <figcaption class="hero-caption">
+          <span>{hero.captionLeft}</span>
+          <span class="caption-sep" aria-hidden="true"></span>
+          <span>{hero.captionRight}</span>
+        </figcaption>
+      </figure>
     </div>
 
-    <figure class="hero-visual" data-reveal style="--reveal-delay: 180ms">
-      <div class="photo-frame hero-photo">
-        <img
-          src="/images/hospitality-hero.jpg"
-          alt={hero.photoAlt}
-          width="1200"
-          height="800"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-      <figcaption class="hero-caption">
-        <span>{hero.captionLeft}</span>
-        <span class="caption-sep" aria-hidden="true"></span>
-        <span>{hero.captionRight}</span>
-      </figcaption>
-    </figure>
+    <dl class="hero-stats" data-reveal style="--reveal-delay: 280ms">
+      {hero.stats.map((stat) => (
+        <div class="stat-item">
+          <dt class="stat-value">{stat.value}</dt>
+          <dd class="stat-label">{stat.label}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
 
 <style>
   .hero {
-    padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    padding: clamp(2.5rem, 5vw, 4.75rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+    background: radial-gradient(
+      ellipse 75% 65% at 80% 10%,
+      rgba(143, 116, 74, 0.09),
+      transparent 65%
+    );
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
     align-items: center;
+    margin-bottom: clamp(3rem, 5vw, 4.25rem);
+  }
+
+  .availability-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.9rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #2f855a;
+    box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.2);
   }
 
   .hero-title {
-    font-size: clamp(2.45rem, 4.7vw, 3.85rem);
+    font-size: clamp(2.6rem, 5vw, 4.25rem);
     font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
     color: var(--ink-primary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero-accent {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--forest);
   }
 
   .hero-intro {
-    font-size: 1.02rem;
+    font-size: 1.04rem;
     line-height: 1.82;
     color: var(--ink-secondary);
-    max-width: 53ch;
-    margin-bottom: 2.25rem;
+    max-width: 54ch;
+    margin-bottom: 2.15rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 3rem;
-  }
-
-  .btn-resume {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.85rem 1.35rem;
-    background-color: var(--bg-surface);
-    color: var(--forest);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
-    transition:
-      background-color var(--transition-fast),
-      border-color var(--transition-fast),
-      transform var(--transition-fast),
-      box-shadow var(--transition-fast);
-  }
-
-  .btn-resume:hover {
-    background-color: var(--bg-linen);
-    border-color: var(--forest);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -14px rgba(23, 51, 38, 0.25);
-  }
-
-  .hero-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin: 0;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .hero-fact dt {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--brass);
-    margin-bottom: 0.35rem;
-  }
-
-  .hero-fact dd {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--ink-primary);
-    line-height: 1.5;
+    gap: 0.75rem;
   }
 
   .hero-visual {
@@ -172,7 +158,7 @@ const { hero } = getProfile(locale);
 
   .hero-photo {
     aspect-ratio: 4 / 3;
-    box-shadow: 0 28px 60px -38px rgba(23, 51, 38, 0.35);
+    box-shadow: var(--shadow-float);
   }
 
   .hero-photo img {
@@ -184,10 +170,10 @@ const { hero } = getProfile(locale);
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-top: 0.9rem;
-    font-size: 0.78rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
     color: var(--ink-muted);
-    letter-spacing: 0.03em;
   }
 
   .caption-sep {
@@ -196,20 +182,57 @@ const { hero } = getProfile(locale);
     background-color: var(--border-subtle);
   }
 
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background-color: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin: 0;
+    box-shadow: var(--shadow-card);
+  }
+
+  .stat-item {
+    background-color: var(--bg-surface);
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--forest);
+  }
+
+  .stat-label {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+  }
+
   @media (max-width: 960px) {
     .hero-grid {
       grid-template-columns: 1fr;
     }
 
     .hero-photo {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 560px) {
-    .hero-facts {
+  @media (max-width: 520px) {
+    .hero-stats {
       grid-template-columns: 1fr;
-      gap: 1.1rem;
     }
   }
 </style>

@@ -7,10 +7,26 @@ export interface EducationItem {
   statusNote?: string;
 }
 
-export interface ProjectItem {
+export interface ProjectScreenshot {
+  src: string;
   title: string;
+  desc: string;
+}
+
+export interface ProjectItem {
+  slug: string;
+  featured?: boolean;
+  hasCaseStudy?: boolean;
+  title: string;
+  shortTitle: string;
   category: string;
+  filterKey: 'app' | 'operations' | 'design';
+  year: string;
+  role: string;
   summary: string;
+  impact: string;
+  coverImage: string;
+  coverAlt: string;
   highlights: string[];
   tags: string[];
 }
@@ -41,36 +57,69 @@ export interface InterestItem {
 export interface ProfileContent {
   metaTitle: string;
   metaDescription: string;
+  pages: {
+    work: { title: string; description: string };
+    roomio: { title: string; description: string };
+    about: { title: string; description: string };
+    contact: { title: string; description: string };
+  };
   nav: {
+    home: string;
+    work: string;
     about: string;
-    works: string;
-    education: string;
-    experience: string;
-    skills: string;
-    personal: string;
     contact: string;
+    resume: string;
     menuAria: string;
     langSwitchAria: string;
+    skipToContent: string;
   };
   hero: {
+    availabilityBadge: string;
     eyebrow: string;
     headline: string;
+    headlineAccent: string;
     intro: string;
-    ctaExperience: string;
-    ctaSkills: string;
+    ctaWork: string;
+    ctaAbout: string;
     ctaResume: string;
-    factBackgroundLabel: string;
-    factBackgroundValue: string;
-    factDirectionLabel: string;
-    factDirectionValue: string;
+    stats: {
+      value: string;
+      label: string;
+    }[];
     photoAlt: string;
     captionLeft: string;
     captionRight: string;
   };
+  homeSections: {
+    bentoKicker: string;
+    bentoHeading: string;
+    spotlightKicker: string;
+    spotlightHeading: string;
+    spotlightCta: string;
+    spotlightAllWork: string;
+    capabilitiesKicker: string;
+    capabilitiesHeading: string;
+    capabilitiesCta: string;
+    ctaBannerKicker: string;
+    ctaBannerHeading: string;
+    ctaBannerDesc: string;
+    ctaBannerPrimary: string;
+    ctaBannerSecondary: string;
+  };
   about: {
     kicker: string;
     heading: string;
+    lead: string;
+    storyKicker: string;
     paragraphs: string[];
+    locationCard: {
+      kicker: string;
+      currentLabel: string;
+      currentValue: string;
+      preferredLabel: string;
+      preferredAreas: string[];
+      openNote: string;
+    };
     goals: {
       label: string;
       title: string;
@@ -98,7 +147,36 @@ export interface ProfileContent {
     kicker: string;
     heading: string;
     lead: string;
+    filterAll: string;
+    filters: { key: 'app' | 'operations' | 'design'; label: string }[];
+    readCaseStudy: string;
     items: ProjectItem[];
+    roomioCaseStudy: {
+      backLabel: string;
+      badge: string;
+      overviewKicker: string;
+      overviewHeading: string;
+      challengeTitle: string;
+      challengeBody: string;
+      solutionTitle: string;
+      solutionBody: string;
+      demoCaption: string;
+      highlightsTitle: string;
+      stackTitle: string;
+      galleryTitle: string;
+      galleryHint: string;
+      meta: {
+        platformLabel: string;
+        platformValue: string;
+        databaseLabel: string;
+        databaseValue: string;
+        roleLabel: string;
+        roleValue: string;
+        domainLabel: string;
+        domainValue: string;
+      };
+      gallery: ProjectScreenshot[];
+    };
   };
   education: {
     kicker: string;
@@ -143,8 +221,21 @@ export interface ProfileContent {
     whatsappLabel: string;
     resumeLabel: string;
     location: string;
+    responseTime: string;
     footerNote: string;
     backToTop: string;
+    form: {
+      kicker: string;
+      heading: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      topicLabel: string;
+      topics: string[];
+      messageLabel: string;
+      messagePlaceholder: string;
+      sendEmail: string;
+      sendWhatsapp: string;
+    };
   };
 }
 
@@ -157,61 +248,117 @@ export const identity = {
   phoneRaw: '+6287816958896',
   whatsappUrl: 'https://wa.me/6287816958896',
   resumeUrl: '/resume-syam.pdf',
+  locationShort: 'Cikeas Udik, Gunung Putri, Kab. Bogor',
+  locationFull: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor, Jawa Barat',
+  preferredLocations: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
+  ogImage: '/images/hospitality-hero.jpg',
 };
 
 export const profiles: Record<Locale, ProfileContent> = {
   en: {
-    metaTitle: `${identity.shortName} — Personal Portfolio`,
+    metaTitle: `${identity.shortName} — Hospitality, Design & Digital Systems Portfolio`,
     metaDescription:
-      'Personal portfolio of Ahmad Syam Farijal Hammi (Syam) — hospitality-minded, creative, and organized, with experience in freelance graphic design, web development, and solo store management.',
+      'Portfolio of Ahmad Syam Farijal Hammi (Syam) — bridging boutique hospitality operations, graphic design, administration, and practical desktop/web software. Working toward a career in Japan.',
+    pages: {
+      work: {
+        title: `Selected Work — ${identity.shortName}`,
+        description:
+          'Explore projects by Ahmad Syam Farijal Hammi including Roomio (Tauri v2 + SQLite Hotel Front-Desk System), custom Store POS workflows, and e-commerce design.',
+      },
+      roomio: {
+        title: `Roomio Case Study — Hotel Front-Desk System | ${identity.shortName}`,
+        description:
+          'Deep-dive case study of Roomio, a minimalist boutique hotel front-desk desktop application built with Tauri v2, React 19, TypeScript, Tailwind CSS v4, and local SQLite.',
+      },
+      about: {
+        title: `About & Experience — ${identity.shortName}`,
+        description:
+          'Learn about Ahmad Syam Farijal Hammi (Syam): experience across solo store management, freelance web development & graphic design, JLPT N4 Japan readiness, education, and skills.',
+      },
+      contact: {
+        title: `Contact — ${identity.shortName}`,
+        description:
+          'Get in touch with Ahmad Syam Farijal Hammi (Syam) for hospitality operations, administration, graphic design, or practical digital application opportunities.',
+      },
+    },
     nav: {
+      home: 'Home',
+      work: 'Work',
       about: 'About',
-      works: 'Selected Work',
-      education: 'Education',
-      experience: 'Experience',
-      skills: 'Skills',
-      personal: 'Personal',
       contact: 'Contact',
+      resume: 'CV (ATS)',
       menuAria: 'Toggle navigation menu',
       langSwitchAria: 'Language switcher',
+      skipToContent: 'Skip to main content',
     },
     hero: {
+      availabilityBadge: 'Open to opportunities · Aiming for Japan',
       eyebrow: `${identity.fullName} (${identity.nickname})`,
-      headline: 'Learning the craft of hospitality, design, and quiet organization.',
+      headline: 'Crafting calm systems for',
+      headlineAccent: 'hospitality, design & order.',
       intro:
-        "Hi, I'm Ahmad Syam Farijal Hammi—most people simply call me Syam. I enjoy building practical tools, keeping work structured, and designing clean visuals. Right now I am focused on growing in hospitality, creative work, and administration—working steadily toward my long-term dream of building a career in Japan.",
-      ctaExperience: 'View Experience',
-      ctaSkills: 'Explore Skills',
+        "I'm Ahmad Syam Farijal Hammi—most people call me Syam. I build practical digital tools, design clean visuals, and run structured daily operations, steadily preparing for my long-term career in Japan.",
+      ctaWork: 'Explore Selected Work',
+      ctaAbout: 'About & Experience',
       ctaResume: 'Download CV (ATS)',
-      factBackgroundLabel: 'Background',
-      factBackgroundValue: '2 yrs Web Dev, 3 yrs Freelance Design, 6 mos Store Manager',
-      factDirectionLabel: 'Direction',
-      factDirectionValue: 'Hospitality, Creative & Administration',
+      stats: [
+        { value: '3 yrs', label: 'Freelance Graphic Design' },
+        { value: '2 yrs', label: 'Freelance Web Development' },
+        { value: '6 mos', label: 'Solo Store Management' },
+        { value: 'N4', label: 'JLPT Japanese Target' },
+      ],
       photoAlt:
         'Calm sunlit boutique hotel interior with warm ivory walls, oak bench, and a forest green botanical accent',
       captionLeft: 'Calm spaces, attentive work',
       captionRight: 'Hospitality-inspired craft',
     },
+    homeSections: {
+      bentoKicker: 'At a Glance',
+      bentoHeading: 'Order, provenance, and practical craft',
+      spotlightKicker: 'Flagship Case Study',
+      spotlightHeading: 'Roomio — Hotel Front-Desk System',
+      spotlightCta: 'View Full Case Study & Demo',
+      spotlightAllWork: 'All Projects',
+      capabilitiesKicker: 'Core Disciplines',
+      capabilitiesHeading: 'Where I contribute most comfortably',
+      capabilitiesCta: 'See full skills & background',
+      ctaBannerKicker: 'Next Step',
+      ctaBannerHeading: 'Looking for someone dependable and detail-oriented?',
+      ctaBannerDesc:
+        'Available for hospitality support, structured administration, visual design, or practical digital tool development.',
+      ctaBannerPrimary: 'Start a Conversation',
+      ctaBannerSecondary: 'Download CV (ATS)',
+    },
     about: {
-      kicker: 'Perspective & Goals',
-      heading: 'A little about how I work',
+      kicker: 'Perspective & Story',
+      heading: 'A quiet, dependable approach to every detail',
+      lead: 'Blending independent creative work, practical software engineering, and solo operational ownership.',
+      storyKicker: 'How I Work',
       paragraphs: [
         "Whether I am organizing daily spreadsheets, formatting documents, designing social media visuals, or building a small application from scratch, I care deeply about order and reliability. Running my family's store on my own taught me to take full ownership of a space and keep every detail accounted for.",
         'I bring the same calm, attentive mindset to both digital and everyday work—from sanitizing data and optimizing computer hardware to keeping a physical environment spotless and welcoming.',
       ],
+      locationCard: {
+        kicker: 'Base & Mobility',
+        currentLabel: 'Currently based in',
+        currentValue: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor',
+        preferredLabel: 'Most comfortable working in',
+        preferredAreas: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
+        openNote: 'Also open to opportunities in other locations, with a long-term goal of working in Japan.',
+      },
       goals: [
         {
           label: 'Current Focus',
           title: 'Hospitality, Creative Work & Administration',
           description:
-            'I want to deepen my experience in welcoming people, supporting smooth daily operations, and producing thoughtful visual work.',
+            'Deepening my experience in welcoming people, supporting smooth daily operations, and producing thoughtful visual work.',
         },
         {
           label: 'Long-Term Ambition',
           title: 'Working in Japan',
           jpNote: '日本で働くこと',
           description:
-            'I am steadily studying the Japanese language and refining my craft with the long-term ambition of living and working in Japan.',
+            'Steadily studying the Japanese language and refining my craft with the long-term ambition of living and working in Japan.',
         },
       ],
       japanFocus: {
@@ -237,7 +384,8 @@ export const profiles: Record<Locale, ProfileContent> = {
         kicker: 'Core Philosophy: Provenance & Trust',
         title: 'Provenance is as essential as the job itself',
         lead: 'Trust without credibility or responsibility quickly fades. That is why I treat provenance—thorough documentation and verifiable proof—as standard practice in everything I carry out.',
-        quote: '“Trust without credibility or responsibility will be in faint; provenance makes work dependable.”',
+        quote:
+          '“Trust without credibility or responsibility will be in faint; provenance makes work dependable.”',
         practices: [
           'Detailed invoicing, itemized receipts, and structured expense records',
           'Before-and-after photographic documentation for physical organization and cleaning',
@@ -248,14 +396,31 @@ export const profiles: Record<Locale, ProfileContent> = {
     },
     works: {
       kicker: 'Selected Work',
-      heading: 'Curated projects & digital tools',
-      lead: 'Practical systems designed with genuine hospitality workflows, order, and quiet architectural aesthetics.',
+      heading: 'Practical systems & visual craft',
+      lead: 'Projects built around genuine operational workflows—combining hospitality discipline, structured data, and calm interface design.',
+      filterAll: 'All Work',
+      filters: [
+        { key: 'app', label: 'Applications' },
+        { key: 'operations', label: 'Operations & POS' },
+        { key: 'design', label: 'Visual Design' },
+      ],
+      readCaseStudy: 'Read Case Study',
       items: [
         {
+          slug: 'roomio',
+          featured: true,
+          hasCaseStudy: true,
           title: 'Roomio — Hotel Front-Desk Management System',
+          shortTitle: 'Roomio Front-Desk System',
           category: 'Hospitality Desktop & Web App',
+          filterKey: 'app',
+          year: '2025–2026',
+          role: 'Design & Full-Stack Desktop Development',
           summary:
-            'A minimalist front-desk management system crafted for boutique hotels, built as a native desktop application with Tauri v2, React, TypeScript, Tailwind CSS, and local SQLite persistence.',
+            'A minimalist front-desk management system crafted for boutique hotels, built as a native desktop application with Tauri v2, React 19, TypeScript, Tailwind CSS v4, and local SQLite persistence.',
+          impact: 'Offline-first native desktop operations with real-time room, RFID keycard, and guest folio workflows.',
+          coverImage: '/images/roomio-overview.png',
+          coverAlt: 'Roomio boutique hotel front-desk management dashboard showing occupancy pulse and active guests',
           highlights: [
             'Dedicated guest arrival flow with hourly or daily stay modes, suite selection, and amenity passes (Pool, Gym, Cafeteria)',
             'Full room inventory management with real-time housekeeping, maintenance, and occupancy tracking',
@@ -265,7 +430,104 @@ export const profiles: Record<Locale, ProfileContent> = {
           ],
           tags: ['Tauri v2', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'SQLite', 'Desktop App', 'Hospitality'],
         },
+        {
+          slug: 'solo-store-pos',
+          hasCaseStudy: false,
+          title: 'Custom Retail POS & Daily Ledger System',
+          shortTitle: 'Retail POS & Ledger',
+          category: 'Internal Operations Tool',
+          filterKey: 'operations',
+          year: '2024–2025',
+          role: 'Solo Store Manager & Developer',
+          summary:
+            'Purpose-built Point of Sales utility and structured Google Sheets ledger created to manage solo family-store operations—unifying cashier checkout, stock tracking, purchasing, and verifiable daily expense trails.',
+          impact: 'Streamlined solo store operations with clear daily reconciliation and zero missing inventory records.',
+          coverImage: '/images/atelier-still.jpg',
+          coverAlt: 'Structured desk notebook and workspace representing organized store operations and daily ledger',
+          highlights: [
+            'Custom lightweight POS tailored specifically to daily store item catalog and fast cashiering',
+            'Structured Google Sheets transaction logs for purchasing, stock replenishment, and daily profit summaries',
+            'Verifiable receipt tracking and itemized expense provenance for transparent family-business reporting',
+          ],
+          tags: ['Point of Sales', 'Web App', 'Google Sheets', 'Inventory', 'Operations'],
+        },
+        {
+          slug: 'ecommerce-brand-visuals',
+          hasCaseStudy: false,
+          title: 'E-Commerce Storefront & Social Visual Systems',
+          shortTitle: 'E-Commerce Visual Systems',
+          category: 'Graphic Design & Client Support',
+          filterKey: 'design',
+          year: '2021–2024',
+          role: 'Freelance Graphic Designer',
+          summary:
+            'Three years of independent design work producing clean promotional graphics, product banners, social media feeds, and short-form video edits alongside responsive e-commerce customer communication.',
+          impact: 'Consistent visual identity across online storefronts paired with attentive, clear client messaging.',
+          coverImage: '/images/hospitality-hero.jpg',
+          coverAlt: 'Warm editorial aesthetic representing clean visual direction and brand layout craft',
+          highlights: [
+            'Promotional banners, social media carousels, and clean storefront product visuals',
+            'Short-form promotional video editing and motion cuts in CapCut',
+            'Organized asset versioning and responsive e-commerce customer chatting',
+          ],
+          tags: ['Photoshop', 'Illustrator', 'Canva', 'CapCut', 'E-Commerce'],
+        },
       ],
+      roomioCaseStudy: {
+        backLabel: 'Back to Selected Work',
+        badge: 'Native Desktop App (Tauri v2 + SQLite)',
+        overviewKicker: 'Case Study',
+        overviewHeading: 'Designing a calm, tactile front-desk workspace for boutique hotels',
+        challengeTitle: 'The Operational Challenge',
+        challengeBody:
+          'Many hotel front-desk tools are cluttered, slow, and dependent on constant cloud connectivity. Front-desk staff need a calm, legible interface where guest check-ins, room status, RFID keycards, and itemized charges can be handled accurately in seconds—even offline.',
+        solutionTitle: 'The Architectural Approach',
+        solutionBody:
+          'Roomio combines a quiet hospitality-inspired UI with native desktop reliability via Tauri v2 and local SQLite storage (with automatic browser fallback). Every module—from hourly/daily arrival registration to staff shift rosters—follows clear visual hierarchy and verifiable folio logging.',
+        demoCaption:
+          'Live interaction recording of the Roomio native desktop application (Tauri v2 + SQLite).',
+        highlightsTitle: 'Key Workflow Highlights',
+        stackTitle: 'Technologies & Architecture',
+        galleryTitle: 'Interface & Module Walkthrough',
+        galleryHint: 'Click any screenshot to inspect full-screen',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Desktop (Tauri v2) & Web',
+          databaseLabel: 'Persistence',
+          databaseValue: 'Local SQLite + Fallback',
+          roleLabel: 'Role',
+          roleValue: 'UI Design & Engineering',
+          domainLabel: 'Domain',
+          domainValue: 'Boutique Hospitality',
+        },
+        gallery: [
+          {
+            src: '/images/roomio-overview.png',
+            title: 'Operations Pulse & Front Desk',
+            desc: 'Occupancy rate, active RFID keycards, and in-house guest ledger.',
+          },
+          {
+            src: '/images/roomio-rooms-suites.png',
+            title: 'Rooms & Suites Gallery',
+            desc: 'Floor and status filtering (Available, Occupied, Housekeeping, Maintenance).',
+          },
+          {
+            src: '/images/roomio-checkin-flow.png',
+            title: 'Guest Arrival & Check-In Flow',
+            desc: 'Hourly/daily stay modes, facility access passes, and live folio calculation.',
+          },
+          {
+            src: '/images/roomio-charges-drawer.png',
+            title: 'Services & Extra Charges Drawer',
+            desc: 'Quick order logging for room service, dining, minibar, and cafeteria.',
+          },
+          {
+            src: '/images/roomio-staff-shifts.png',
+            title: 'Staff Rosters & Shift Management',
+            desc: 'Live attendance tracking across concierge, front desk, housekeeping, and management.',
+          },
+        ],
+      },
     },
     education: {
       kicker: 'Education',
@@ -274,29 +536,29 @@ export const profiles: Record<Locale, ProfileContent> = {
       items: [
         {
           school: 'S1 Institut Teknologi Insan Cendekia Mandiri Sidoarjo',
-          period: '2025 - 2026',
+          period: '2025 – 2026',
           major: 'Informatics Engineering (Teknik Informatika)',
           statusNote: 'Currently on Academic Leave (Cuti Kuliah)',
         },
         {
           school: 'SMK Pawiyatan Surabaya',
-          period: '2017 - 2020',
+          period: '2017 – 2020',
           major: 'Multimedia',
         },
         {
           school: 'SMP Praja Mukti Surabaya',
-          period: '2014 - 2017',
+          period: '2014 – 2017',
         },
         {
           school: 'SD Serbaguna',
-          period: '2007 - 2014',
+          period: '2007 – 2014',
         },
       ],
     },
     experience: {
       kicker: 'Experience',
       heading: 'Hands-on work I have carried myself',
-      lead: 'My background combines independent creative freelancing with running every part of a family business solo—teaching me both visual craft and day-to-day operational discipline.',
+      lead: 'Combining independent creative freelancing with running every part of a family business solo—building both visual craft and day-to-day operational discipline.',
       items: [
         {
           role: 'Store Manager',
@@ -451,64 +713,135 @@ export const profiles: Record<Locale, ProfileContent> = {
       copyAria: 'Copy email address',
       whatsappLabel: 'WhatsApp',
       resumeLabel: 'Download CV (ATS)',
-      location: 'Open to opportunities, aiming for Japan',
-      footerNote: 'Built calmly with Astro.',
+      location: 'Based in Kab. Bogor · Comfortable in Bogor, Jakarta, Surabaya, Sidoarjo & open to other locations',
+      responseTime: 'Usually responds within 24 hours',
+      footerNote: 'Crafted calmly with Astro.',
       backToTop: 'Back to top',
+      form: {
+        kicker: 'Quick Message',
+        heading: 'Compose a direct note',
+        nameLabel: 'Your name',
+        namePlaceholder: 'e.g. Alex / Hiring Manager',
+        topicLabel: 'Topic',
+        topics: [
+          'Hospitality & Operations Role',
+          'Administration & Data Support',
+          'Graphic Design / Creative Work',
+          'Web or Desktop App Project',
+          'General Inquiry',
+        ],
+        messageLabel: 'Message',
+        messagePlaceholder: 'Share a brief note about the role, project, or opportunity...',
+        sendEmail: 'Open in Email',
+        sendWhatsapp: 'Send via WhatsApp',
+      },
     },
   },
 
   id: {
-    metaTitle: `${identity.shortName} — Portofolio Pribadi`,
+    metaTitle: `${identity.shortName} — Portofolio Hospitality, Desain & Sistem Digital`,
     metaDescription:
-      'Portofolio pribadi Ahmad Syam Farijal Hammi (Syam) — berfokus pada hospitality, pekerjaan kreatif, dan administrasi dengan pengalaman desain grafis lepas, pengembangan web, dan pengelolaan toko mandiri.',
+      'Portofolio Ahmad Syam Farijal Hammi (Syam) — memadukan operasional hospitality, desain grafis, administrasi, dan pengembangan aplikasi desktop/web praktis. Menuju karier di Jepang.',
+    pages: {
+      work: {
+        title: `Karya Pilihan — ${identity.shortName}`,
+        description:
+          'Jelajahi proyek Ahmad Syam Farijal Hammi termasuk Roomio (Sistem Front-Desk Hotel Tauri v2 + SQLite), sistem POS toko mandiri, dan desain e-commerce.',
+      },
+      roomio: {
+        title: `Studi Kasus Roomio — Sistem Front-Desk Hotel | ${identity.shortName}`,
+        description:
+          'Studi kasus mendalam Roomio, aplikasi desktop front-desk hotel butik yang dibangun dengan Tauri v2, React 19, TypeScript, Tailwind CSS v4, dan SQLite lokal.',
+      },
+      about: {
+        title: `Tentang & Pengalaman — ${identity.shortName}`,
+        description:
+          'Kenali Ahmad Syam Farijal Hammi (Syam): pengalaman mengelola toko mandiri, web development & desain grafis lepas, persiapan JLPT N4 Jepang, pendidikan, dan keahlian.',
+      },
+      contact: {
+        title: `Kontak — ${identity.shortName}`,
+        description:
+          'Hubungi Ahmad Syam Farijal Hammi (Syam) untuk peluang di bidang hospitality, administrasi, desain grafis, atau pengembangan aplikasi digital praktis.',
+      },
+    },
     nav: {
+      home: 'Beranda',
+      work: 'Karya',
       about: 'Tentang',
-      works: 'Karya Pilihan',
-      education: 'Pendidikan',
-      experience: 'Pengalaman',
-      skills: 'Keahlian',
-      personal: 'Personal',
       contact: 'Kontak',
+      resume: 'CV (ATS)',
       menuAria: 'Buka atau tutup menu navigasi',
       langSwitchAria: 'Pilihan bahasa',
+      skipToContent: 'Langsung ke konten utama',
     },
     hero: {
+      availabilityBadge: 'Terbuka untuk peluang kerja · Menuju Jepang',
       eyebrow: `${identity.fullName} (${identity.nickname})`,
-      headline: 'Menekuni dunia hospitality, desain, dan ketertiban kerja.',
+      headline: 'Merancang sistem tenang untuk',
+      headlineAccent: 'hospitality, desain & ketertiban.',
       intro:
-        'Halo, saya Ahmad Syam Farijal Hammi—biasa dipanggil Syam. Saya senang membuat aplikasi yang praktis, menjaga alur kerja tetap teratur, dan merancang visual yang bersih. Saat ini saya berfokus mendalami hospitality, pekerjaan kreatif, dan administrasi, sembari mempersiapkan tujuan jangka panjang saya untuk bekerja di Jepang.',
-      ctaExperience: 'Lihat Pengalaman',
-      ctaSkills: 'Lihat Keahlian',
+        'Saya Ahmad Syam Farijal Hammi—biasa dipanggil Syam. Saya membangun aplikasi praktis, merancang visual yang bersih, dan menjaga operasional harian tetap tertib sembari mempersiapkan karier jangka panjang di Jepang.',
+      ctaWork: 'Lihat Karya Pilihan',
+      ctaAbout: 'Tentang & Pengalaman',
       ctaResume: 'Unduh CV (ATS)',
-      factBackgroundLabel: 'Pengalaman',
-      factBackgroundValue: '2 thn Web Dev Lepas, 3 thn Desain Grafis Lepas, 6 bln Pengelola Toko',
-      factDirectionLabel: 'Fokus Saat Ini',
-      factDirectionValue: 'Hospitality, Kreatif & Administrasi',
+      stats: [
+        { value: '3 thn', label: 'Desain Grafis Lepas' },
+        { value: '2 thn', label: 'Pengembangan Web Lepas' },
+        { value: '6 bln', label: 'Pengelola Toko Mandiri' },
+        { value: 'N4', label: 'Target JLPT Jepang' },
+      ],
       photoAlt:
         'Interior lobi hotel butik bernuansa gading hangat dengan bangku kayu ek, vas keramik hijau tua, dan cahaya pagi yang tenang',
       captionLeft: 'Ruang yang tenang, kerja yang teliti',
       captionRight: 'Terinspirasi ketertiban hospitality',
     },
+    homeSections: {
+      bentoKicker: 'Ringkasan',
+      bentoHeading: 'Ketertiban, provenance, dan karya praktis',
+      spotlightKicker: 'Studi Kasus Utama',
+      spotlightHeading: 'Roomio — Sistem Front-Desk Hotel',
+      spotlightCta: 'Lihat Studi Kasus & Demo Lengkap',
+      spotlightAllWork: 'Semua Karya',
+      capabilitiesKicker: 'Bidang Utama',
+      capabilitiesHeading: 'Area tempat saya berkontribusi paling optimal',
+      capabilitiesCta: 'Lihat keahlian & latar belakang lengkap',
+      ctaBannerKicker: 'Langkah Berikutnya',
+      ctaBannerHeading: 'Mencari rekan kerja yang teliti dan dapat diandalkan?',
+      ctaBannerDesc:
+        'Terbuka untuk dukungan hospitality, administrasi terstruktur, desain visual, maupun pengembangan alat digital praktis.',
+      ctaBannerPrimary: 'Mulai Percakapan',
+      ctaBannerSecondary: 'Unduh CV (ATS)',
+    },
     about: {
-      kicker: 'Sudut Pandang & Tujuan',
-      heading: 'Sedikit tentang cara saya bekerja',
+      kicker: 'Sudut Pandang & Cerita',
+      heading: 'Pendekatan yang tenang dan teliti pada setiap detail',
+      lead: 'Memadukan pekerjaan kreatif mandiri, pengembangan perangkat lunak praktis, dan tanggung jawab operasional penuh.',
+      storyKicker: 'Cara Saya Bekerja',
       paragraphs: [
         'Baik saat merapikan laporan spreadsheet harian, menata format dokumen, mendesain kebutuhan media sosial, maupun membangun aplikasi kecil dari awal, saya selalu mengutamakan kerapian dan konsistensi. Mengelola toko keluarga seorang diri melatih saya untuk bertanggung jawab penuh terhadap operasional dan memastikan setiap detail tidak terlewat.',
         'Saya membawa ketenangan dan ketelitian yang sama untuk pekerjaan digital maupun pekerjaan sehari-hari—mulai dari sanitasi data dan optimasi perangkat keras komputer hingga menjaga kebersihan dan kenyamanan lingkungan kerja.',
       ],
+      locationCard: {
+        kicker: 'Domisili & Mobilitas',
+        currentLabel: 'Berdomisili saat ini di',
+        currentValue: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor',
+        preferredLabel: 'Area kerja utama yang nyaman',
+        preferredAreas: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
+        openNote: 'Terbuka juga untuk penempatan di lokasi lain, dengan tujuan jangka panjang berkarier di Jepang.',
+      },
       goals: [
         {
           label: 'Fokus Saat Ini',
           title: 'Hospitality, Pekerjaan Kreatif & Administrasi',
           description:
-            'Saya ingin terus belajar dalam melayani orang dengan hangat, mendukung kelancaran administrasi harian, serta menghasilkan karya visual yang rapi.',
+            'Terus mendalami pelayanan yang hangat, kelancaran administrasi harian, serta menghasilkan karya visual yang rapi.',
         },
         {
           label: 'Cita-Cita Jangka Panjang',
           title: 'Bekerja di Jepang',
           jpNote: '日本で働くこと',
           description:
-            'Saya sedang tekun mempelajari bahasa Jepang dan mengasah keterampilan kerja dengan tujuan jangka panjang untuk tinggal dan berkarier di Jepang.',
+            'Tekun mempelajari bahasa Jepang dan mengasah keterampilan kerja dengan tujuan jangka panjang untuk tinggal dan berkarier di Jepang.',
         },
       ],
       japanFocus: {
@@ -534,7 +867,8 @@ export const profiles: Record<Locale, ProfileContent> = {
         kicker: 'Prinsip Kerja: Provenance & Kepercayaan',
         title: 'Provenance sama pentingnya dengan pekerjaan itu sendiri',
         lead: 'Kepercayaan tanpa kredibilitas dan rasa tanggung jawab akan cepat pudar. Karena itu, saya membiasakan provenance—dokumentasi dan bukti yang dapat diverifikasi—sebagai standar kerja di setiap hal yang saya kerjakan.',
-        quote: '“Kepercayaan tanpa kredibilitas atau rasa tanggung jawab akan mudah sirna; pembuktian dan catatan yang rapi membuat kerja dapat diandalkan.”',
+        quote:
+          '“Kepercayaan tanpa kredibilitas atau rasa tanggung jawab akan mudah sirna; pembuktian dan catatan yang rapi membuat kerja dapat diandalkan.”',
         practices: [
           'Pembuatan invoice yang terperinci, struk tercatat, dan pencatatan pengeluaran rapi',
           'Dokumentasi foto sebelum dan sesudah untuk kebersihan maupun penataan ruangan fisik',
@@ -545,14 +879,31 @@ export const profiles: Record<Locale, ProfileContent> = {
     },
     works: {
       kicker: 'Karya Pilihan',
-      heading: 'Aplikasi dan solusi digital',
-      lead: 'Sistem praktis yang dirancang berdasar alur kerja nyata perhotelan, ketertiban data, dan estetika arsitektur yang tenang.',
+      heading: 'Sistem praktis & karya visual',
+      lead: 'Proyek yang dibangun berdasar alur kerja nyata—memadukan disiplin perhotelan, ketertiban data, dan desain antarmuka yang tenang.',
+      filterAll: 'Semua Karya',
+      filters: [
+        { key: 'app', label: 'Aplikasi' },
+        { key: 'operations', label: 'Operasional & POS' },
+        { key: 'design', label: 'Desain Visual' },
+      ],
+      readCaseStudy: 'Baca Studi Kasus',
       items: [
         {
+          slug: 'roomio',
+          featured: true,
+          hasCaseStudy: true,
           title: 'Roomio — Hotel Front-Desk Management System',
+          shortTitle: 'Roomio Front-Desk System',
           category: 'Hospitality Desktop & Web App',
+          filterKey: 'app',
+          year: '2025–2026',
+          role: 'Desain UI & Pengembangan Desktop Full-Stack',
           summary:
-            'Sistem operasional meja depan (front-desk) hotel butik yang dirancang minimalis dan dibangun sebagai aplikasi desktop native menggunakan Tauri v2, React, TypeScript, Tailwind CSS, dan basis data lokal SQLite.',
+            'Sistem operasional meja depan (front-desk) hotel butik yang dirancang minimalis dan dibangun sebagai aplikasi desktop native menggunakan Tauri v2, React 19, TypeScript, Tailwind CSS v4, dan basis data lokal SQLite.',
+          impact: 'Operasional desktop offline-first dengan manajemen kamar, kartu RFID, dan buku tamu real-time.',
+          coverImage: '/images/roomio-overview.png',
+          coverAlt: 'Dasbor manajemen front-desk hotel butik Roomio yang menampilkan okupansi dan daftar tamu aktif',
           highlights: [
             'Alur check-in tamu lengkap dengan pilihan durasi harian atau per jam, pemilihan kamar, dan akses fasilitas (Kolam Renang, Gym, Kafetaria)',
             'Manajemen inventaris kamar dengan pemantauan status okupansi, housekeeping, dan pemeliharaan secara real-time',
@@ -562,7 +913,104 @@ export const profiles: Record<Locale, ProfileContent> = {
           ],
           tags: ['Tauri v2', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'SQLite', 'Desktop App', 'Hospitality'],
         },
+        {
+          slug: 'solo-store-pos',
+          hasCaseStudy: false,
+          title: 'Sistem POS Retail Mandiri & Buku Kas Harian',
+          shortTitle: 'POS Retail & Buku Kas',
+          category: 'Alat Operasional Internal',
+          filterKey: 'operations',
+          year: '2024–2025',
+          role: 'Pengelola Toko Mandiri & Pengembang',
+          summary:
+            'Aplikasi Point of Sales khusus dan pencatatan Google Sheets terstruktur untuk mengelola operasional toko keluarga seorang diri—menyatukan kasir, stok barang, pembelian, dan rekam jejak pengeluaran harian.',
+          impact: 'Memperlancar operasional toko mandiri dengan rekonsiliasi harian yang jelas tanpa catatan stok hilang.',
+          coverImage: '/images/atelier-still.jpg',
+          coverAlt: 'Meja kerja dan buku catatan terstruktur yang melambangkan operasional toko dan pencatatan harian',
+          highlights: [
+            'Aplikasi POS ringan yang disesuaikan khusus dengan katalog produk dan kecepatan kasir harian',
+            'Log transaksi Google Sheets terstruktur untuk pembelian, pengecekan stok, dan ringkasan harian',
+            'Pencatatan struk dan pengeluaran terperinci untuk transparansi laporan usaha keluarga',
+          ],
+          tags: ['Point of Sales', 'Web App', 'Google Sheets', 'Inventaris', 'Operasional'],
+        },
+        {
+          slug: 'ecommerce-brand-visuals',
+          hasCaseStudy: false,
+          title: 'Sistem Visual E-Commerce & Media Sosial',
+          shortTitle: 'Sistem Visual E-Commerce',
+          category: 'Desain Grafis & Dukungan Klien',
+          filterKey: 'design',
+          year: '2021–2024',
+          role: 'Desainer Grafis Lepas',
+          summary:
+            'Tiga tahun kerja mandiri menghasilkan grafis promosi yang rapi, banner produk, konten media sosial, dan penyuntingan video singkat disertai komunikasi pelanggan e-commerce yang responsif.',
+          impact: 'Identitas visual konsisten di toko daring dipadukan dengan komunikasi klien yang ramah dan jelas.',
+          coverImage: '/images/hospitality-hero.jpg',
+          coverAlt: 'Estetika editorial hangat yang merepresentasikan arahan visual bersih dan tata letak rapi',
+          highlights: [
+            'Banner promosi, carousel media sosial, dan visual produk toko daring yang bersih',
+            'Penyuntingan video promosi singkat menggunakan CapCut',
+            'Pengelolaan versi aset desain yang rapi dan komunikasi pelanggan e-commerce yang responsif',
+          ],
+          tags: ['Photoshop', 'Illustrator', 'Canva', 'CapCut', 'E-Commerce'],
+        },
       ],
+      roomioCaseStudy: {
+        backLabel: 'Kembali ke Karya Pilihan',
+        badge: 'Aplikasi Desktop Native (Tauri v2 + SQLite)',
+        overviewKicker: 'Studi Kasus',
+        overviewHeading: 'Merancang ruang kerja front-desk yang tenang dan taktil untuk hotel butik',
+        challengeTitle: 'Tantangan Operasional',
+        challengeBody:
+          'Banyak sistem front-desk hotel terasa padat, lambat, dan bergantung penuh pada koneksi internet. Staf resepsionis membutuhkan antarmuka yang tenang dan mudah dibaca agar check-in tamu, status kamar, kartu RFID, dan tagihan dapat ditangani akurat dalam hitungan detik—bahkan saat offline.',
+        solutionTitle: 'Pendekatan Arsitektur',
+        solutionBody:
+          'Roomio memadukan antarmuka bernuansa hospitality yang tenang dengan keandalan desktop native melalui Tauri v2 dan penyimpanan SQLite lokal (dengan fallback browser otomatis). Setiap modul—dari registrasi harian/per jam hingga jadwal shift staf—mengikuti hierarki visual yang jelas dan pencatatan folio yang dapat diverifikasi.',
+        demoCaption:
+          'Rekaman interaksi langsung pada antarmuka desktop native Roomio (Tauri v2 + SQLite).',
+        highlightsTitle: 'Sorotan Fitur & Alur Kerja',
+        stackTitle: 'Teknologi & Arsitektur',
+        galleryTitle: 'Tangkapan Layar Antarmuka & Modul',
+        galleryHint: 'Klik tangkapan layar untuk memperbesar',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Desktop (Tauri v2) & Web',
+          databaseLabel: 'Penyimpanan',
+          databaseValue: 'SQLite Lokal + Fallback',
+          roleLabel: 'Peran',
+          roleValue: 'Desain UI & Rekayasa',
+          domainLabel: 'Bidang',
+          domainValue: 'Hospitality Butik',
+        },
+        gallery: [
+          {
+            src: '/images/roomio-overview.png',
+            title: 'Ringkasan Okupansi & Meja Depan',
+            desc: 'Tingkat hunian, kartu RFID aktif, dan daftar tamu menginap.',
+          },
+          {
+            src: '/images/roomio-rooms-suites.png',
+            title: 'Katalog Kamar & Suite',
+            desc: 'Filter status kamar (Tersedia, Terisi, Pembersihan, Perbaikan).',
+          },
+          {
+            src: '/images/roomio-checkin-flow.png',
+            title: 'Alur Registrasi Tamu (Check-In)',
+            desc: 'Pilihan durasi harian atau jam, pass fasilitas, dan kalkulasi folio.',
+          },
+          {
+            src: '/images/roomio-charges-drawer.png',
+            title: 'Pencatatan Biaya & Layanan',
+            desc: 'Menu cepat room service, restoran, minibar, dan kafetaria.',
+          },
+          {
+            src: '/images/roomio-staff-shifts.png',
+            title: 'Manajemen Staf & Jadwal Tugas',
+            desc: 'Pelacakan kehadiran concierge, front desk, housekeeping, dan manajer.',
+          },
+        ],
+      },
     },
     education: {
       kicker: 'Pendidikan',
@@ -571,29 +1019,29 @@ export const profiles: Record<Locale, ProfileContent> = {
       items: [
         {
           school: 'S1 Institut Teknologi Insan Cendekia Mandiri Sidoarjo',
-          period: '2025 - 2026',
+          period: '2025 – 2026',
           major: 'Jurusan Teknik Informatika',
           statusNote: 'Sedang Cuti Kuliah',
         },
         {
           school: 'SMK Pawiyatan Surabaya',
-          period: '2017 - 2020',
+          period: '2017 – 2020',
           major: 'Jurusan Multimedia',
         },
         {
           school: 'SMP Praja Mukti Surabaya',
-          period: '2014 - 2017',
+          period: '2014 – 2017',
         },
         {
           school: 'SD Serbaguna',
-          period: '2007 - 2014',
+          period: '2007 – 2014',
         },
       ],
     },
     experience: {
       kicker: 'Pengalaman',
       heading: 'Pekerjaan yang saya jalani secara langsung',
-      lead: 'Pengalaman saya memadukan pekerjaan desain grafis secara mandiri dan pengelolaan seluruh operasional toko keluarga seorang diri—membentuk sisi kreatif sekaligus kedisiplinan kerja harian.',
+      lead: 'Memadukan pekerjaan desain grafis secara mandiri dan pengelolaan seluruh operasional toko keluarga seorang diri—membentuk sisi kreatif sekaligus kedisiplinan kerja harian.',
       items: [
         {
           role: 'Pengelola Toko (Store Manager)',
@@ -748,9 +1196,28 @@ export const profiles: Record<Locale, ProfileContent> = {
       copyAria: 'Salin alamat email',
       whatsappLabel: 'WhatsApp',
       resumeLabel: 'Unduh CV (ATS)',
-      location: 'Terbuka untuk peluang kerja, menuju Jepang',
+      location: 'Domisili Kab. Bogor · Nyaman di Bogor, Jakarta, Surabaya, Sidoarjo & terbuka lokasi lain',
+      responseTime: 'Biasanya merespons dalam 24 jam',
       footerNote: 'Dibangun dengan tenang menggunakan Astro.',
       backToTop: 'Kembali ke atas',
+      form: {
+        kicker: 'Pesan Singkat',
+        heading: 'Kirim catatan langsung',
+        nameLabel: 'Nama Anda',
+        namePlaceholder: 'mis. Budi / Tim Rekrutmen',
+        topicLabel: 'Topik',
+        topics: [
+          'Peluang Hospitality & Operasional',
+          'Dukungan Administrasi & Data',
+          'Desain Grafis / Pekerjaan Kreatif',
+          'Proyek Aplikasi Web atau Desktop',
+          'Pertanyaan Umum',
+        ],
+        messageLabel: 'Pesan',
+        messagePlaceholder: 'Ceritakan singkat mengenai peran, proyek, atau peluang yang ditawarkan...',
+        sendEmail: 'Buka di Email',
+        sendWhatsapp: 'Kirim via WhatsApp',
+      },
     },
   },
 };
