@@ -11,7 +11,9 @@ const { locale } = Astro.props;
 const content = getProfile(locale);
 const resumeUrl = getResumeUrl(locale);
 const { contact, nav } = content;
-const year = new Date().getFullYear();
+const startYear = 2021;
+const currentYear = new Date().getFullYear();
+const yearRange = currentYear > startYear ? `${startYear}–${currentYear}` : `${startYear}`;
 
 const footerLinks = [
   { label: nav.home, href: getRoutePath('home', locale) },
@@ -101,7 +103,7 @@ const footerLinks = [
 
     <div class="footer-bottom">
       <p class="footer-credit">
-        © {year} {identity.fullName}. {contact.footerNote}
+        © {yearRange} {identity.fullName}. {contact.footerNote}
       </p>
 
       <a href="#top" class="back-top">

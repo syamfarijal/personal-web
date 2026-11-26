@@ -723,7 +723,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       resumeLabel: 'Download CV (ATS)',
       location: 'Based in Bogor · Open to Jabodetabek, Surabaya, Sidoarjo, Remote & Relocation',
       responseTime: 'Usually responds within 24 hours',
-      footerNote: 'Crafted calmly with Astro.',
+      footerNote: 'All rights reserved. Designed with calm intent and provenance.',
       backToTop: 'Back to top',
       form: {
         kicker: 'Quick Message',
@@ -1206,7 +1206,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       resumeLabel: 'Unduh CV (ATS)',
       location: 'Domisili Bogor · Siap penempatan Jabodetabek, Surabaya, Sidoarjo, Remote & Relokasi',
       responseTime: 'Biasanya merespons dalam 24 jam',
-      footerNote: 'Dibangun dengan tenang menggunakan Astro.',
+      footerNote: 'Hak cipta dilindungi. Dirancang dengan ketelitian dan integritas.',
       backToTop: 'Kembali ke atas',
       form: {
         kicker: 'Pesan Singkat',
