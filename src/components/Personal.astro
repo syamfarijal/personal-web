@@ -1,0 +1,173 @@
+---
+import { Tv, Gamepad2, Code2, BookOpen } from 'lucide-astro';
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { personal } = getProfile(locale);
+---
+
+<section id="personal" class="section">
+  <div class="container personal-layout">
+    <figure class="personal-photo-wrap" data-reveal>
+      <div class="photo-frame personal-photo">
+        <img
+          src="/images/atelier-still.jpg"
+          alt={personal.photoAlt}
+          width="1024"
+          height="768"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="personal-caption">{personal.photoCaption}</figcaption>
+    </figure>
+
+    <div class="personal-content">
+      <div data-reveal>
+        <p class="section-kicker">{personal.kicker}</p>
+        <h2 class="section-heading">{personal.heading}</h2>
+        <p class="section-lead">{personal.intro}</p>
+      </div>
+
+      <div class="interests-grid" data-reveal style="--reveal-delay: 100ms">
+        {personal.interests.map((interest) => (
+          <div class="interest-row">
+            <span class="interest-icon" aria-hidden="true">
+              {interest.icon === 'tv' && <Tv size={17} stroke-width={1.6} />}
+              {interest.icon === 'gamepad' && <Gamepad2 size={17} stroke-width={1.6} />}
+              {interest.icon === 'code' && <Code2 size={17} stroke-width={1.6} />}
+              {interest.icon === 'book' && <BookOpen size={17} stroke-width={1.6} />}
+            </span>
+            <div>
+              <h3 class="interest-title">{interest.title}</h3>
+              <p class="interest-note">{interest.note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <aside class="honest-note" data-reveal style="--reveal-delay: 180ms">
+        <p class="honest-eyebrow">{personal.honestNote.eyebrow}</p>
+        <h3 class="honest-title">{personal.honestNote.title}</h3>
+        <p class="honest-body">{personal.honestNote.body}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .personal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .personal-photo-wrap {
+    margin: 0;
+    position: sticky;
+    top: 108px;
+  }
+
+  .personal-photo {
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 24px 50px -36px rgba(23, 51, 38, 0.32);
+  }
+
+  .personal-caption {
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .personal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .interest-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .interest-icon {
+    flex-shrink: 0;
+    color: var(--forest);
+    margin-top: 0.2rem;
+    opacity: 0.85;
+  }
+
+  .interest-title {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.25rem;
+  }
+
+  .interest-note {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .honest-note {
+    background-color: var(--bg-linen);
+    border: 1px solid var(--border-subtle);
+    border-left: 2.5px solid var(--forest);
+    border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+    padding: clamp(1.4rem, 3vw, 1.9rem);
+  }
+
+  .honest-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.55rem;
+  }
+
+  .honest-title {
+    font-size: 1.42rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.65rem;
+  }
+
+  .honest-body {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .personal-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .personal-photo-wrap {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .interests-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

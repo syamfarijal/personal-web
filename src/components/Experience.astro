@@ -1,0 +1,173 @@
+---
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { experience } = getProfile(locale);
+---
+
+<section id="experience" class="section section-tinted">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <p class="section-kicker">{experience.kicker}</p>
+      <h2 class="section-heading">{experience.heading}</h2>
+      <p class="section-lead">{experience.lead}</p>
+    </div>
+
+    <div class="experience-list">
+      {experience.items.map((item, index) => (
+        <article
+          class="exp-card"
+          data-reveal
+          style={`--reveal-delay: ${index * 120}ms`}
+        >
+          <div class="exp-meta">
+            <span class="exp-index">0{index + 1}</span>
+            <p class="exp-duration">{item.duration}</p>
+            <p class="exp-context">{item.context}</p>
+          </div>
+
+          <div class="exp-body">
+            <h3 class="exp-role">{item.role}</h3>
+            <p class="exp-summary">{item.summary}</p>
+
+            <ul class="exp-highlights">
+              {item.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition:
+      transform var(--transition-base),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-base);
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--forest);
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform var(--transition-base);
+  }
+
+  .exp-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 44px -32px rgba(23, 51, 38, 0.35);
+  }
+
+  .exp-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .exp-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.25rem;
+  }
+
+  .exp-index {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--brass);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-duration {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  .exp-context {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .exp-role {
+    font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+    color: var(--ink-primary);
+    margin-bottom: 0.85rem;
+  }
+
+  .exp-summary {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+    max-width: 62ch;
+    margin-bottom: 1.4rem;
+  }
+
+  .exp-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 1.2rem 0 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .exp-highlights li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  .exp-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 5px;
+    height: 1px;
+    background-color: var(--brass);
+  }
+
+  @media (max-width: 768px) {
+    .exp-card {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

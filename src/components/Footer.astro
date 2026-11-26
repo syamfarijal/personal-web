@@ -1,0 +1,295 @@
+---
+import { Mail, Phone, Copy, Check, ArrowUp, ArrowUpRight, FileText } from 'lucide-astro';
+import { getProfile, identity, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = getProfile(locale);
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="site-footer">
+  <div class="container">
+    <div class="footer-top" data-reveal>
+      <div class="footer-copy">
+        <p class="footer-kicker">{contact.kicker}</p>
+        <h2 class="footer-heading">{contact.heading}</h2>
+        <p class="footer-desc">{contact.description}</p>
+      </div>
+
+      <div class="footer-actions">
+        <div class="contact-group">
+          <a href={`mailto:${identity.email}`} class="footer-link">
+            <Mail size={17} stroke-width={1.6} />
+            <span>{identity.email}</span>
+          </a>
+
+          <a
+            href={identity.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            <Phone size={17} stroke-width={1.6} />
+            <span>{identity.phoneDisplay}</span>
+            <ArrowUpRight size={15} stroke-width={1.6} class="link-arrow" />
+          </a>
+        </div>
+
+        <div class="footer-utilities">
+          <button
+            type="button"
+            class="utility-btn"
+            data-copy-email={identity.email}
+            aria-label={contact.copyAria}
+          >
+            <span class="copy-default">
+              <Copy size={14} stroke-width={1.6} />
+              <span>{contact.copyLabel}</span>
+            </span>
+            <span class="copy-done" aria-live="polite">
+              <Check size={14} stroke-width={1.8} />
+              <span>{contact.copiedLabel}</span>
+            </span>
+          </button>
+
+          <a
+            href={identity.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="utility-btn"
+          >
+            <span>{contact.whatsappLabel}</span>
+            <ArrowUpRight size={14} stroke-width={1.6} />
+          </a>
+
+          <a
+            href={identity.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="utility-btn"
+            title="Curriculum Vitae (ATS Friendly)"
+          >
+            <FileText size={14} stroke-width={1.6} />
+            <span>{contact.resumeLabel}</span>
+          </a>
+        </div>
+
+        <p class="footer-location">{contact.location}</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-credit">
+        © {year} {identity.fullName}. {contact.footerNote}
+      </p>
+
+      <a href="#top" class="back-top">
+        <span>{contact.backToTop}</span>
+        <ArrowUp size={15} stroke-width={1.6} />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.copyEmail;
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.classList.add('is-copied');
+      window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+      }, 2200);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-forest);
+    color: var(--ink-on-forest);
+    padding: clamp(4rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid rgba(246, 243, 236, 0.14);
+  }
+
+  .footer-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c8b89a;
+    margin-bottom: 1rem;
+  }
+
+  .footer-kicker::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background-color: #c8b89a;
+    opacity: 0.7;
+  }
+
+  .footer-heading {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    color: var(--ink-on-forest);
+    margin-bottom: 1rem;
+  }
+
+  .footer-desc {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: var(--ink-on-forest-muted);
+    max-width: 52ch;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .contact-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.1vw, 1.62rem);
+    color: var(--ink-on-forest);
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(246, 243, 236, 0.24);
+    transition: border-color var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .footer-link:hover {
+    border-color: var(--ink-on-forest);
+    opacity: 0.92;
+  }
+
+  .footer-link :global(.link-arrow) {
+    opacity: 0.7;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .footer-link:hover :global(.link-arrow) {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  .footer-utilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .utility-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(246, 243, 236, 0.24);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-on-forest);
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .utility-btn:hover {
+    background-color: rgba(246, 243, 236, 0.08);
+    border-color: rgba(246, 243, 236, 0.45);
+  }
+
+  .copy-default,
+  .copy-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .copy-done {
+    display: none;
+  }
+
+  .utility-btn.is-copied .copy-default {
+    display: none;
+  }
+
+  .utility-btn.is-copied .copy-done {
+    display: inline-flex;
+    color: #c8b89a;
+  }
+
+  .footer-location {
+    font-size: 0.84rem;
+    color: var(--ink-on-forest-muted);
+    margin-top: 0.15rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    font-size: 0.84rem;
+    color: var(--ink-on-forest-muted);
+  }
+
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink-on-forest);
+    transition: opacity var(--transition-fast);
+  }
+
+  .back-top svg {
+    transition: transform var(--transition-fast);
+  }
+
+  .back-top:hover {
+    opacity: 0.85;
+  }
+
+  .back-top:hover svg {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 820px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

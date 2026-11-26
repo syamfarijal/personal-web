@@ -1,0 +1,252 @@
+---
+import { FileSpreadsheet, PenTool, Laptop, Home } from 'lucide-astro';
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { skills } = getProfile(locale);
+---
+
+<section id="skills" class="section section-tinted">
+  <div class="container">
+    <div class="skills-head" data-reveal>
+      <div>
+        <p class="section-kicker">{skills.kicker}</p>
+        <h2 class="section-heading">{skills.heading}</h2>
+        <p class="section-lead">{skills.lead}</p>
+      </div>
+
+      <div class="skills-tabs" role="tablist" aria-label={skills.filterAria}>
+        <button
+          type="button"
+          class="skill-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-skill-filter="all"
+        >
+          {skills.allTab}
+        </button>
+        {skills.categories.map((cat) => (
+          <button
+            type="button"
+            class="skill-tab"
+            role="tab"
+            aria-selected="false"
+            data-skill-filter={cat.id}
+          >
+            {cat.tabLabel}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="skills-grid" data-skills-grid>
+      {skills.categories.map((category, index) => (
+        <article
+          class="skill-card"
+          data-skill-card={category.id}
+          data-reveal
+          style={`--reveal-delay: ${index * 85}ms`}
+        >
+          <header class="skill-card-head">
+            <div class="skill-icon" aria-hidden="true">
+              {category.icon === 'spreadsheet' && <FileSpreadsheet size={18} stroke-width={1.6} />}
+              {category.icon === 'pen' && <PenTool size={18} stroke-width={1.6} />}
+              {category.icon === 'laptop' && <Laptop size={18} stroke-width={1.6} />}
+              {category.icon === 'home' && <Home size={18} stroke-width={1.6} />}
+            </div>
+            <div>
+              <h3 class="skill-card-title">{category.title}</h3>
+              <p class="skill-card-sub">{category.subtitle}</p>
+            </div>
+          </header>
+
+          <ul class="skill-list">
+            {category.items.map((item) => (
+              <li class="skill-item">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-skill-card]');
+  const grid = document.querySelector<HTMLElement>('[data-skills-grid]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.skillFilter || 'all';
+
+      tabs.forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      grid?.classList.toggle('is-single', target !== 'all');
+
+      cards.forEach((card) => {
+        const matches = target === 'all' || card.dataset.skillCard === target;
+        card.classList.toggle('is-hidden', !matches);
+      });
+    });
+  });
+</script>
+
+<style>
+  .skills-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .skills-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .skill-tab {
+    position: relative;
+    padding: 0.65rem 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .skill-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1.5px;
+    background-color: var(--forest);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--transition-base);
+  }
+
+  .skill-tab:hover {
+    color: var(--ink-primary);
+  }
+
+  .skill-tab.is-active {
+    color: var(--forest);
+  }
+
+  .skill-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skills-grid.is-single {
+    grid-template-columns: minmax(0, 720px);
+  }
+
+  .skill-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition:
+      transform var(--transition-base),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-base),
+      opacity var(--transition-fast);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: 0 18px 40px -30px rgba(23, 51, 38, 0.32);
+  }
+
+  .skill-card.is-hidden {
+    display: none;
+  }
+
+  .skill-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .skill-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forest);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-ivory);
+    margin-top: 0.15rem;
+  }
+
+  .skill-card-title {
+    font-size: 1.48rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .skill-card-sub {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .skill-item {
+    padding: 0.62rem 0;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+    transition: color var(--transition-fast), padding-left var(--transition-fast);
+  }
+
+  .skill-item:hover {
+    color: var(--forest);
+    padding-left: 0.3rem;
+  }
+
+  @media (max-width: 860px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .skill-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

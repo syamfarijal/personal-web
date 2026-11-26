@@ -1,0 +1,521 @@
+---
+import 'vidstack/player/styles/default/theme.css';
+import 'vidstack/player/styles/default/layouts/video.css';
+import { Hotel, Monitor, Layers, Image as ImageIcon } from 'lucide-astro';
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { works } = getProfile(locale);
+
+const gallery = [
+  {
+    src: '/images/roomio-overview.png',
+    title: locale === 'id' ? 'Ringkasan Okupansi & Meja Depan' : 'Operations Pulse & Front Desk',
+    desc: locale === 'id' ? 'Tingkat hunian, kartu RFID aktif, dan daftar tamu menginap.' : 'Occupancy rate, active RFID keycards, and in-house guest ledger.',
+  },
+  {
+    src: '/images/roomio-rooms-suites.png',
+    title: locale === 'id' ? 'Katalog Kamar & Suite' : 'Rooms & Suites Gallery',
+    desc: locale === 'id' ? 'Filter status kamar (Tersedia, Terisi, Pembersihan, Perbaikan).' : 'Floor and status filtering (Available, Occupied, Housekeeping, Maintenance).',
+  },
+  {
+    src: '/images/roomio-checkin-flow.png',
+    title: locale === 'id' ? 'Alur Registrasi Tamu (Check-In)' : 'Guest Arrival & Check-In Flow',
+    desc: locale === 'id' ? 'Pilihan durasi harian atau jam, pass fasilitas, dan kalkulasi folio.' : 'Hourly/daily stay modes, facility access passes, and live folio calculation.',
+  },
+  {
+    src: '/images/roomio-charges-drawer.png',
+    title: locale === 'id' ? 'Pencatatan Biaya & Layanan' : 'Services & Extra Charges Drawer',
+    desc: locale === 'id' ? 'Menu cepat room service, restoran, minibar, dan kafetaria.' : 'Quick order logging for room service, dining, minibar, and cafeteria.',
+  },
+  {
+    src: '/images/roomio-staff-shifts.png',
+    title: locale === 'id' ? 'Manajemen Staf & Jadwal Tugas' : 'Staff Rosters & Shift Management',
+    desc: locale === 'id' ? 'Pelacakan kehadiran concierge, front desk, housekeeping, dan manajer.' : 'Live attendance tracking across concierge, front desk, housekeeping, and management.',
+  },
+];
+---
+
+<section id="works" class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <p class="section-kicker">{works.kicker}</p>
+      <h2 class="section-heading">{works.heading}</h2>
+      <p class="section-lead">{works.lead}</p>
+    </div>
+
+    <div class="works-container">
+      {works.items.map((project, index) => (
+        <article
+          class="project-card"
+          data-reveal
+          style={`--reveal-delay: ${index * 110}ms`}
+        >
+          <!-- Header Bar -->
+          <div class="project-header">
+            <div class="project-meta-row">
+              <span class="project-icon" aria-hidden="true">
+                <Hotel size={18} stroke-width={1.6} />
+              </span>
+              <span class="project-category">{project.category}</span>
+            </div>
+
+            <span class="desktop-badge">
+              <Monitor size={14} stroke-width={1.6} />
+              <span>Native Desktop App (Tauri v2 + SQLite)</span>
+            </span>
+          </div>
+
+          <!-- Title & Summary Header -->
+          <div class="project-headline-block">
+            <h3 class="project-title">{project.title}</h3>
+            <p class="project-summary">{project.summary}</p>
+          </div>
+
+          <!-- Big Prominent Full-Width Vidstack Video Player -->
+          <div class="video-showcase">
+            <div class="video-window-frame">
+              <div class="video-window-bar">
+                <div class="window-controls" aria-hidden="true">
+                  <span class="control-dot dot-red"></span>
+                  <span class="control-dot dot-amber"></span>
+                  <span class="control-dot dot-green"></span>
+                </div>
+                <span class="window-title">Roomio — Front Desk Operations Demo (Desktop Application)</span>
+              </div>
+
+              <media-player
+                title="Roomio Hotel Front-Desk System Demo"
+                src="/videos/roomio-demo.mp4"
+                poster="/images/roomio-overview.png"
+                class="roomio-player"
+              >
+                <media-provider></media-provider>
+                <media-video-layout></media-video-layout>
+              </media-player>
+            </div>
+
+            <p class="video-caption">
+              <span>{locale === 'id' ? 'Rekaman interaksi langsung pada antarmuka desktop native Roomio (Tauri v2 + SQLite)' : 'Live interaction recording of the Roomio native desktop application (Tauri v2 + SQLite)'}</span>
+            </p>
+          </div>
+
+          <!-- Feature Highlights & Technical Tags -->
+          <div class="project-details-grid">
+            <div class="highlights-box">
+              <p class="highlights-title">
+                <Layers size={15} stroke-width={1.6} />
+                <span>{locale === 'id' ? 'Sorotan Fitur & Alur Kerja' : 'Key Workflow Highlights'}</span>
+              </p>
+              <ul class="project-highlights">
+                {project.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="tags-box">
+              <p class="tags-box-title">{locale === 'id' ? 'Teknologi & Fondasi' : 'Technologies & Architecture'}</p>
+              <div class="project-tags">
+                {project.tags.map((tag) => (
+                  <span class="project-tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Curated UI Gallery Carousel -->
+          <div class="gallery-section">
+            <div class="gallery-title-row">
+              <ImageIcon size={15} stroke-width={1.6} />
+              <h4 class="gallery-heading">
+                {locale === 'id' ? 'Tangkapan Layar Antarmuka & Modul' : 'System Interface & Module Screenshots'}
+              </h4>
+            </div>
+
+            <div class="gallery-grid">
+              {gallery.map((item) => (
+                <div class="gallery-card">
+                  <div class="gallery-frame">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="gallery-meta">
+                    <p class="gallery-item-title">{item.title}</p>
+                    <p class="gallery-item-desc">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import 'vidstack/player';
+  import 'vidstack/player/layouts/default';
+  import 'vidstack/player/ui';
+</script>
+
+<style>
+  .section-header {
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .works-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .project-card {
+    position: relative;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    transition:
+      border-color var(--transition-fast),
+      box-shadow var(--transition-base);
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 44px -32px rgba(23, 51, 38, 0.35);
+  }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+  }
+
+  .project-meta-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .project-icon {
+    color: var(--forest);
+    display: inline-flex;
+  }
+
+  .project-category {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  .desktop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--forest);
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-strong);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.02em;
+  }
+
+  .project-headline-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 84ch;
+  }
+
+  .project-title {
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    color: var(--ink-primary);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .project-summary {
+    font-size: 1.02rem;
+    line-height: 1.82;
+    color: var(--ink-secondary);
+  }
+
+  /* Big Prominent Video Showcase */
+  .video-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .video-window-frame {
+    background-color: #0d1210;
+    border: 1px solid rgba(27, 59, 44, 0.3);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 24px 60px -28px rgba(13, 18, 16, 0.55);
+  }
+
+  .video-window-bar {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background-color: #151d18;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .window-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-right: 0.85rem;
+  }
+
+  .control-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .dot-red {
+    background-color: #e06c75;
+  }
+
+  .dot-amber {
+    background-color: #e5c07b;
+  }
+
+  .dot-green {
+    background-color: #98c379;
+  }
+
+  .window-title {
+    font-size: 0.76rem;
+    font-family: var(--font-sans);
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.03em;
+  }
+
+  .roomio-player {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    --media-brand: var(--forest);
+    --media-focus-ring-color: var(--forest);
+    background-color: #0b0f0d;
+  }
+
+  .video-caption {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+    padding-left: 0.25rem;
+  }
+
+  /* Details Grid */
+  .project-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 1.5rem;
+  }
+
+  .highlights-box {
+    background-color: var(--bg-linen);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.4rem;
+  }
+
+  .highlights-title,
+  .tags-box-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 0.95rem;
+  }
+
+  .project-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .project-highlights li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  .project-highlights li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 5px;
+    height: 1px;
+    background-color: var(--brass);
+  }
+
+  .tags-box {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.75rem;
+  }
+
+  .project-tag {
+    font-size: 0.82rem;
+    color: var(--forest);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Gallery Section */
+  .gallery-section {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .gallery-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--brass);
+  }
+
+  .gallery-heading {
+    font-size: 0.78rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gallery-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 28px -20px rgba(23, 51, 38, 0.3);
+  }
+
+  .gallery-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #101512;
+  }
+
+  .gallery-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+  }
+
+  .gallery-card:hover .gallery-frame img {
+    transform: scale(1.03);
+  }
+
+  .gallery-meta {
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .gallery-item-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .gallery-item-desc {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .project-details-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .window-title {
+      display: none;
+    }
+  }
+</style>

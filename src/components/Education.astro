@@ -1,0 +1,123 @@
+---
+import { getProfile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { education } = getProfile(locale);
+---
+
+<section id="education" class="section">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <p class="section-kicker">{education.kicker}</p>
+      <h2 class="section-heading">{education.heading}</h2>
+      <p class="section-lead">{education.lead}</p>
+    </div>
+
+    <div class="edu-timeline">
+      {education.items.map((item, index) => (
+        <article
+          class="edu-card"
+          data-reveal
+          style={`--reveal-delay: ${index * 90}ms`}
+        >
+          <div class="edu-meta">
+            <span class="edu-period">{item.period}</span>
+            {item.statusNote && (
+              <span class="edu-status-badge">{item.statusNote}</span>
+            )}
+          </div>
+
+          <div class="edu-main">
+            <h3 class="edu-school">{item.school}</h3>
+            {item.major && <p class="edu-major">{item.major}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 900px;
+  }
+
+  .edu-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: baseline;
+    padding: clamp(1.4rem, 2.8vw, 1.85rem);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition:
+      transform var(--transition-base),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-base);
+  }
+
+  .edu-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 16px 36px -28px rgba(23, 51, 38, 0.32);
+  }
+
+  .edu-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+  }
+
+  .edu-period {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: 0.02em;
+  }
+
+  .edu-status-badge {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--brass);
+    letter-spacing: 0.04em;
+  }
+
+  .edu-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .edu-school {
+    font-size: clamp(1.22rem, 2vw, 1.45rem);
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .edu-major {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 680px) {
+    .edu-card {
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+  }
+</style>
