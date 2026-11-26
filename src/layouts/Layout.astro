@@ -51,6 +51,37 @@ const description = Astro.props.description ?? content.metaDescription;
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      (function() {
+        try {
+          const STORAGE_KEY = 'syam_locale_pref';
+          const savedPref = localStorage.getItem(STORAGE_KEY);
+          const pathname = window.location.pathname;
+          const isEnPath = pathname.startsWith('/en/') || pathname === '/en';
+
+          if (savedPref) {
+            // User explicitly chose a language before
+            if (savedPref === 'en' && !isEnPath) {
+              const target = '/en' + (pathname === '/' ? '/' : pathname);
+              window.location.replace(target);
+            } else if (savedPref === 'id' && isEnPath) {
+              const target = pathname.replace(/^\/en/, '') || '/';
+              window.location.replace(target);
+            }
+          } else {
+            // First visit: detect browser language
+            const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            const isIndonesian = /^id\b/i.test(browserLang);
+
+            if (!isIndonesian && !isEnPath) {
+              // Default international / non-Indonesian visitor to /en/
+              const target = '/en' + (pathname === '/' ? '/' : pathname);
+              window.location.replace(target);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body id="top">
     <a href="#main-content" class="skip-link">{content.nav.skipToContent}</a>

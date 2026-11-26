@@ -1,6 +1,6 @@
 ---
 import { ArrowRight, FileText } from 'lucide-astro';
-import { getProfile, identity, type Locale } from '../data/profile';
+import { getProfile, getResumeUrl, type Locale } from '../data/profile';
 import { getRoutePath } from '../data/seo';
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const { hero } = getProfile(locale);
+const resumeUrl = getResumeUrl(locale);
 ---
 
 <section class="hero">
@@ -37,7 +38,7 @@ const { hero } = getProfile(locale);
             <span>{hero.ctaAbout}</span>
           </a>
           <a
-            href={identity.resumeUrl}
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-subtle"

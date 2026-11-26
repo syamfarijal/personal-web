@@ -1,0 +1,148 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Definisi Warna
+\definecolor{primary}{RGB}{20, 35, 55}
+\definecolor{darkgray}{RGB}{45, 45, 45}
+\definecolor{muted}{RGB}{90, 95, 105}
+\definecolor{rulecolor}{RGB}{190, 200, 210}
+
+% Exact 1-page TeX dimension calibration for ID
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\textwidth}{182mm}
+\setlength{\textheight}{268mm}
+\setlength{\oddsidemargin}{-11mm}
+\setlength{\evensidemargin}{-11mm}
+\setlength{\topmargin}{-17mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\footskip}{0mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\pagestyle{empty}
+
+% Clickable link macro via native pdfTeX primitive
+\newcommand{\pdflink}[2]{%
+  \pdfstartlink user {/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >>}%
+  {\color{primary}#2}%
+  \pdfendlink%
+}
+
+% Custom section command using pure TeX
+\newcommand{\resumesection}[1]{%
+    \vspace{3.5pt}%
+    {\large\bfseries\color{primary}\uppercase{#1}}\\[-4.5pt]%
+    {\color{rulecolor}\rule{\textwidth}{0.75pt}}\\[1.5pt]%
+}
+
+% Custom compact itemize
+\newenvironment{resumeitems}{%
+    \begin{list}{\textbullet}{%
+        \setlength{\topsep}{0.2pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\itemsep}{0.5pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\leftmargin}{11pt}%
+        \setlength{\labelwidth}{7pt}%
+        \setlength{\labelsep}{4pt}%
+    }%
+}{\end{list}}
+
+\begin{document}
+
+% HEADER WITH COMFORTABLE PADDING
+\vspace*{2pt}
+\begin{center}
+    {\Huge \textbf{\color{primary} Ahmad Syam Farijal Hammi}} \\[2pt]
+    {\large \textbf{\color{darkgray} Spesialis Operasional \;\textbullet\; Pengembang Web \;\textbullet\; Desainer Grafis}} \\[3pt]
+    \small \color{muted}
+    Bogor, Indonesia \;\textbullet\;
+    \pdflink{mailto:syamfarijal@gmail.com}{syamfarijal@gmail.com} \;\textbullet\;
+    +62 878-1695-8896 \;\textbullet\;
+    \pdflink{https://wa.me/6287816958896}{WhatsApp: +62 878-1695-8896}
+\end{center}
+\vspace{-5pt}
+
+% RINGKASAN PROFESIONAL
+\resumesection{Ringkasan Profesional}
+\small
+Profesional yang teliti, teratur, dan berorientasi pada hasil dengan pengalaman langsung mengelola operasional ritel mandiri, pengembangan aplikasi web lepas, dan desain visual digital. Terbiasa memegang tanggung jawab penuh operasional seorang diri, membangun aplikasi POS kustom, menyusun pembukuan keuangan yang rapi dan terverifikasi, serta merancang komunikasi visual komersial yang konsisten. Memiliki etos kerja tenang, disiplin, dan mengutamakan dokumentasi yang akurat.
+
+% PENGALAMAN KERJA
+\resumesection{Pengalaman Kerja}
+\small
+
+\noindent
+\textbf{Pengelola Toko Mandiri (Solo Operations)} \hfill \textbf{6 Bulan} \\
+\textit{Usaha Ritel Keluarga} \hfill \textit{Bogor, Indonesia}
+\begin{resumeitems}
+    \item Bertanggung jawab penuh menjalankan seluruh operasional toko setiap hari seorang diri: melayani pelanggan, kasir, pengadaan barang dagangan, hingga kebersihan tempat.
+    \item Merancang dan membangun aplikasi Point of Sale (POS) kustom yang disesuaikan khusus dengan katalog produk dan alur transaksi kasir yang cepat.
+    \item Mengelola pencatatan keuangan harian, log pembelian stok, dan rekam jejak pengeluaran terperinci di Google Sheets dengan rekonsiliasi kas tanpa selisih.
+    \item Menjaga kerapian barang dagangan, penataan rak (*merchandising*), dan standar sanitasi fisik tempat usaha secara konsisten.
+\end{resumeitems}
+\vspace{2pt}
+
+\noindent
+\textbf{Pengembang Web Lepas (Freelance Web Developer)} \hfill \textbf{2 Tahun} \\
+\textit{Praktik Mandiri} \hfill \textit{Remote}
+\begin{resumeitems}
+    \item Mengembangkan aplikasi web responsif, landing page, dan perkakas operasional internal menggunakan JavaScript/TypeScript modern, React, Astro, dan Tailwind CSS.
+    \item Menangani proyek klien dari tahap spesifikasi kebutuhan, perancangan antarmuka, penulisan kode, hingga *deployment* dan pemeliharaan.
+    \item Membangun tata letak antarmuka yang bersih, cepat diakses (*high performance*), dan nyaman digunakan di berbagai perangkat.
+\end{resumeitems}
+\vspace{2pt}
+
+\noindent
+\textbf{Desainer Grafis Lepas (Freelance Graphic Designer)} \hfill \textbf{3 Tahun} \\
+\textit{E-Commerce \& Merek Digital} \hfill \textit{Remote}
+\begin{resumeitems}
+    \item Memproduksi aset grafis promosi, banner etalase toko daring, dan konten media sosial menggunakan Adobe Photoshop, Illustrator, dan Canva.
+    \item Mengelola komunikasi dan *customer chat* e-commerce secara ramah, responsif, dan solutif terhadap pertanyaan produk pelanggan.
+    \item Menyunting video promosi dan konten media sosial berdurasi pendek menggunakan CapCut untuk meningkatkan interaksi penonton.
+\end{resumeitems}
+
+% PROYEK UNGGULAN
+\resumesection{Proyek Unggulan}
+\small
+
+\noindent
+\textbf{Roomio — Sistem Front-Desk Hotel Butik} \hfill \textit{Tauri v2, React 19, TypeScript, Tailwind CSS, SQLite}
+\begin{resumeitems}
+    \item Merancang aplikasi desktop native front-desk perhotelan berbasis *offline-first* dengan fitur check-in tamu (durasi harian/jam), kartu RFID, dan status kamar.
+    \item Mengintegrasikan buku tamu (folio) real-time dengan pencatatan tagihan room service dan persistensi data lokal SQLite yang andal.
+\end{resumeitems}
+\vspace{1.5pt}
+
+\noindent
+\textbf{Sistem POS Ritel \& Buku Kas Harian} \hfill \textit{Teknologi Web, Google Sheets, Alur Kerja Operasional}
+\begin{resumeitems}
+    \item Membangun aplikasi kasir POS ringan terintegrasi lembar kerja Google Sheets untuk pemantauan margin harian, pengeluaran, dan kontrol stok.
+\end{resumeitems}
+
+% KEAHLIAN
+\resumesection{Keahlian Utama \& Kompetensi Teknis}
+\small
+\begin{resumeitems}
+    \item \textbf{Administrasi \& Operasional:} Pengelolaan Toko Mandiri, Sistem POS, Kasir, Pengadaan Stok \& Inventaris, Google Sheets, Microsoft Excel, Microsoft Word, Sanitasi Data, Pembukuan \& Dokumentasi Terstruktur.
+    \item \textbf{Pengembangan Perangkat Lunak:} TypeScript, JavaScript, React, Astro, Tailwind CSS, Tauri v2, SQLite, HTML5/CSS3, Git, Desain Responsif.
+    \item \textbf{Desain \& Multimedia:} Adobe Photoshop, Adobe Illustrator, Canva, Penyuntingan Video CapCut, Tata Letak \& Tipografi.
+    \item \textbf{Bahasa:} Bahasa Indonesia (Penutur Asli), Bahasa Inggris (Kemampuan Kerja / Komunikasi Aktif).
+\end{resumeitems}
+
+% PENDIDIKAN
+\resumesection{Riwayat Pendidikan}
+\small
+
+\noindent
+\textbf{Institut Teknologi Insan Cendekia Mandiri Sidoarjo} \hfill \textbf{2025 – 2026} \\
+\textit{Sarjana Komputer (S1 Teknik Informatika)} \hfill \textit{Status: Cuti Kuliah} \\[1pt]
+\noindent
+\textbf{SMK Pawiyatan Surabaya} \hfill \textbf{2017 – 2020} \\
+\textit{Sekolah Menengah Kejuruan (SMK) - Jurusan Multimedia} \hfill \textit{Surabaya, Indonesia}
+
+\end{document}

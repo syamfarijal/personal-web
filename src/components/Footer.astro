@@ -1,6 +1,6 @@
 ---
 import { Mail, Phone, Copy, Check, ArrowUp, ArrowUpRight, FileText } from 'lucide-astro';
-import { getProfile, identity, type Locale } from '../data/profile';
+import { getProfile, getResumeUrl, identity, type Locale } from '../data/profile';
 import { getRoutePath } from '../data/seo';
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const content = getProfile(locale);
+const resumeUrl = getResumeUrl(locale);
 const { contact, nav } = content;
 const year = new Date().getFullYear();
 
@@ -83,7 +84,7 @@ const footerLinks = [
           </a>
 
           <a
-            href={identity.resumeUrl}
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="utility-btn"

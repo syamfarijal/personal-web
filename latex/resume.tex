@@ -1,0 +1,148 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Color definitions
+\definecolor{primary}{RGB}{20, 35, 55}
+\definecolor{darkgray}{RGB}{45, 45, 45}
+\definecolor{muted}{RGB}{90, 95, 105}
+\definecolor{rulecolor}{RGB}{190, 200, 210}
+
+% Exact 1-page TeX dimension calibration
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\textwidth}{182mm}
+\setlength{\textheight}{264mm}
+\setlength{\oddsidemargin}{-11mm}
+\setlength{\evensidemargin}{-11mm}
+\setlength{\topmargin}{-16mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\footskip}{0mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\pagestyle{empty}
+
+% Clickable link macro via native pdfTeX primitive
+\newcommand{\pdflink}[2]{%
+  \pdfstartlink user {/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >>}%
+  {\color{primary}#2}%
+  \pdfendlink%
+}
+
+% Custom section command using pure TeX
+\newcommand{\resumesection}[1]{%
+    \vspace{4.5pt}%
+    {\large\bfseries\color{primary}\uppercase{#1}}\\[-4.5pt]%
+    {\color{rulecolor}\rule{\textwidth}{0.75pt}}\\[2pt]%
+}
+
+% Custom compact itemize
+\newenvironment{resumeitems}{%
+    \begin{list}{\textbullet}{%
+        \setlength{\topsep}{0.5pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\itemsep}{0.8pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\leftmargin}{11pt}%
+        \setlength{\labelwidth}{7pt}%
+        \setlength{\labelsep}{4pt}%
+    }%
+}{\end{list}}
+
+\begin{document}
+
+% HEADER WITH COMFORTABLE PADDING
+\vspace*{2pt}
+\begin{center}
+    {\Huge \textbf{\color{primary} Ahmad Syam Farijal Hammi}} \\[2pt]
+    {\large \textbf{\color{darkgray} Operations Specialist \;\textbullet\; Web Developer \;\textbullet\; Graphic Designer}} \\[3pt]
+    \small \color{muted}
+    Bogor, Indonesia \;\textbullet\;
+    \pdflink{mailto:syamfarijal@gmail.com}{syamfarijal@gmail.com} \;\textbullet\;
+    +62 878-1695-8896 \;\textbullet\;
+    \pdflink{https://wa.me/6287816958896}{WhatsApp: +62 878-1695-8896}
+\end{center}
+\vspace{-4pt}
+
+% SUMMARY
+\resumesection{Professional Summary}
+\small
+Resourceful, detail-oriented professional with hands-on experience spanning retail operations management, freelance web development, and digital graphic design. Proven ability to take full solo operational ownership, build custom operational software and POS workflows, maintain meticulous financial records, and produce clean visual communications. Recognized for dependability, systematic documentation, and strong work ethic.
+
+% EXPERIENCE
+\resumesection{Work Experience}
+\small
+
+\noindent
+\textbf{Store Manager (Solo Operations)} \hfill \textbf{6 Months} \\
+\textit{Family Retail Business} \hfill \textit{Bogor, Indonesia}
+\begin{resumeitems}
+    \item Managed complete daily store operations independently as the sole on-site operator, overseeing cashiering, purchasing, and customer service with zero discrepancies.
+    \item Architected and deployed a custom Point of Sale (POS) system tailored specifically to local catalog needs and rapid checkout workflows.
+    \item Maintained structured daily financial logs, inventory replenishment, and verifiable expense records using Google Sheets and itemized receipt tracking.
+    \item Maintained spotless physical store organization, merchandising, and shelf hygiene through structured daily checklists.
+\end{resumeitems}
+\vspace{2.5pt}
+
+\noindent
+\textbf{Freelance Web Developer} \hfill \textbf{2 Years} \\
+\textit{Independent Practice} \hfill \textit{Remote}
+\begin{resumeitems}
+    \item Engineered responsive web applications, landing pages, and internal operational utilities using modern JavaScript/TypeScript, React, Astro, and Tailwind CSS.
+    \item Delivered end-to-end client solutions from initial requirements gathering and UI wireframing to code deployment and maintenance.
+    \item Built and structured high-performance data interfaces, ensuring fast load times and clean, accessible user experiences.
+\end{resumeitems}
+\vspace{2.5pt}
+
+\noindent
+\textbf{Freelance Graphic Designer} \hfill \textbf{3 Years} \\
+\textit{E-Commerce \& Digital Brands} \hfill \textit{Remote}
+\begin{resumeitems}
+    \item Produced promotional banners, product catalog visuals, and social media marketing assets across Adobe Photoshop, Illustrator, and Canva.
+    \item Handled responsive e-commerce client communication and chat support, addressing product inquiries and ensuring high customer satisfaction.
+    \item Edited short-form marketing and promotional video clips using CapCut to drive online engagement.
+\end{resumeitems}
+
+% FEATURED PROJECTS
+\resumesection{Featured Projects}
+\small
+
+\noindent
+\textbf{Roomio — Hotel Front-Desk Management System} \hfill \textit{Tauri v2, React 19, TypeScript, Tailwind CSS, SQLite}
+\begin{resumeitems}
+    \item Engineered a minimalist, offline-first boutique hotel front-desk desktop application featuring guest check-in (hourly/daily stays), RFID keycard assignment, and room maintenance status.
+    \item Integrated real-time room folio ledgers with itemized room service billing and local SQLite database persistence with automatic browser fallback.
+\end{resumeitems}
+\vspace{2pt}
+
+\noindent
+\textbf{Custom Retail POS \& Operations Ledger} \hfill \textit{Web Technologies, Google Sheets, Operational Workflow}
+\begin{resumeitems}
+    \item Created a lightweight cashier POS system coupled with transparent inventory and expense logging for solo retail business operations.
+\end{resumeitems}
+
+% SKILLS
+\resumesection{Technical \& Core Skills}
+\small
+\begin{resumeitems}
+    \item \textbf{Administration \& Operations:} Store Operations, POS Systems, Cashiering, Stock Purchasing, Inventory Management, Google Sheets, Microsoft Excel, Microsoft Word, Data Sanitization, Structured Documentation.
+    \item \textbf{Software Development:} TypeScript, JavaScript, React, Astro, Tailwind CSS, Tauri v2, SQLite, HTML5/CSS3, Git, Responsive Web Design.
+    \item \textbf{Design \& Multimedia:} Adobe Photoshop, Adobe Illustrator, Canva, CapCut Video Editing, Typography \& Layout Design.
+    \item \textbf{Languages:} Indonesian (Native), English (Conversational / Working Proficiency).
+\end{resumeitems}
+
+% EDUCATION
+\resumesection{Education}
+\small
+
+\noindent
+\textbf{Institut Teknologi Insan Cendekia Mandiri Sidoarjo} \hfill \textbf{2025 – 2026} \\
+\textit{Bachelor of Computer Science (Informatics Engineering / S1 Teknik Informatika)} \hfill \textit{Academic Leave} \\[1.5pt]
+\noindent
+\textbf{SMK Pawiyatan Surabaya} \hfill \textbf{2017 – 2020} \\
+\textit{Vocational High School Diploma in Multimedia} \hfill \textit{Surabaya, Indonesia}
+
+\end{document}

@@ -12,14 +12,14 @@ export const GET: APIRoute = () => {
     const priority = route.key === 'home' ? '1.0' : route.key === 'roomio' ? '0.9' : '0.8';
 
     const alternates = [
-      `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`,
       `    <xhtml:link rel="alternate" hreflang="id" href="${idUrl}" />`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${idUrl}" />`,
     ].join('\n');
 
     return [
-      `  <url>\n    <loc>${enUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`,
       `  <url>\n    <loc>${idUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`,
+      `  <url>\n    <loc>${enUrl}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n${alternates}\n  </url>`,
     ];
   });
 

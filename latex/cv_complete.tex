@@ -1,0 +1,177 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Color definitions
+\definecolor{primary}{RGB}{18, 38, 58}
+\definecolor{secondary}{RGB}{40, 60, 80}
+\definecolor{textdark}{RGB}{35, 35, 35}
+\definecolor{muted}{RGB}{90, 95, 105}
+\definecolor{rulecolor}{RGB}{190, 205, 218}
+
+% Page dimensions using native TeX registers (2-page detailed CV)
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\textwidth}{175mm}
+\setlength{\textheight}{245mm}
+\setlength{\oddsidemargin}{-7mm}
+\setlength{\evensidemargin}{-7mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\footskip}{10mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Clickable link macro via native pdfTeX primitive
+\newcommand{\pdflink}[2]{%
+  \pdfstartlink user {/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >>}%
+  {\color{primary}#2}%
+  \pdfendlink%
+}
+
+% Section formatting
+\newcommand{\cvsection}[1]{%
+    \vspace{11pt}%
+    {\large\bfseries\color{primary}\uppercase{#1}}\\[-3pt]%
+    {\color{rulecolor}\rule{\textwidth}{1pt}}\\[5pt]%
+}
+
+% List environment
+\newenvironment{cvitems}{%
+    \begin{list}{\textbullet}{%
+        \setlength{\topsep}{2pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\itemsep}{2pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\leftmargin}{14pt}%
+        \setlength{\labelwidth}{8pt}%
+        \setlength{\labelsep}{6pt}%
+    }%
+}{\end{list}}
+
+\begin{document}
+
+% HEADER
+\begin{center}
+    {\LARGE \textbf{\color{primary} Ahmad Syam Farijal Hammi}} \\[3pt]
+    {\large \color{secondary} Operational Specialist \;\textbullet\; Web Application Developer \;\textbullet\; Graphic Designer} \\[5pt]
+    \small \color{muted}
+    Address: Cikeas Udik, Kec. Gunung Putri, Kabupaten Bogor, Jawa Barat 16966 \\
+    Email: \pdflink{mailto:syamfarijal@gmail.com}{syamfarijal@gmail.com} \;\textbullet\;
+    Phone / WhatsApp: \pdflink{https://wa.me/6287816958896}{+62 878-1695-8896} \;\textbullet\;
+    Preferred Work Areas: Bogor, Jakarta, Surabaya, Sidoarjo
+\end{center}
+\vspace{4pt}
+
+% PROFILE SUMMARY & PHILOSOPHY
+\cvsection{Executive Summary \& Working Philosophy}
+\noindent
+Multidisciplinary professional combining rigorous operational discipline, full-stack desktop/web development capabilities, and commercial visual design experience. Proven track record of single-handedly directing retail store operations with absolute accountability, zero inventory leakage, and transparent bookkeeping.
+
+\vspace{5pt}
+\noindent
+\textbf{Core Operational Principle (Provenance):} Grounded in the philosophy that \textit{“Trust without credibility or responsibility quickly fades; provenance makes work dependable.”} Maintains strict verification standards across all responsibilities, from itemized financial trails and photographic maintenance tracking to auditable code repositories and version-controlled design assets.
+
+% WORK EXPERIENCE
+\cvsection{Professional Work Experience}
+
+\noindent
+\textbf{Store Manager (Solo Management \& Operations)} \hfill \textbf{6 Months} \\
+\textit{Retail Business (Family Owned)} \hfill \textit{Kab. Bogor, Indonesia}
+\begin{cvitems}
+    \item Assumed 100\% operational ownership of the retail establishment as the sole employee, managing opening/closing procedures, customer service, and daily physical maintenance.
+    \item Conceived, designed, and deployed a custom Point of Sale (POS) application tailored to the store's inventory catalog, speeding up transactions and reducing manual pricing errors.
+    \item Administered end-to-end inventory management: supplier procurement, wholesale purchasing, stock intake verification, and restock scheduling.
+    \item Built verifiable transaction tracking systems using Google Sheets, logging every cash inflow, expenditure, and supplier receipt for audit-ready reporting.
+    \item Enforced high standards of cleanliness, merchandise organization, and customer atmosphere.
+\end{cvitems}
+
+\vspace{7pt}
+\noindent
+\textbf{Freelance Web Application Developer} \hfill \textbf{2 Years} \\
+\textit{Self-Employed / Independent Consultant} \hfill \textit{Remote}
+\begin{cvitems}
+    \item Developed customized, lightweight web and desktop applications, landing pages, and administrative dashboards for small businesses and personal workflows.
+    \item Implemented modern architectures utilizing TypeScript, React, Astro, Tailwind CSS, and SQLite, prioritizing speed, clean component hierarchy, and offline availability.
+    \item Managed complete software delivery life-cycles: requirements gathering, interface wireframing, frontend engineering, database modeling, and ongoing support.
+    \item Built accessible, responsive user interfaces ensuring cross-device compatibility across desktop and mobile browsers.
+\end{cvitems}
+
+\vspace{7pt}
+\noindent
+\textbf{Freelance Graphic Designer \& E-Commerce Support} \hfill \textbf{3 Years} \\
+\textit{Independent Practice} \hfill \textit{Remote}
+\begin{cvitems}
+    \item Designed high-impact promotional graphics, social media content, product catalogs, and banners for diverse commercial storefronts.
+    \item Produced and edited short-form video content and dynamic motion cuts using CapCut for social media marketing campaigns.
+    \item Managed customer chat inquiries on e-commerce platforms, providing courteous, informative product recommendations and problem resolution.
+    \item Utilized industry-standard design tools including Adobe Photoshop, Adobe Illustrator, and Canva with a focus on brand consistency and typographic legibility.
+\end{cvitems}
+
+\newpage
+
+% SELECTED PROJECTS
+\cvsection{Selected Engineering \& Operational Projects}
+
+\noindent
+\textbf{Roomio — Boutique Hotel Front-Desk Management System} \hfill \textit{2025 – 2026} \\
+\textit{Architecture: Tauri v2, React 19, TypeScript, Tailwind CSS v4, SQLite}
+\begin{cvitems}
+    \item Designed and developed a minimalist, offline-first native desktop front-desk suite tailored specifically to boutique hospitality operations.
+    \item Features comprehensive arrival registration supporting both hourly and daily stay modes, guest suite assignments, and amenity pass allocation (Pool, Gym, Dining).
+    \item Implemented full room inventory management tracking real-time status across Available, Occupied, Housekeeping, and Maintenance states.
+    \item Integrated an RFID keycard registry system with physical visual card previews, zone encoding, issuance, and instant revocation.
+    \item Built an itemized guest folio ledger handling dining charges, room service add-ons, and payment settlement backed by a persistent local SQLite engine.
+\end{cvitems}
+
+\vspace{7pt}
+\noindent
+\textbf{Custom Retail POS \& Operations Ledger} \hfill \textit{2024 – 2025} \\
+\textit{Stack: Web Technologies, Google Sheets, Operational Workflow Modeling}
+\begin{cvitems}
+    \item Developed a bespoke cashiering and stock monitoring utility for sole-proprietor retail environments.
+    \item Integrated structured Google Sheets spreadsheets for tracking daily margins, category revenues, and verifiable expense receipts.
+\end{cvitems}
+
+% CORE CAPABILITIES
+\cvsection{Detailed Capabilities \& Technical Competencies}
+
+\begin{description}
+    \item[\textbf{Administration \& Operations:}] Full Solo Store Management, POS Software Operation, Stock Inventory \& Purchasing, Cashiering, Daily Sales Reconciliation, Microsoft Excel, Microsoft Word, Google Sheets, Google Docs, Data Entry, Data Sanitization, Detailed Documentation \& Recordkeeping.
+    \vspace{3pt}
+    \item[\textbf{Software \& Development:}] TypeScript, JavaScript, React, Astro, Tauri v2 (Desktop Architecture), HTML5, CSS3, Tailwind CSS, SQLite, Git, Hardware Diagnostics, PC Optimization.
+    \vspace{3pt}
+    \item[\textbf{Design \& Multimedia:}] Adobe Photoshop, Adobe Illustrator, Canva, CapCut Video Editing, Typography, Visual Identity, E-Commerce Content Layouts.
+    \vspace{3pt}
+    \item[\textbf{Hospitality \& Facility Care:}] Front-Desk Customer Reception, Room State Tracking, Merchandising, Thorough Environmental Sanitation \& Cleanliness.
+    \vspace{3pt}
+    \item[\textbf{Languages:}] Indonesian (Native), English (Working / Conversational Proficiency).
+\end{description}
+
+% FORMAL EDUCATION
+\cvsection{Education History}
+
+\noindent
+\textbf{Institut Teknologi Insan Cendekia Mandiri Sidoarjo} \hfill \textbf{2025 – 2026} \\
+Undergraduate Degree (S1) in Informatics Engineering (\textit{Teknik Informatika}) \\
+\textit{Status: Currently on Academic Leave (Cuti Kuliah)}
+
+\vspace{6pt}
+\noindent
+\textbf{SMK Pawiyatan Surabaya} \hfill \textbf{2017 – 2020} \\
+Vocational High School Diploma in Multimedia \\
+\textit{Focus: Graphic design, video production, digital media fundamentals}
+
+\vspace{6pt}
+\noindent
+\textbf{SMP Praja Mukti Surabaya} \hfill \textbf{2014 – 2017} \\
+Junior High School Certificate
+
+\vspace{6pt}
+\noindent
+\textbf{SD Serbaguna} \hfill \textbf{2007 – 2014} \\
+Elementary School Certificate
+
+\end{document}

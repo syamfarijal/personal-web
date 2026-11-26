@@ -247,7 +247,15 @@ export const identity = {
   phoneDisplay: '+62 878-1695-8896',
   phoneRaw: '+6287816958896',
   whatsappUrl: 'https://wa.me/6287816958896',
-  resumeUrl: '/resume-syam.pdf',
+  resumeUrl: '/documents/resume-syam.pdf',
+  resumeUrls: {
+    en: '/documents/resume-syam.pdf',
+    id: '/documents/resume-syam-id.pdf',
+  },
+  cvUrls: {
+    en: '/documents/cv-syam-complete.pdf',
+    id: '/documents/cv-syam-complete-id.pdf',
+  },
   locationShort: 'Cikeas Udik, Gunung Putri, Kab. Bogor',
   locationFull: 'Cikeas Udik, Kec. Gn. Putri, Kabupaten Bogor, Jawa Barat',
   preferredLocations: ['Kab. Bogor', 'Jakarta', 'Surabaya', 'Sidoarjo'],
@@ -1224,4 +1232,12 @@ export const profiles: Record<Locale, ProfileContent> = {
 
 export function getProfile(locale: Locale): ProfileContent {
   return profiles[locale];
+}
+
+export function getResumeUrl(locale: Locale): string {
+  return identity.resumeUrls[locale] ?? identity.resumeUrl;
+}
+
+export function getCvUrl(locale: Locale): string {
+  return identity.cvUrls[locale] ?? identity.cvUrls.en;
 }

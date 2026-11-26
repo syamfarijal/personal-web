@@ -1,6 +1,6 @@
 ---
 import { Menu, X, FileText } from 'lucide-astro';
-import { getProfile, identity, type Locale } from '../data/profile';
+import { getProfile, getResumeUrl, identity, type Locale } from '../data/profile';
 import { getRoutePath, type RouteKey } from '../data/seo';
 
 interface Props {
@@ -10,6 +10,7 @@ interface Props {
 
 const { locale, currentRoute = 'home' } = Astro.props;
 const content = getProfile(locale);
+const resumeUrl = getResumeUrl(locale);
 
 const navItems: { key: RouteKey; label: string; href: string }[] = [
   { key: 'home', label: content.nav.home, href: getRoutePath('home', locale) },
@@ -32,7 +33,6 @@ const idHref = getRoutePath(currentRoute, 'id');
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a href={getRoutePath('home', locale)} class="brand" aria-label={identity.fullName}>
-      <span class="brand-mark" aria-hidden="true">S</span>
       <span class="brand-name">{identity.shortName}</span>
     </a>
 
@@ -54,6 +54,7 @@ const idHref = getRoutePath(currentRoute, 'id');
           href={enHref}
           class:list={['lang-link', { 'is-current': locale === 'en' }]}
           aria-current={locale === 'en' ? 'page' : undefined}
+          data-lang-choice="en"
         >
           EN
         </a>
@@ -61,13 +62,14 @@ const idHref = getRoutePath(currentRoute, 'id');
           href={idHref}
           class:list={['lang-link', { 'is-current': locale === 'id' }]}
           aria-current={locale === 'id' ? 'page' : undefined}
+          data-lang-choice="id"
         >
           ID
         </a>
       </div>
 
       <a
-        href={identity.resumeUrl}
+        href={resumeUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="nav-cv-btn"
@@ -103,7 +105,7 @@ const idHref = getRoutePath(currentRoute, 'id');
         </a>
       ))}
       <a
-        href={identity.resumeUrl}
+        href={resumeUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="nav-mobile-cv"
@@ -135,6 +137,18 @@ const idHref = getRoutePath(currentRoute, 'id');
 
   mobileLinks.forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
+  });
+
+  const langLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
+  langLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const choice = link.getAttribute('data-lang-choice');
+      if (choice) {
+        try {
+          localStorage.setItem('syam_locale_pref', choice);
+        } catch (e) {}
+      }
+    });
   });
 </script>
 

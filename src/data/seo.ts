@@ -3,18 +3,18 @@ import type { Locale } from './profile';
 export const SITE_URL = (import.meta.env.SITE || 'https://syamfarijal.com').replace(/\/$/, '');
 
 export const ROUTES = [
-  { key: 'home', en: '/', id: '/id/' },
-  { key: 'work', en: '/work/', id: '/id/work/' },
-  { key: 'roomio', en: '/work/roomio/', id: '/id/work/roomio/' },
-  { key: 'about', en: '/about/', id: '/id/about/' },
-  { key: 'contact', en: '/contact/', id: '/id/contact/' },
+  { key: 'home', en: '/en/', id: '/' },
+  { key: 'work', en: '/en/work/', id: '/work/' },
+  { key: 'roomio', en: '/en/work/roomio/', id: '/work/roomio/' },
+  { key: 'about', en: '/en/about/', id: '/about/' },
+  { key: 'contact', en: '/en/contact/', id: '/contact/' },
 ] as const;
 
 export type RouteKey = (typeof ROUTES)[number]['key'];
 
 export function getRoutePath(key: RouteKey, locale: Locale): string {
   const match = ROUTES.find((route) => route.key === key);
-  if (!match) return locale === 'id' ? '/id/' : '/';
+  if (!match) return locale === 'en' ? '/en/' : '/';
   return match[locale];
 }
 

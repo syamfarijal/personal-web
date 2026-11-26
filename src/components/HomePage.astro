@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Hero from './Hero.astro';
 import Footer from './Footer.astro';
-import { getProfile, identity, type Locale } from '../data/profile';
+import { getProfile, getResumeUrl, identity, type Locale } from '../data/profile';
 import { getAbsoluteUrl, getRoutePath, SITE_URL } from '../data/seo';
 
 interface Props {
@@ -23,6 +23,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const resumeUrl = getResumeUrl(locale);
 const content = getProfile(locale);
 const { homeSections, about, works, skills } = content;
 const featuredProject = works.items[0];
@@ -250,7 +251,7 @@ const jsonLd = [
               <ArrowRight size={16} stroke-width={1.8} />
             </a>
             <a
-              href={identity.resumeUrl}
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-ghost"

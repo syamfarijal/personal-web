@@ -1,0 +1,177 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\usepackage{url}
+
+% Definisi Warna
+\definecolor{primary}{RGB}{18, 38, 58}
+\definecolor{secondary}{RGB}{40, 60, 80}
+\definecolor{textdark}{RGB}{35, 35, 35}
+\definecolor{muted}{RGB}{90, 95, 105}
+\definecolor{rulecolor}{RGB}{190, 205, 218}
+
+% Dimensi halaman calibrated agar pas tepat 2 halaman
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\setlength{\textwidth}{176mm}
+\setlength{\textheight}{254mm}
+\setlength{\oddsidemargin}{-8mm}
+\setlength{\evensidemargin}{-8mm}
+\setlength{\topmargin}{-14mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\footskip}{8mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Macro tautan menggunakan primitif pdfTeX
+\newcommand{\pdflink}[2]{%
+  \pdfstartlink user {/Subtype /Link /Border [0 0 0] /A << /S /URI /URI (#1) >>}%
+  {\color{primary}#2}%
+  \pdfendlink%
+}
+
+% Format Judul Seksi
+\newcommand{\cvsection}[1]{%
+    \vspace{8pt}%
+    {\large\bfseries\color{primary}\uppercase{#1}}\\[-3.5pt]%
+    {\color{rulecolor}\rule{\textwidth}{0.9pt}}\\[3.5pt]%
+}
+
+% Lingkungan List
+\newenvironment{cvitems}{%
+    \begin{list}{\textbullet}{%
+        \setlength{\topsep}{1.5pt}%
+        \setlength{\partopsep}{0pt}%
+        \setlength{\itemsep}{1.2pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\leftmargin}{13pt}%
+        \setlength{\labelwidth}{8pt}%
+        \setlength{\labelsep}{5pt}%
+    }%
+}{\end{list}}
+
+\begin{document}
+
+% HEADER
+\begin{center}
+    {\LARGE \textbf{\color{primary} Ahmad Syam Farijal Hammi}} \\[2.5pt]
+    {\large \color{secondary} Spesialis Operasional \;\textbullet\; Pengembang Aplikasi Web \;\textbullet\; Desainer Grafis} \\[4pt]
+    \small \color{muted}
+    Alamat: Cikeas Udik, Kec. Gunung Putri, Kabupaten Bogor, Jawa Barat 16966 \\
+    Email: \pdflink{mailto:syamfarijal@gmail.com}{syamfarijal@gmail.com} \;\textbullet\;
+    Telepon / WhatsApp: \pdflink{https://wa.me/6287816958896}{+62 878-1695-8896} \;\textbullet\;
+    Area Pilihan: Bogor, Jakarta, Surabaya, Sidoarjo
+\end{center}
+\vspace{2pt}
+
+% RINGKASAN EKSEKUTIF & FILOSOFI KERJA
+\cvsection{Ringkasan Eksekutif \& Prinsip Kerja}
+\noindent
+Profesional multidisiplin yang memadukan disiplin operasional yang kuat, kemampuan rekayasa perangkat lunak web dan desktop, serta pengalaman desain grafis komersial. Memiliki rekam jejak terbukti dalam memimpin dan mengoperasikan toko ritel mandiri secara independen dengan akuntabilitas penuh, nol selisih inventaris, dan pembukuan keuangan yang transparan.
+
+\vspace{3.5pt}
+\noindent
+\textbf{Prinsip Kerja Utama (\textit{Provenance}):} Memegang teguh prinsip bahwa \textit{“Kepercayaan tanpa kredibilitas atau rasa tanggung jawab akan mudah sirna; pembuktian dan catatan yang rapi membuat kerja dapat diandalkan.”} Menerapkan standar verifikasi dan dokumentasi yang ketat di setiap tanggung jawab—mulai dari catatan keuangan terperinci, dokumentasi visual kebersihan ruang, hingga repositori kode program dan aset desain yang terkelola dengan baik.
+
+% PENGALAMAN KERJA PROFESIONAL
+\cvsection{Pengalaman Kerja Profesional}
+
+\noindent
+\textbf{Pengelola Toko Mandiri (Solo Store Operations)} \hfill \textbf{6 Bulan} \\
+\textit{Usaha Ritel Komersial (Bisnis Keluarga)} \hfill \textit{Kab. Bogor, Indonesia}
+\begin{cvitems}
+    \item Memegang kepemilikan operasional penuh sebagai satu-satunya personel di toko, mengelola pembukaan dan penutupan gerai, pelayanan pelanggan, hingga pemeliharaan kebersihan.
+    \item Merancang dan mengimplementasikan aplikasi kasir Point of Sale (POS) kustom yang disesuaikan dengan katalog produk toko guna mempercepat transaksi kasir dan mencegah kesalahan harga.
+    \item Mengelola rantai pasok secara mandiri: pengadaan barang dari pemasok grosir, verifikasi faktur masuk, pengawasan kualitas stok, dan jadwal belanja ulang berkala.
+    \item Membangun sistem pencatatan transaksi terverifikasi di Google Sheets, mendokumentasikan setiap pemasukan tunai, pengeluaran kas operasional, dan bukti pembayaran pemasok.
+    \item Menerapkan standar kebersihan yang tinggi, penataan rak display produk, dan kenyamanan lingkungan belanja pelanggan.
+\end{cvitems}
+
+\vspace{4.5pt}
+\noindent
+\textbf{Pengembang Aplikasi Web Lepas (Freelance Web Developer)} \hfill \textbf{2 Tahun} \\
+\textit{Praktik Konsultan Mandiri} \hfill \textit{Remote}
+\begin{cvitems}
+    \item Mengembangkan aplikasi berbasis web dan desktop kustom, landing page interaktif, dan dasbor operasional bagi pelaku usaha maupun kebutuhan alur kerja internal.
+    \item Mengimplementasikan arsitektur modern berbasis TypeScript, React, Astro, Tailwind CSS, dan SQLite yang berfokus pada kecepatan muat dan keandalan operasional saat offline.
+    \item Mengelola siklus hidup proyek rekayasa perangkat lunak secara menyeluruh: perumusan spesifikasi, wireframing antarmuka, penulisan kode, pemodelan basis data, hingga pemeliharaan.
+    \item Menghadirkan antarmuka pengguna yang responsif, ergonomis, dan kompatibel di berbagai perangkat desktop maupun peramban seluler.
+\end{cvitems}
+
+\vspace{4.5pt}
+\noindent
+\textbf{Desainer Grafis Lepas \& Dukungan E-Commerce} \hfill \textbf{3 Tahun} \\
+\textit{Praktik Mandiri} \hfill \textit{Remote}
+\begin{cvitems}
+    \item Merancang visual promosi, materi iklan digital, katalog produk, dan banner etalase toko daring untuk berbagai merek komersial.
+    \item Memproduksi dan menyunting konten video promosi dan motion cuts berdurasi pendek menggunakan CapCut untuk meningkatkan interaksi di media sosial.
+    \item Mengelola komunikasi chat pelanggan pada platform e-commerce dengan gaya komunikasi yang sopan, solutif, dan informatif.
+    \item Mengoperasikan perangkat lunak desain industri seperti Adobe Photoshop, Illustrator, dan Canva dengan memperhatikan konsistensi visual identitas jenama.
+\end{cvitems}
+
+\newpage
+
+% PROYEK REKAYASA & OPERASIONAL
+\cvsection{Proyek Rekayasa \& Operasional Terpilih}
+
+\noindent
+\textbf{Roomio — Sistem Manajemen Front-Desk Hotel Butik} \hfill \textit{2025 – 2026} \\
+\textit{Arsitektur: Tauri v2, React 19, TypeScript, Tailwind CSS v4, SQLite}
+\begin{cvitems}
+    \item Merancang dan mengembangkan aplikasi desktop front-desk hotel butik berbasis *offline-first* dengan antarmuka yang tenang dan teratur.
+    \item Menyediakan alur registrasi check-in tamu untuk durasi harian maupun per jam, penetapan tipe kamar/suite, dan penerbitan tiket fasilitas (Kolam Renang, Gym, Kafetaria).
+    \item Mengimplementasikan inventaris kamar real-time dengan pelacakan status operasional (*Tersedia, Terisi, Housekeeping, Perbaikan*).
+    \item Menyediakan modul registri kartu kunci RFID fisik dengan pratinjau visual kartu, pengaturan akses zona, penerbitan instan, dan pembatalan izin kartu.
+    \item Menyediakan buku besar folio tamu dengan tagihan pesanan room service terperinci dan rekonsiliasi pembayaran menggunakan basis data lokal SQLite.
+\end{cvitems}
+
+\vspace{4.5pt}
+\noindent
+\textbf{Sistem POS Ritel \& Buku Kas Harian} \hfill \textit{2024 – 2025} \\
+\textit{Teknologi: Web Technologies, Google Sheets, Pemodelan Alur Kerja Operasional}
+\begin{cvitems}
+    \item Mengembangkan perkakas kasir mandiri terintegrasi untuk kebutuhan pemantauan perputaran stok dan ringkasan laba kotor harian.
+    \item Menghubungkan alur transaksi kasir dengan spreadsheet Google Sheets untuk verifikasi bukti pengeluaran dan laporan laba rugi berkala.
+\end{cvitems}
+
+% KOMPETENSI INTI
+\cvsection{Rincian Kompetensi \& Kemampuan Teknis}
+
+\begin{description}
+    \item[\textbf{Administrasi \& Operasional:}] Pengelolaan Toko Mandiri, Operasional Aplikasi Kasir (POS), Inventaris \& Pembelian Stok, Rekonsiliasi Kas Harian, Microsoft Excel, Microsoft Word, Google Sheets, Google Docs, Entri Data, Sanitasi Data, Dokumentasi \& Pembukuan Terstruktur.
+    \vspace{2pt}
+    \item[\textbf{Perangkat Lunak \& Teknologi:}] TypeScript, JavaScript, React, Astro, Tauri v2 (Aplikasi Desktop), HTML5, CSS3, Tailwind CSS, SQLite, Git, Diagnostik Perangkat Keras, Optimasi PC.
+    \vspace{2pt}
+    \item[\textbf{Desain \& Multimedia:}] Adobe Photoshop, Adobe Illustrator, Canva, Penyuntingan Video CapCut, Tipografi, Identitas Visual, Desain Konten E-Commerce.
+    \vspace{2pt}
+    \item[\textbf{Pelayanan \& Pemeliharaan Fisik:}] Penerimaan Tamu (Front-Desk), Pengawasan Status Ruangan, Penataan Display Produk, Kebersihan \& Sanitasi Lingkungan Kerja.
+    \vspace{2pt}
+    \item[\textbf{Bahasa:}] Bahasa Indonesia (Penutur Asli), Bahasa Inggris (Kemampuan Kerja \& Komunikasi Aktif).
+\end{description}
+
+% RIWAYAT PENDIDIKAN FORMAL
+\cvsection{Riwayat Pendidikan Formal}
+
+\noindent
+\textbf{Institut Teknologi Insan Cendekia Mandiri Sidoarjo} \hfill \textbf{2025 – 2026} \\
+Program Sarjana (S1) Teknik Informatika \\
+\textit{Status: Cuti Kuliah}
+
+\vspace{4.5pt}
+\noindent
+\textbf{SMK Pawiyatan Surabaya} \hfill \textbf{2017 – 2020} \\
+Sekolah Menengah Kejuruan (SMK) — Kompetensi Keahlian Multimedia \\
+\textit{Fokus: Desain grafis, produksi video, dan dasar media digital}
+
+\vspace{4.5pt}
+\noindent
+\textbf{SMP Praja Mukti Surabaya} \hfill \textbf{2014 – 2017} \\
+Ijazah Sekolah Menengah Pertama (SMP)
+
+\vspace{4.5pt}
+\noindent
+\textbf{SD Serbaguna} \hfill \textbf{2007 – 2014} \\
+Ijazah Sekolah Dasar (SD)
+
+\end{document}

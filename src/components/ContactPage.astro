@@ -15,7 +15,7 @@ import {
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
-import { getProfile, identity, type Locale } from '../data/profile';
+import { getProfile, getResumeUrl, identity, type Locale } from '../data/profile';
 import { buildBreadcrumbSchema, getRoutePath } from '../data/seo';
 
 interface Props {
@@ -23,6 +23,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const resumeUrl = getResumeUrl(locale);
 const content = getProfile(locale);
 const { contact } = content;
 
@@ -108,7 +109,7 @@ const jsonLd = [
                 <div class="channel-info">
                   <span class="channel-label">Curriculum Vitae</span>
                   <a
-                    href={identity.resumeUrl}
+                    href={resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="channel-value"
