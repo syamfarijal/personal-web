@@ -46,22 +46,22 @@ const resumeUrl = getResumeUrl(locale);
       </div>
 
       <figure class="hero-visual" data-reveal style="--reveal-delay: 150ms">
-        <div class="photo-frame hero-photo">
-          <img
-            src="/images/hospitality-hero.jpg"
-            alt={hero.photoAlt}
-            width="1200"
-            height="800"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+        <div class="hero-portrait-stage">
+          <div class="hero-portrait-halo" aria-hidden="true"></div>
+          <picture>
+            <source srcset="/images/pose-2.webp" type="image/webp" />
+            <img
+              src="/images/pose-2.png"
+              alt={locale === 'id' ? 'Ahmad Syam Farijal Hammi menyambut dengan ramah' : 'Ahmad Syam Farijal Hammi welcoming posture'}
+              width="500"
+              height="670"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-portrait-img"
+            />
+          </picture>
         </div>
-        <figcaption class="hero-caption">
-          <span>{hero.captionLeft}</span>
-          <span class="caption-sep" aria-hidden="true"></span>
-          <span>{hero.captionRight}</span>
-        </figcaption>
       </figure>
     </div>
 
@@ -152,13 +152,38 @@ const resumeUrl = getResumeUrl(locale);
     margin: 0;
   }
 
-  .hero-photo {
-    aspect-ratio: 4 / 3;
-    box-shadow: var(--shadow-float);
+  .hero-portrait-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 380px;
   }
 
-  .hero-photo img {
-    object-position: 60% center;
+  .hero-portrait-halo {
+    position: absolute;
+    bottom: 0;
+    width: 86%;
+    height: 82%;
+    background: radial-gradient(
+      ellipse at 50% 88%,
+      rgba(143, 116, 74, 0.16) 0%,
+      rgba(22, 51, 38, 0.07) 50%,
+      transparent 72%
+    );
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-portrait-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    object-fit: contain;
   }
 
   .hero-caption {

@@ -56,20 +56,39 @@ const jsonLd = [
 
   <main id="main-content">
     <section class="page-hero">
-      <div class="container">
-        <p class="section-kicker" data-reveal>{content.about.kicker}</p>
-        <h1 class="page-hero-title" data-reveal style="--reveal-delay: 60ms">
-          {content.about.heading}
-        </h1>
-        <p class="page-hero-lead" data-reveal style="--reveal-delay: 120ms">
-          {content.about.lead}
-        </p>
+      <div class="container about-hero-container">
+        <div class="about-hero-text">
+          <p class="section-kicker" data-reveal>{content.about.kicker}</p>
+          <h1 class="page-hero-title" data-reveal style="--reveal-delay: 60ms">
+            {content.about.heading}
+          </h1>
+          <p class="page-hero-lead" data-reveal style="--reveal-delay: 120ms">
+            {content.about.lead}
+          </p>
 
-        <nav class="jump-nav" aria-label="Page sections" data-reveal style="--reveal-delay: 180ms">
-          {jumpLinks.map((item) => (
-            <a href={item.href} class="jump-pill">{item.label}</a>
-          ))}
-        </nav>
+          <nav class="jump-nav" aria-label="Page sections" data-reveal style="--reveal-delay: 180ms">
+            {jumpLinks.map((item) => (
+              <a href={item.href} class="jump-pill">{item.label}</a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="about-hero-portrait-wrapper" data-reveal style="--reveal-delay: 140ms">
+          <div class="portrait-halo" aria-hidden="true"></div>
+          <picture>
+            <source srcset="/images/half-body.webp" type="image/webp" />
+            <img
+              src="/images/half-body.png"
+              alt={identity.fullName}
+              class="about-portrait-img"
+              width="440"
+              height="589"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
       </div>
     </section>
 
@@ -109,5 +128,65 @@ const jsonLd = [
     color: var(--forest);
     border-color: var(--forest);
     background-color: var(--forest-soft);
+  }
+
+  .about-hero-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    align-items: flex-end;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .about-hero-text {
+    padding-bottom: 0.5rem;
+  }
+
+  .about-hero-portrait-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .portrait-halo {
+    position: absolute;
+    bottom: 0;
+    width: 90%;
+    height: 80%;
+    background: radial-gradient(
+      ellipse at 50% 85%,
+      rgba(143, 116, 74, 0.18) 0%,
+      rgba(22, 51, 38, 0.08) 50%,
+      transparent 75%
+    );
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .about-portrait-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 860px) {
+    .about-hero-container {
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    .about-hero-portrait-wrapper {
+      order: -1;
+      margin-bottom: 1rem;
+    }
+
+    .about-portrait-img {
+      max-width: 280px;
+    }
   }
 </style>
