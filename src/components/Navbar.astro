@@ -159,87 +159,126 @@ const idHref = getRoutePath(currentRoute, 'id');
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const drawer = document.querySelector<HTMLElement>('[data-mobile-menu]');
-  const backdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
-  const closeBtn = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
-  const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
+  let navAbortController: AbortController | null = null;
 
-  // Teleport drawer and backdrop to document.body so sticky header transforms don't trap them
-  if (drawer && drawer.parentElement !== document.body) {
-    document.body.appendChild(drawer);
-  }
-  if (backdrop && backdrop.parentElement !== document.body) {
-    document.body.appendChild(backdrop);
-  }
+  function initNavbar() {
+    navAbortController?.abort();
+    navAbortController = new AbortController();
+    const { signal } = navAbortController;
 
-  let scrollPosition = 0;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const drawer = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    const backdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
+    const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]');
 
-  const preventTouch = (e: TouchEvent) => {
-    // Prevent scrolling page behind drawer
-    if (!drawer?.contains(e.target as Node)) {
-      e.preventDefault();
+    // Teleport drawer and backdrop to document.body so sticky header transforms don't trap them
+    if (drawer && drawer.parentElement !== document.body) {
+      document.body.appendChild(drawer);
     }
-  };
-
-  const setOpen = (open: boolean) => {
-    if (!toggle || !drawer) return;
-    toggle.setAttribute('aria-expanded', String(open));
-    drawer.setAttribute('aria-hidden', String(!open));
-    toggle.classList.toggle('is-open', open);
-    drawer.classList.toggle('is-open', open);
-    backdrop?.classList.toggle('is-open', open);
-
-    if (open) {
-      scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollPosition}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-      document.addEventListener('touchmove', preventTouch, { passive: false });
-    } else {
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      document.body.style.overflow = '';
-      window.scrollTo(0, scrollPosition);
-      document.removeEventListener('touchmove', preventTouch);
+    if (backdrop && backdrop.parentElement !== document.body) {
+      document.body.appendChild(backdrop);
     }
-  };
 
-  toggle?.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    setOpen(!isOpen);
-  });
+    let scrollPosition = 0;
 
-  closeBtn?.addEventListener('click', () => setOpen(false));
-  backdrop?.addEventListener('click', () => setOpen(false));
-
-  mobileLinks.forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-    }
-  });
-
-  const langLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
-  langLinks.forEach((link) => {
-    link.addEventListener('click', () => {
-      const choice = link.getAttribute('data-lang-choice');
-      if (choice) {
-        try {
-          localStorage.setItem('syam_locale_pref', choice);
-        } catch (e) {}
+    const preventTouch = (e: TouchEvent) => {
+      if (!drawer?.contains(e.target as Node)) {
+        e.preventDefault();
       }
+    };
+
+    const setOpen = (open: boolean) => {
+      if (!toggle || !drawer) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+      toggle.classList.toggle('is-open', open);
+      drawer.classList.toggle('is-open', open);
+      backdrop?.classList.toggle('is-open', open);
+
+      if (open) {
+        scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${scrollPosition}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('touchmove', preventTouch, { passive: false });
+      } else {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollPosition);
+        document.removeEventListener('touchmove', preventTouch);
+      }
+    };
+
+    toggle?.addEventListener(
+      'click',
+      () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      },
+      { signal }
+    );
+
+    closeBtn?.addEventListener('click', () => setOpen(false), { signal });
+    backdrop?.addEventListener('click', () => setOpen(false), { signal });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setOpen(false), { signal });
     });
-  });
+
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    const langLinks = document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]');
+    langLinks.forEach((link) => {
+      link.addEventListener(
+        'click',
+        () => {
+          const choice = link.getAttribute('data-lang-choice');
+          if (choice) {
+            try {
+              localStorage.setItem('syam_locale_pref', choice);
+            } catch (e) {}
+          }
+        },
+        { signal }
+      );
+    });
+
+    // Clean up body scroll lock if navigating while drawer was open
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        document.removeEventListener('touchmove', preventTouch);
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+      },
+      { signal, once: true }
+    );
+  }
+
+  if (document.readyState !== 'loading') {
+    initNavbar();
+  }
+  document.addEventListener('astro:page-load', initNavbar);
 </script>
 
 <style>

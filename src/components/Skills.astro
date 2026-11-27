@@ -79,28 +79,38 @@ const { skills } = getProfile(locale);
 </section>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-skill-card]');
-  const grid = document.querySelector<HTMLElement>('[data-skills-grid]');
+  function initSkillsFilter() {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-skill-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-skill-card]');
+    const grid = document.querySelector<HTMLElement>('[data-skills-grid]');
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.skillFilter || 'all';
+    tabs.forEach((tab) => {
+      if (tab.dataset.boundSkill) return;
+      tab.dataset.boundSkill = '1';
 
-      tabs.forEach((btn) => {
-        const active = btn === tab;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.skillFilter || 'all';
 
-      grid?.classList.toggle('is-single', target !== 'all');
+        tabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
 
-      cards.forEach((card) => {
-        const matches = target === 'all' || card.dataset.skillCard === target;
-        card.classList.toggle('is-hidden', !matches);
+        grid?.classList.toggle('is-single', target !== 'all');
+
+        cards.forEach((card) => {
+          const matches = target === 'all' || card.dataset.skillCard === target;
+          card.classList.toggle('is-hidden', !matches);
+        });
       });
     });
-  });
+  }
+
+  if (document.readyState !== 'loading') {
+    initSkillsFilter();
+  }
+  document.addEventListener('astro:page-load', initSkillsFilter);
 </script>
 
 <style>

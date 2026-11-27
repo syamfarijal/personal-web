@@ -239,112 +239,150 @@ const jsonLd = [
 </Layout>
 
 <script>
-  // Custom stylized dropdown
-  const selectRoot = document.querySelector<HTMLElement>('[data-custom-select]');
-  const trigger = selectRoot?.querySelector<HTMLButtonElement>('[data-select-trigger]');
-  const valueEl = selectRoot?.querySelector<HTMLElement>('[data-select-value]');
-  const hiddenInput = selectRoot?.querySelector<HTMLInputElement>('[data-select-input]');
-  const menu = selectRoot?.querySelector<HTMLElement>('[data-select-menu]');
-  const options = Array.from(selectRoot?.querySelectorAll<HTMLLIElement>('[data-select-option]') || []);
+  let contactAbortController: AbortController | null = null;
 
-  let focusedIndex = 0;
+  function initContactPage() {
+    contactAbortController?.abort();
+    contactAbortController = new AbortController();
+    const { signal } = contactAbortController;
 
-  const setSelectOpen = (open: boolean) => {
-    if (!selectRoot || !trigger) return;
-    selectRoot.classList.toggle('is-open', open);
-    trigger.setAttribute('aria-expanded', String(open));
-    if (open) {
-      const selectedIdx = options.findIndex((opt) => opt.classList.contains('is-selected'));
-      focusedIndex = selectedIdx >= 0 ? selectedIdx : 0;
-      options[focusedIndex]?.focus();
-    }
-  };
+    // Custom stylized dropdown
+    const selectRoot = document.querySelector<HTMLElement>('[data-custom-select]');
+    const trigger = selectRoot?.querySelector<HTMLButtonElement>('[data-select-trigger]');
+    const valueEl = selectRoot?.querySelector<HTMLElement>('[data-select-value]');
+    const hiddenInput = selectRoot?.querySelector<HTMLInputElement>('[data-select-input]');
+    const options = Array.from(selectRoot?.querySelectorAll<HTMLLIElement>('[data-select-option]') || []);
 
-  const selectOption = (opt: HTMLLIElement) => {
-    const val = opt.dataset.value || '';
-    if (hiddenInput) hiddenInput.value = val;
-    if (valueEl) valueEl.textContent = val;
+    let focusedIndex = 0;
 
-    options.forEach((item) => {
-      const isSelected = item === opt;
-      item.classList.toggle('is-selected', isSelected);
-      item.setAttribute('aria-selected', String(isSelected));
-    });
-
-    setSelectOpen(false);
-    trigger?.focus();
-  };
-
-  trigger?.addEventListener('click', () => {
-    const isOpen = selectRoot?.classList.contains('is-open');
-    setSelectOpen(!isOpen);
-  });
-
-  trigger?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setSelectOpen(true);
-    }
-  });
-
-  options.forEach((opt, idx) => {
-    opt.addEventListener('click', () => selectOption(opt));
-    opt.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        focusedIndex = (idx + 1) % options.length;
+    const setSelectOpen = (open: boolean) => {
+      if (!selectRoot || !trigger) return;
+      selectRoot.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const selectedIdx = options.findIndex((opt) => opt.classList.contains('is-selected'));
+        focusedIndex = selectedIdx >= 0 ? selectedIdx : 0;
         options[focusedIndex]?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        focusedIndex = (idx - 1 + options.length) % options.length;
-        options[focusedIndex]?.focus();
-      } else if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectOption(opt);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        setSelectOpen(false);
-        trigger?.focus();
       }
-    });
-  });
+    };
 
-  document.addEventListener('click', (e) => {
-    if (!selectRoot?.contains(e.target as Node)) {
+    const selectOption = (opt: HTMLLIElement) => {
+      const val = opt.dataset.value || '';
+      if (hiddenInput) hiddenInput.value = val;
+      if (valueEl) valueEl.textContent = val;
+
+      options.forEach((item) => {
+        const isSelected = item === opt;
+        item.classList.toggle('is-selected', isSelected);
+        item.setAttribute('aria-selected', String(isSelected));
+      });
+
       setSelectOpen(false);
+      trigger?.focus();
+    };
+
+    trigger?.addEventListener(
+      'click',
+      () => {
+        const isOpen = selectRoot?.classList.contains('is-open');
+        setSelectOpen(!isOpen);
+      },
+      { signal }
+    );
+
+    trigger?.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setSelectOpen(true);
+        }
+      },
+      { signal }
+    );
+
+    options.forEach((opt, idx) => {
+      opt.addEventListener('click', () => selectOption(opt), { signal });
+      opt.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            focusedIndex = (idx + 1) % options.length;
+            options[focusedIndex]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            focusedIndex = (idx - 1 + options.length) % options.length;
+            options[focusedIndex]?.focus();
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectOption(opt);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            setSelectOpen(false);
+            trigger?.focus();
+          }
+        },
+        { signal }
+      );
+    });
+
+    if (selectRoot) {
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (!selectRoot.contains(e.target as Node)) {
+            setSelectOpen(false);
+          }
+        },
+        { signal }
+      );
     }
-  });
 
-  // Composer form
-  const form = document.querySelector<HTMLFormElement>('[data-composer]');
-  const waBtn = document.querySelector<HTMLButtonElement>('[data-send-wa]');
+    // Composer form
+    const form = document.querySelector<HTMLFormElement>('[data-composer]');
+    const waBtn = document.querySelector<HTMLButtonElement>('[data-send-wa]');
 
-  const buildPayload = () => {
-    if (!form) return { subject: '', body: '' };
-    const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const topic = String(data.get('topic') || '').trim();
-    const message = String(data.get('message') || '').trim();
+    const buildPayload = () => {
+      if (!form) return { subject: '', body: '' };
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const topic = String(data.get('topic') || '').trim();
+      const message = String(data.get('message') || '').trim();
 
-    const subject = name ? `[${topic}] from ${name}` : `[${topic}]`;
-    const body = [name ? `Hi Syam, I'm ${name}.` : 'Hi Syam,', '', message || `I'd like to discuss: ${topic}.`].join('\n');
-    return { subject, body };
-  };
+      const subject = name ? `[${topic}] from ${name}` : `[${topic}]`;
+      const body = [name ? `Hi Syam, I'm ${name}.` : 'Hi Syam,', '', message || `I'd like to discuss: ${topic}.`].join('\n');
+      return { subject, body };
+    };
 
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = form.dataset.email || '';
-    const { subject, body } = buildPayload();
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+    form?.addEventListener(
+      'submit',
+      (e) => {
+        e.preventDefault();
+        const email = form.dataset.email || '';
+        const { subject, body } = buildPayload();
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      },
+      { signal }
+    );
 
-  waBtn?.addEventListener('click', () => {
-    if (!form) return;
-    const waUrl = form.dataset.wa || '';
-    const { subject, body } = buildPayload();
-    const text = `${subject}\n\n${body}`;
-    window.open(`${waUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-  });
+    waBtn?.addEventListener(
+      'click',
+      () => {
+        if (!form) return;
+        const waUrl = form.dataset.wa || '';
+        const { subject, body } = buildPayload();
+        const text = `${subject}\n\n${body}`;
+        window.open(`${waUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      },
+      { signal }
+    );
+  }
+
+  if (document.readyState !== 'loading') {
+    initContactPage();
+  }
+  document.addEventListener('astro:page-load', initContactPage);
 </script>
 
 <style>

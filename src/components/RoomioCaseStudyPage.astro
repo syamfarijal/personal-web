@@ -250,65 +250,94 @@ const jsonLd = [
   import 'vidstack/player/layouts/default';
   import 'vidstack/player/ui';
 
-  // Screenshot lightbox
-  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));
-  const lightbox = document.querySelector<HTMLElement>('[data-lightbox]');
-  const lbImg = document.querySelector<HTMLImageElement>('[data-lb-img]');
-  const lbTitle = document.querySelector<HTMLElement>('[data-lb-title]');
-  const lbDesc = document.querySelector<HTMLElement>('[data-lb-desc]');
-  const closeBtn = document.querySelector<HTMLButtonElement>('[data-lb-close]');
-  const prevBtn = document.querySelector<HTMLButtonElement>('[data-lb-prev]');
-  const nextBtn = document.querySelector<HTMLButtonElement>('[data-lb-next]');
+  let lightboxAbortController: AbortController | null = null;
 
-  let activeIndex = 0;
+  function initLightbox() {
+    lightboxAbortController?.abort();
+    lightboxAbortController = new AbortController();
+    const { signal } = lightboxAbortController;
 
-  const renderSlide = (index: number) => {
-    const item = triggers[index];
-    if (!item || !lbImg || !lbTitle || !lbDesc) return;
-    activeIndex = index;
-    lbImg.src = item.dataset.src || '';
-    lbImg.alt = item.dataset.title || '';
-    lbTitle.textContent = item.dataset.title || '';
-    lbDesc.textContent = item.dataset.desc || '';
-  };
+    // Screenshot lightbox
+    const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));
+    const lightbox = document.querySelector<HTMLElement>('[data-lightbox]');
+    const lbImg = document.querySelector<HTMLImageElement>('[data-lb-img]');
+    const lbTitle = document.querySelector<HTMLElement>('[data-lb-title]');
+    const lbDesc = document.querySelector<HTMLElement>('[data-lb-desc]');
+    const closeBtn = document.querySelector<HTMLButtonElement>('[data-lb-close]');
+    const prevBtn = document.querySelector<HTMLButtonElement>('[data-lb-prev]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-lb-next]');
 
-  const openLightbox = (index: number) => {
-    if (!lightbox) return;
-    renderSlide(index);
-    lightbox.classList.add('is-open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
+    if (!lightbox || triggers.length === 0) return;
 
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.classList.remove('is-open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
+    let activeIndex = 0;
 
-  triggers.forEach((btn, idx) => {
-    btn.addEventListener('click', () => openLightbox(idx));
-  });
+    const renderSlide = (index: number) => {
+      const item = triggers[index];
+      if (!item || !lbImg || !lbTitle || !lbDesc) return;
+      activeIndex = index;
+      lbImg.src = item.dataset.src || '';
+      lbImg.alt = item.dataset.title || '';
+      lbTitle.textContent = item.dataset.title || '';
+      lbDesc.textContent = item.dataset.desc || '';
+    };
 
-  closeBtn?.addEventListener('click', closeLightbox);
-  prevBtn?.addEventListener('click', () => {
-    renderSlide((activeIndex - 1 + triggers.length) % triggers.length);
-  });
-  nextBtn?.addEventListener('click', () => {
-    renderSlide((activeIndex + 1) % triggers.length);
-  });
+    const openLightbox = (index: number) => {
+      renderSlide(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
 
-  lightbox?.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
+    const closeLightbox = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
 
-  window.addEventListener('keydown', (e) => {
-    if (!lightbox?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') renderSlide((activeIndex - 1 + triggers.length) % triggers.length);
-    if (e.key === 'ArrowRight') renderSlide((activeIndex + 1) % triggers.length);
-  });
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx), { signal });
+    });
+
+    closeBtn?.addEventListener('click', closeLightbox, { signal });
+    prevBtn?.addEventListener(
+      'click',
+      () => {
+        renderSlide((activeIndex - 1 + triggers.length) % triggers.length);
+      },
+      { signal }
+    );
+    nextBtn?.addEventListener(
+      'click',
+      () => {
+        renderSlide((activeIndex + 1) % triggers.length);
+      },
+      { signal }
+    );
+
+    lightbox.addEventListener(
+      'click',
+      (e) => {
+        if (e.target === lightbox) closeLightbox();
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderSlide((activeIndex - 1 + triggers.length) % triggers.length);
+        if (e.key === 'ArrowRight') renderSlide((activeIndex + 1) % triggers.length);
+      },
+      { signal }
+    );
+  }
+
+  if (document.readyState !== 'loading') {
+    initLightbox();
+  }
+  document.addEventListener('astro:page-load', initLightbox);
 </script>
 
 <style>

@@ -142,25 +142,35 @@ const jsonLd = [
 </Layout>
 
 <script>
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-work-filter]');
-  const workCards = document.querySelectorAll<HTMLElement>('[data-work-card]');
+  function initWorkFilters() {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-work-filter]');
+    const workCards = document.querySelectorAll<HTMLElement>('[data-work-card]');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.workFilter || 'all';
+    filterBtns.forEach((btn) => {
+      if (btn.dataset.boundWork) return;
+      btn.dataset.boundWork = '1';
 
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.workFilter || 'all';
 
-      workCards.forEach((card) => {
-        const matches = target === 'all' || card.dataset.workCard === target;
-        card.classList.toggle('is-hidden', !matches);
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+
+        workCards.forEach((card) => {
+          const matches = target === 'all' || card.dataset.workCard === target;
+          card.classList.toggle('is-hidden', !matches);
+        });
       });
     });
-  });
+  }
+
+  if (document.readyState !== 'loading') {
+    initWorkFilters();
+  }
+  document.addEventListener('astro:page-load', initWorkFilters);
 </script>
 
 <style>

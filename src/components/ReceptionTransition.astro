@@ -1,0 +1,711 @@
+---
+import type { Locale } from '../data/profile';
+import type { RouteKey } from '../data/seo';
+
+interface Props {
+  locale: Locale;
+  routeKey?: RouteKey;
+}
+
+const { locale, routeKey = 'home' } = Astro.props;
+
+const isId = locale === 'id';
+const isHome = routeKey === 'home';
+
+const initialWing =
+  routeKey === 'work'
+    ? isId
+      ? 'ARSIP · 101'
+      : 'ARCHIVE · 101'
+    : routeKey === 'roomio'
+      ? 'ROOMIO · 101A'
+      : routeKey === 'about'
+        ? 'FOLIO · 102'
+        : routeKey === 'contact'
+          ? 'CONCIERGE · 103'
+          : isId
+            ? 'RESEPSIONIS · 00'
+            : 'RECEPTION · 00';
+
+const initialGreeting = isHome
+  ? isId
+    ? 'Selamat Datang,'
+    : 'Welcome,'
+  : isId
+    ? 'Memasuki'
+    : 'Entering';
+
+const initialTitle =
+  routeKey === 'work'
+    ? isId
+      ? 'Karya Pilihan.'
+      : 'Selected Works.'
+    : routeKey === 'roomio'
+      ? 'Roomio.'
+      : routeKey === 'about'
+        ? isId
+          ? 'Profil & Kisah.'
+          : 'Profile & Story.'
+        : routeKey === 'contact'
+          ? isId
+            ? 'Meja Concierge.'
+            : 'Concierge Desk.'
+          : isId
+            ? 'di Resepsionis.'
+            : 'to Reception.';
+
+const initialFoot = isId
+  ? 'SYAM FARIJAL · RESEPSIONIS'
+  : 'SYAM FARIJAL · RECEPTION';
+---
+
+<div
+  id="reception-curtain"
+  class="rc-root is-open"
+  data-reception-curtain
+  transition:persist="reception-curtain"
+  aria-hidden="true"
+  role="presentation"
+>
+  <!-- Background Left Door with cutout matching EXACT medallion size -->
+  <div class="rc-door rc-door-left">
+    <div class="rc-door-surface rc-door-surface-left"></div>
+  </div>
+
+  <!-- Background Right Door with cutout matching EXACT medallion size -->
+  <div class="rc-door rc-door-right">
+    <div class="rc-door-surface rc-door-surface-right"></div>
+  </div>
+
+  <!-- Top-Layer Foreground Badge Plaque (Covering the cutout 1:1) -->
+  <div class="rc-plaque-layer" data-rc-plaque-layer>
+    <div class="rc-badge-card">
+      <!-- SVG Circular Perimeter Loading Ring (animates 0 to 100% around the circle) -->
+      <svg class="rc-loading-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <!-- Subtle track -->
+        <circle class="rc-loading-track" cx="50" cy="50" r="48.5" fill="none" />
+        <!-- Loading border path -->
+        <circle
+          class="rc-loading-border"
+          data-rc-loading-border
+          cx="50"
+          cy="50"
+          r="48.5"
+          fill="none"
+          pathLength="100"
+        />
+      </svg>
+
+      <div class="rc-badge-rim" aria-hidden="true"></div>
+
+      <div class="rc-bell-stage" aria-hidden="true">
+        <span class="rc-ring rc-ring-1"></span>
+        <span class="rc-ring rc-ring-2"></span>
+        <svg class="rc-bell" viewBox="0 0 64 44" width="46" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="rc-plunger">
+            <line x1="32" y1="7" x2="32" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="27.5" y1="7" x2="36.5" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <path class="rc-shimmer" d="M18 10C20.5 7 23.8 5.5 27 5M46 10C43.5 7 40.2 5.5 37 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M13 33C13 22.5066 21.5066 14 32 14C42.4934 14 51 22.5066 51 33" stroke="currentColor" stroke-width="1.6" />
+          <path d="M19.5 29C20.8 23 25 19 30 18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+          <line x1="8" y1="33.5" x2="56" y2="33.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M11 38H53" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="rc-kicker" data-rc-kicker>{initialWing}</p>
+
+      <div class="rc-headline" data-rc-headline>
+        <span class="rc-greeting" data-rc-greeting>{initialGreeting}</span>
+        <em class="rc-accent" data-rc-accent>{initialTitle}</em>
+      </div>
+
+      <p class="rc-foot" data-rc-foot>{initialFoot}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  type RouteKey = 'home' | 'work' | 'roomio' | 'about' | 'contact';
+  type Locale = 'en' | 'id';
+
+  interface RoutePlaque {
+    kicker: { en: string; id: string };
+    greeting: { en: string; id: string };
+    title: { en: string; id: string };
+    foot: { en: string; id: string };
+  }
+
+  const PLAQUES: Record<RouteKey, RoutePlaque> = {
+    home: {
+      kicker: { en: 'RECEPTION · 00', id: 'RESEPSIONIS · 00' },
+      greeting: { en: 'Welcome back,', id: 'Kembali ke' },
+      title: { en: 'Main Lobby.', id: 'Lobi Utama.' },
+      foot: { en: 'SYAM FARIJAL · GRAND LOBBY', id: 'SYAM FARIJAL · LOBI UTAMA' },
+    },
+    work: {
+      kicker: { en: 'ARCHIVE · 101', id: 'ARSIP · 101' },
+      greeting: { en: 'Presenting', id: 'Menampilkan' },
+      title: { en: 'Selected Works.', id: 'Karya Pilihan.' },
+      foot: { en: 'ESCORTING TO ARCHIVE', id: 'MENGANTAR KE ARSIP' },
+    },
+    roomio: {
+      kicker: { en: 'ROOMIO · 101A', id: 'ROOMIO · 101A' },
+      greeting: { en: 'Opening Folio', id: 'Membuka Folio' },
+      title: { en: 'Roomio.', id: 'Roomio.' },
+      foot: { en: 'PRODUCT ARCHITECTURE', id: 'ARSITEKTUR PRODUK' },
+    },
+    about: {
+      kicker: { en: 'FOLIO · 102', id: 'FOLIO · 102' },
+      greeting: { en: 'The Resident', id: 'Mengenal' },
+      title: { en: 'Profile & Story.', id: 'Profil & Kisah.' },
+      foot: { en: 'ESCORTING TO PROFILE', id: 'MENGANTAR KE PROFIL' },
+    },
+    contact: {
+      kicker: { en: 'CONCIERGE · 103', id: 'CONCIERGE · 103' },
+      greeting: { en: 'At Your Service,', id: 'Siap Membantu,' },
+      title: { en: 'Concierge Desk.', id: 'Meja Concierge.' },
+      foot: { en: 'DIRECT INQUIRIES', id: 'PERTANYAAN LANGSUNG' },
+    },
+  };
+
+  function resolveRoute(pathname: string): { route: RouteKey; locale: Locale } {
+    const clean = pathname.replace(/\/+$/, '') || '/';
+    const isEn = clean === '/en' || clean.startsWith('/en/');
+    const locale: Locale = isEn ? 'en' : 'id';
+    const stripped = isEn ? clean.replace(/^\/en/, '') || '/' : clean;
+
+    if (stripped === '/work/roomio') return { route: 'roomio', locale };
+    if (stripped === '/work') return { route: 'work', locale };
+    if (stripped === '/about') return { route: 'about', locale };
+    if (stripped === '/contact') return { route: 'contact', locale };
+    return { route: 'home', locale };
+  }
+
+  function getTimeGreeting(locale: Locale): string {
+    const hour = new Date().getHours();
+    if (locale === 'id') {
+      if (hour >= 4 && hour < 11) return 'Selamat Pagi,';
+      if (hour >= 11 && hour < 15) return 'Selamat Siang,';
+      if (hour >= 15 && hour < 18) return 'Selamat Sore,';
+      return 'Selamat Malam,';
+    }
+    if (hour >= 4 && hour < 12) return 'Good Morning,';
+    if (hour >= 12 && hour < 18) return 'Good Afternoon,';
+    return 'Good Evening,';
+  }
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+  function updatePlaque(
+    curtain: HTMLElement,
+    route: RouteKey,
+    locale: Locale,
+    isArrival: boolean
+  ) {
+    const kickerEl = curtain.querySelector<HTMLElement>('[data-rc-kicker]');
+    const greetingEl = curtain.querySelector<HTMLElement>('[data-rc-greeting]');
+    const accentEl = curtain.querySelector<HTMLElement>('[data-rc-accent]');
+    const footEl = curtain.querySelector<HTMLElement>('[data-rc-foot]');
+
+    const plaque = PLAQUES[route];
+
+    if (isArrival && route === 'home') {
+      if (kickerEl) kickerEl.textContent = plaque.kicker[locale];
+      if (greetingEl) greetingEl.textContent = getTimeGreeting(locale);
+      if (accentEl) accentEl.textContent = locale === 'id' ? 'Selamat Datang.' : 'Welcome to Reception.';
+      if (footEl)
+        footEl.textContent =
+          locale === 'id' ? 'SYAM FARIJAL · RESEPSIONIS' : 'SYAM FARIJAL · RECEPTION';
+      return;
+    }
+
+    if (kickerEl) kickerEl.textContent = plaque.kicker[locale];
+    if (greetingEl) greetingEl.textContent = plaque.greeting[locale];
+    if (accentEl) accentEl.textContent = plaque.title[locale];
+    if (footEl) footEl.textContent = plaque.foot[locale];
+  }
+
+  function resetBorderLoading(curtain: HTMLElement) {
+    const circle = curtain.querySelector<SVGCircleElement>('[data-rc-loading-border]');
+    if (!circle) return;
+    circle.style.transition = 'none';
+    circle.style.strokeDashoffset = '100';
+    // Force real layout/style flush on SVGElement (offsetWidth does not exist on SVGElement)
+    void circle.getBoundingClientRect();
+  }
+
+  function animateBorderTo(
+    curtain: HTMLElement,
+    targetPercent: number,
+    durationMs: number,
+    easing = 'cubic-bezier(0.4, 0, 0.2, 1)'
+  ) {
+    const circle = curtain.querySelector<SVGCircleElement>('[data-rc-loading-border]');
+    if (!circle) return;
+    // Capture current computed offset so mid-flight retargeting is 100% seamless
+    const currentOffset = window.getComputedStyle(circle).strokeDashoffset;
+    circle.style.transition = 'none';
+    circle.style.strokeDashoffset = currentOffset;
+    void circle.getBoundingClientRect();
+    circle.style.transition = `stroke-dashoffset ${durationMs}ms ${easing}`;
+    circle.style.strokeDashoffset = String(100 - targetPercent);
+  }
+
+  function animateBorderLoading(curtain: HTMLElement, durationMs: number) {
+    resetBorderLoading(curtain);
+    animateBorderTo(curtain, 100, durationMs, 'cubic-bezier(0.4, 0, 0.2, 1)');
+  }
+
+  function triggerBellRing(curtain: HTMLElement) {
+    curtain.classList.remove('is-ringing');
+    void curtain.offsetWidth;
+    curtain.classList.add('is-ringing');
+  }
+
+  function initReceptionCurtain() {
+    const win = window as Window & { __receptionInit?: boolean };
+    if (win.__receptionInit) return;
+    win.__receptionInit = true;
+
+    const curtain = document.querySelector<HTMLElement>('[data-reception-curtain]');
+    if (!curtain) return;
+
+    let openTimer: number | undefined;
+    let hideTimer: number | undefined;
+
+    const clearTimers = () => {
+      if (openTimer !== undefined) {
+        window.clearTimeout(openTimer);
+        openTimer = undefined;
+      }
+      if (hideTimer !== undefined) {
+        window.clearTimeout(hideTimer);
+        hideTimer = undefined;
+      }
+    };
+
+    const openDoorsAndHide = (delayMs: number) => {
+      clearTimers();
+      const triggerOpen = () => {
+        const el = document.querySelector<HTMLElement>('[data-reception-curtain]');
+        if (!el) return;
+        el.classList.remove('is-badge-in', 'is-ringing', 'is-closing');
+        el.classList.add('is-opening');
+
+        hideTimer = window.setTimeout(() => {
+          el.classList.remove('is-open', 'is-closing', 'is-opening');
+          el.classList.add('is-hidden');
+        }, 1050);
+      };
+
+      if (delayMs <= 0) {
+        triggerOpen();
+      } else {
+        openTimer = window.setTimeout(triggerOpen, delayMs);
+      }
+    };
+
+    // 1. Initial Arrival Sequence
+    const { route, locale } = resolveRoute(window.location.pathname);
+
+    if (prefersReducedMotion()) {
+      curtain.classList.remove('is-open', 'is-closing', 'is-opening');
+      curtain.classList.add('is-hidden');
+    } else {
+      updatePlaque(curtain, route, locale, true);
+
+      const isHomeLanding = route === 'home';
+      // Load time: circle draws 0 to 100%, then doors open right as it completes
+      const loadDuration = isHomeLanding ? 1150 : 800;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          curtain.classList.add('is-badge-in');
+          triggerBellRing(curtain);
+          animateBorderLoading(curtain, loadDuration);
+        });
+      });
+
+      // Open immediately when the border closes at 12 o'clock
+      openDoorsAndHide(loadDuration);
+    }
+
+    // 2. Astro ClientRouter Page Transitions
+    let isTransitioning = false;
+
+    document.addEventListener('astro:before-preparation', (event: Event) => {
+      const navEvent = event as Event & {
+        from: URL;
+        to: URL;
+        loader: () => Promise<void>;
+      };
+
+      if (prefersReducedMotion()) return;
+      if (navEvent.from.pathname === navEvent.to.pathname) return;
+
+      const el = document.querySelector<HTMLElement>('[data-reception-curtain]');
+      if (!el) return;
+
+      const target = resolveRoute(navEvent.to.pathname);
+      const originalLoader = navEvent.loader;
+      const closeDelay = 280;
+      const minHoldMs = 360;
+      const finishSweepMs = 200;
+
+      navEvent.loader = async () => {
+        clearTimers();
+        isTransitioning = true;
+        updatePlaque(el, target.route, target.locale, false);
+
+        // Reset: ensure ring starts at 0% (offset 100) with real SVG style flush
+        resetBorderLoading(el);
+
+        el.classList.remove('is-hidden', 'is-open', 'is-closing', 'is-opening', 'is-badge-in', 'is-ringing');
+        el.classList.add('is-parted-start');
+        void el.offsetWidth;
+
+        el.classList.remove('is-parted-start');
+        el.classList.add('is-open', 'is-closing');
+
+        // Start fetching immediately while doors close
+        const fetchPromise = originalLoader();
+
+        await wait(closeDelay);
+        el.classList.add('is-badge-in');
+        triggerBellRing(el);
+
+        // Phase 1: Glide smoothly toward 82% while the page actually loads (never hits 100% early)
+        animateBorderTo(el, 82, 1600, 'cubic-bezier(0.16, 1, 0.3, 1)');
+
+        // Wait until the real page fetch finishes (with a brief minimum beat so fast pages stay graceful)
+        await Promise.all([fetchPromise, wait(minHoldMs)]);
+
+        // Phase 2: Page is ready — zip cleanly from current progress to 100%, then immediately swap & open
+        animateBorderTo(el, 100, finishSweepMs, 'cubic-bezier(0.22, 1, 0.36, 1)');
+        await wait(finishSweepMs);
+      };
+    });
+
+    document.addEventListener('astro:after-swap', () => {
+      if (!isTransitioning) return;
+      isTransitioning = false;
+      // Start parting the doors the exact frame the new DOM is swapped in
+      requestAnimationFrame(() => openDoorsAndHide(0));
+    });
+  }
+
+  initReceptionCurtain();
+</script>
+
+<style is:global>
+  :root {
+    --rc-circle-size: min(480px, 82vw);
+    --rc-circle-radius: calc(var(--rc-circle-size) / 2);
+  }
+
+  .rc-root {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: auto;
+    background: transparent;
+  }
+
+  .rc-root.is-hidden {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  .rc-root.is-opening {
+    pointer-events: none;
+  }
+
+  /* Two Solid Background Doors sliding left & right */
+  .rc-door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.1vw;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+  }
+
+  .rc-door-left {
+    left: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .rc-door-right {
+    right: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Solid Door Surface: Cut out matches the EXACT radius of the badge card */
+  .rc-door-surface {
+    position: absolute;
+    inset: 0;
+    background-color: #0b1a13;
+    background-image:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200, 176, 138, 0.08) 0%, transparent 80%),
+      linear-gradient(180deg, #10261c 0%, #08150f 100%);
+  }
+
+  .rc-door-surface-left {
+    -webkit-mask-image: radial-gradient(circle at 100% 50%, transparent calc(var(--rc-circle-radius) - 0.5px), black var(--rc-circle-radius));
+    mask-image: radial-gradient(circle at 100% 50%, transparent calc(var(--rc-circle-radius) - 0.5px), black var(--rc-circle-radius));
+  }
+
+  .rc-door-surface-right {
+    -webkit-mask-image: radial-gradient(circle at 0% 50%, transparent calc(var(--rc-circle-radius) - 0.5px), black var(--rc-circle-radius));
+    mask-image: radial-gradient(circle at 0% 50%, transparent calc(var(--rc-circle-radius) - 0.5px), black var(--rc-circle-radius));
+  }
+
+  /* TOP LAYER: Foreground Badge/Card that covers the cutout 1:1 */
+  .rc-plaque-layer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+      opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rc-root.is-badge-in .rc-plaque-layer {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .rc-badge-card {
+    position: relative;
+    width: var(--rc-circle-size);
+    height: var(--rc-circle-size);
+    border-radius: 9999px;
+    background: radial-gradient(circle at 50% 38%, #132a1f 0%, #0d1e16 75%, #08150f 100%);
+    box-shadow:
+      0 0 0 1px rgba(200, 176, 138, 0.18),
+      0 20px 48px -10px rgba(0, 0, 0, 0.75),
+      inset 0 0 35px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    color: #f7f4ec;
+  }
+
+  /* SVG Perimeter Loading Ring (Fine architectural hairline) */
+  .rc-loading-svg {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    pointer-events: none;
+    transform: rotate(-90deg); /* Start at 12 o'clock */
+    z-index: 2;
+  }
+
+  .rc-loading-track {
+    stroke: rgba(200, 176, 138, 0.12);
+    stroke-width: 0.8;
+  }
+
+  .rc-loading-border {
+    stroke: #d4bc94;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    filter: drop-shadow(0 0 2px rgba(212, 188, 148, 0.35));
+  }
+
+  .rc-badge-rim {
+    position: absolute;
+    inset: 8px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(200, 176, 138, 0.25);
+    pointer-events: none;
+  }
+
+  /* Parted Start */
+  .rc-root.is-parted-start .rc-door {
+    transition: none !important;
+  }
+  .rc-root.is-parted-start .rc-door-left {
+    transform: translate3d(-102%, 0, 0) !important;
+  }
+  .rc-root.is-parted-start .rc-door-right {
+    transform: translate3d(102%, 0, 0) !important;
+  }
+  .rc-root.is-parted-start .rc-plaque-layer {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  /* Closing Inward */
+  .rc-root.is-closing .rc-door {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Opening Animation (1s: doors slide apart, badge parts/fades, revealing page) */
+  .rc-root.is-opening .rc-door-left {
+    transform: translate3d(-102%, 0, 0);
+  }
+
+  .rc-root.is-opening .rc-door-right {
+    transform: translate3d(102%, 0, 0);
+  }
+
+  .rc-root.is-opening .rc-plaque-layer {
+    opacity: 0;
+    transform: scale(0.94);
+    transition:
+      opacity 300ms ease,
+      transform 380ms ease;
+  }
+
+  /* Bell & Typography inside badge */
+  .rc-bell-stage {
+    position: relative;
+    width: 60px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    color: #dfc9a2;
+  }
+
+  .rc-bell {
+    position: relative;
+    z-index: 1;
+    display: block;
+    filter: drop-shadow(0 4px 12px rgba(200, 176, 138, 0.3));
+  }
+
+  .rc-plunger {
+    transform-origin: 32px 13px;
+  }
+
+  .rc-shimmer {
+    opacity: 0;
+    transform-origin: 32px 14px;
+  }
+
+  .rc-ring {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    border: 1px solid rgba(223, 201, 162, 0.65);
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rc-root.is-ringing .rc-plunger {
+    animation: rc-tap-plunger 620ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  }
+
+  .rc-root.is-ringing .rc-bell {
+    animation: rc-bell-wobble 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  }
+
+  .rc-root.is-ringing .rc-shimmer {
+    animation: rc-shimmer-pulse 900ms ease-out 200ms both;
+  }
+
+  .rc-root.is-ringing .rc-ring-1 {
+    animation: rc-ring-wave 950ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+  }
+
+  .rc-root.is-ringing .rc-ring-2 {
+    animation: rc-ring-wave 950ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+  }
+
+  @keyframes rc-tap-plunger {
+    0% { transform: translateY(0); }
+    30% { transform: translateY(3.2px); }
+    65% { transform: translateY(-0.6px); }
+    100% { transform: translateY(0); }
+  }
+
+  @keyframes rc-bell-wobble {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.04, 0.96); }
+    55% { transform: scale(0.99, 1.02); }
+  }
+
+  @keyframes rc-shimmer-pulse {
+    0% { opacity: 0; transform: scale(0.88); }
+    35% { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 0.75; transform: scale(1); }
+  }
+
+  @keyframes rc-ring-wave {
+    0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.75); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.35); }
+  }
+
+  .rc-kicker {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #dfc9a2;
+  }
+
+  .rc-headline {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #f7f4ec;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.28em;
+    margin-bottom: 1.25rem;
+  }
+
+  .rc-accent {
+    font-style: italic;
+    color: #dfc9a2;
+  }
+
+  .rc-foot {
+    margin: 0;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(247, 244, 236, 0.65);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc-root {
+      display: none !important;
+    }
+  }
+</style>
