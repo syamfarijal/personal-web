@@ -9,7 +9,8 @@ export const GET: APIRoute = () => {
   const urls = ROUTES.flatMap((route) => {
     const enUrl = getAbsoluteUrl(route.en);
     const idUrl = getAbsoluteUrl(route.id);
-    const priority = route.key === 'home' ? '1.0' : route.key === 'roomio' ? '0.9' : '0.8';
+    const priority =
+      route.key === 'home' ? '1.0' : route.key === 'roomio' || route.key === 'moneta' ? '0.9' : '0.8';
 
     const alternates = [
       `    <xhtml:link rel="alternate" hreflang="id" href="${idUrl}" />`,

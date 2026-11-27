@@ -17,10 +17,14 @@ export interface ProjectItem {
   slug: string;
   featured?: boolean;
   hasCaseStudy?: boolean;
+  caseStudyRoute?: 'roomio' | 'moneta';
+  mediaType?: 'desktop' | 'mobile';
+  secondaryImage?: string;
   title: string;
   shortTitle: string;
   category: string;
   filterKey: 'app' | 'operations' | 'design';
+  filterKeys?: ('app' | 'operations' | 'design')[];
   year: string;
   role: string;
   summary: string;
@@ -29,6 +33,33 @@ export interface ProjectItem {
   coverAlt: string;
   highlights: string[];
   tags: string[];
+}
+
+export interface CaseStudyContent {
+  backLabel: string;
+  badge: string;
+  overviewKicker: string;
+  overviewHeading: string;
+  challengeTitle: string;
+  challengeBody: string;
+  solutionTitle: string;
+  solutionBody: string;
+  demoCaption: string;
+  highlightsTitle: string;
+  stackTitle: string;
+  galleryTitle: string;
+  galleryHint: string;
+  meta: {
+    platformLabel: string;
+    platformValue: string;
+    databaseLabel: string;
+    databaseValue: string;
+    roleLabel: string;
+    roleValue: string;
+    domainLabel: string;
+    domainValue: string;
+  };
+  gallery: ProjectScreenshot[];
 }
 
 export interface SkillCategory {
@@ -60,6 +91,7 @@ export interface ProfileContent {
   pages: {
     work: { title: string; description: string };
     roomio: { title: string; description: string };
+    moneta: { title: string; description: string };
     about: { title: string; description: string };
     contact: { title: string; description: string };
   };
@@ -151,32 +183,8 @@ export interface ProfileContent {
     filters: { key: 'app' | 'operations' | 'design'; label: string }[];
     readCaseStudy: string;
     items: ProjectItem[];
-    roomioCaseStudy: {
-      backLabel: string;
-      badge: string;
-      overviewKicker: string;
-      overviewHeading: string;
-      challengeTitle: string;
-      challengeBody: string;
-      solutionTitle: string;
-      solutionBody: string;
-      demoCaption: string;
-      highlightsTitle: string;
-      stackTitle: string;
-      galleryTitle: string;
-      galleryHint: string;
-      meta: {
-        platformLabel: string;
-        platformValue: string;
-        databaseLabel: string;
-        databaseValue: string;
-        roleLabel: string;
-        roleValue: string;
-        domainLabel: string;
-        domainValue: string;
-      };
-      gallery: ProjectScreenshot[];
-    };
+    roomioCaseStudy: CaseStudyContent;
+    monetaCaseStudy: CaseStudyContent;
   };
   education: {
     kicker: string;
@@ -271,12 +279,17 @@ export const profiles: Record<Locale, ProfileContent> = {
       work: {
         title: `Selected Work — ${identity.shortName}`,
         description:
-          'Explore projects by Ahmad Syam Farijal Hammi including Roomio (Tauri v2 + SQLite Hotel Front-Desk System), custom Store POS workflows, and e-commerce design.',
+          'Explore projects by Ahmad Syam Farijal Hammi including Roomio (Tauri v2 + SQLite Hotel Front-Desk System) and Moneta (Expo + SQLite Mobile POS App).',
       },
       roomio: {
         title: `Roomio Case Study — Hotel Front-Desk System | ${identity.shortName}`,
         description:
           'Deep-dive case study of Roomio, a minimalist boutique hotel front-desk desktop application built with Tauri v2, React 19, TypeScript, Tailwind CSS v4, and local SQLite.',
+      },
+      moneta: {
+        title: `Moneta Case Study — Offline-First Mobile POS App | ${identity.shortName}`,
+        description:
+          'Deep-dive case study of Moneta, an offline-first retail Point of Sales mobile application built with Expo SDK 58, React Native, TypeScript, Expo Router, Expo Camera GTIN scanning, and local SQLite.',
       },
       about: {
         title: `About & Experience — ${identity.shortName}`,
@@ -323,8 +336,8 @@ export const profiles: Record<Locale, ProfileContent> = {
     homeSections: {
       bentoKicker: 'At a Glance',
       bentoHeading: 'Order, provenance, and practical craft',
-      spotlightKicker: 'Flagship Case Study',
-      spotlightHeading: 'Roomio — Hotel Front-Desk System',
+      spotlightKicker: 'Flagship Case Studies',
+      spotlightHeading: 'Roomio & Moneta — Practical Systems',
       spotlightCta: 'View Full Case Study & Demo',
       spotlightAllWork: 'All Projects',
       capabilitiesKicker: 'Core Disciplines',
@@ -410,7 +423,6 @@ export const profiles: Record<Locale, ProfileContent> = {
       filters: [
         { key: 'app', label: 'Applications' },
         { key: 'operations', label: 'Operations & POS' },
-        { key: 'design', label: 'Visual Design' },
       ],
       readCaseStudy: 'Read Case Study',
       items: [
@@ -418,6 +430,8 @@ export const profiles: Record<Locale, ProfileContent> = {
           slug: 'roomio',
           featured: true,
           hasCaseStudy: true,
+          caseStudyRoute: 'roomio',
+          mediaType: 'desktop',
           title: 'Roomio — Hotel Front-Desk Management System',
           shortTitle: 'Roomio Front-Desk System',
           category: 'Hospitality Desktop & Web App',
@@ -439,46 +453,32 @@ export const profiles: Record<Locale, ProfileContent> = {
           tags: ['Tauri v2', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'SQLite', 'Desktop App', 'Hospitality'],
         },
         {
-          slug: 'solo-store-pos',
-          hasCaseStudy: false,
-          title: 'Custom Retail POS & Daily Ledger System',
-          shortTitle: 'Retail POS & Ledger',
-          category: 'Internal Operations Tool',
-          filterKey: 'operations',
-          year: '2024–2025',
-          role: 'Solo Store Manager & Developer',
+          slug: 'moneta',
+          featured: true,
+          hasCaseStudy: true,
+          caseStudyRoute: 'moneta',
+          mediaType: 'mobile',
+          secondaryImage: '/images/moneta-pos.jpg',
+          title: 'Moneta — Offline-First Mobile POS & Inventory App',
+          shortTitle: 'Moneta Mobile POS',
+          category: 'Retail Point of Sales Mobile App',
+          filterKey: 'app',
+          filterKeys: ['app', 'operations'],
+          year: '2026',
+          role: 'UI Design & Full-Stack Mobile Development',
           summary:
-            'Purpose-built Point of Sales utility and structured Google Sheets ledger created to manage solo family-store operations—unifying cashier checkout, stock tracking, purchasing, and verifiable daily expense trails.',
-          impact: 'Streamlined solo store operations with clear daily reconciliation and zero missing inventory records.',
-          coverImage: '/images/atelier-still.jpg',
-          coverAlt: 'Structured desk notebook and workspace representing organized store operations and daily ledger',
+            'An offline-first retail Point of Sales mobile application designed for everyday warung and small-store operations, built with Expo SDK 58, React Native, TypeScript, Expo Router, Expo Camera GTIN scanning, and local SQLite (WAL mode).',
+          impact: 'Fast barcode-assisted checkout, live net-profit visibility, and zero-dependency offline SQLite ledger on Android & iOS.',
+          coverImage: '/images/moneta-dashboard.jpg',
+          coverAlt: 'Moneta mobile POS dashboard showing daily revenue, net profit, low-stock alerts, and 7-day sales trend',
           highlights: [
-            'Custom lightweight POS tailored specifically to daily store item catalog and fast cashiering',
-            'Structured Google Sheets transaction logs for purchasing, stock replenishment, and daily profit summaries',
-            'Verifiable receipt tracking and itemized expense provenance for transparent family-business reporting',
+            'Camera-based EAN-13 / GTIN barcode scanner via Expo Camera for instant cashier cart addition and quick SKU lookup or registration',
+            'Fast POS cashier grid with category pills, search, Tunai (cash with change calculator) & QRIS checkout, and structured digital receipts',
+            'Real-time inventory control with per-item profit margin badges, low-stock / out-of-stock filters, and one-tap stock adjustments',
+            'Local SQLite analytics dashboard with 7-day interactive revenue bar chart, top-selling products, and daily grouped transaction history',
+            'Tactile mobile experience featuring a floating tab bar, haptic feedback, Reanimated transitions, and 6 live accent color themes',
           ],
-          tags: ['Point of Sales', 'Web App', 'Google Sheets', 'Inventory', 'Operations'],
-        },
-        {
-          slug: 'ecommerce-brand-visuals',
-          hasCaseStudy: false,
-          title: 'E-Commerce Storefront & Social Visual Systems',
-          shortTitle: 'E-Commerce Visual Systems',
-          category: 'Graphic Design & Client Support',
-          filterKey: 'design',
-          year: '2021–2024',
-          role: 'Freelance Graphic Designer',
-          summary:
-            'Three years of independent design work producing clean promotional graphics, product banners, social media feeds, and short-form video edits alongside responsive e-commerce customer communication.',
-          impact: 'Consistent visual identity across online storefronts paired with attentive, clear client messaging.',
-          coverImage: '/images/hospitality-hero.jpg',
-          coverAlt: 'Warm editorial aesthetic representing clean visual direction and brand layout craft',
-          highlights: [
-            'Promotional banners, social media carousels, and clean storefront product visuals',
-            'Short-form promotional video editing and motion cuts in CapCut',
-            'Organized asset versioning and responsive e-commerce customer chatting',
-          ],
-          tags: ['Photoshop', 'Illustrator', 'Canva', 'CapCut', 'E-Commerce'],
+          tags: ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router', 'SQLite', 'Expo Camera', 'Mobile POS'],
         },
       ],
       roomioCaseStudy: {
@@ -533,6 +533,66 @@ export const profiles: Record<Locale, ProfileContent> = {
             src: '/images/roomio-staff-shifts.png',
             title: 'Staff Rosters & Shift Management',
             desc: 'Live attendance tracking across concierge, front desk, housekeeping, and management.',
+          },
+        ],
+      },
+      monetaCaseStudy: {
+        backLabel: 'Back to Selected Work',
+        badge: 'Native Mobile App (Expo + SQLite)',
+        overviewKicker: 'Case Study',
+        overviewHeading: 'Designing a fast, offline-first mobile cashier for everyday retail stores',
+        challengeTitle: 'The Operational Challenge',
+        challengeBody:
+          'Small retail stores and family-run shops need a Point of Sales tool that works reliably without unstable mobile data, calculates exact daily profit margins, and handles rapid barcode scanning—without bloated subscription dashboards or slow cloud syncs.',
+        solutionTitle: 'The Architectural Approach',
+        solutionBody:
+          'Moneta runs 100% locally on-device using Expo SQLite in WAL mode with transactional stock deduction. Built with React Native 0.88, Expo Router, and Expo Camera, it pairs instant GTIN barcode scanning with a calm, high-contrast interface, haptic feedback, and 6 customizable accent themes.',
+        demoCaption:
+          'Live screen recording of the Moneta mobile POS application running natively on Android (Expo + SQLite).',
+        highlightsTitle: 'Key Workflow Highlights',
+        stackTitle: 'Technologies & Architecture',
+        galleryTitle: 'Mobile Interface & Module Walkthrough',
+        galleryHint: 'Click any screenshot to inspect full-screen',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Android & iOS (Expo SDK 58)',
+          databaseLabel: 'Persistence',
+          databaseValue: 'Local SQLite (WAL Mode)',
+          roleLabel: 'Role',
+          roleValue: 'UI Design & Mobile Engineering',
+          domainLabel: 'Domain',
+          domainValue: 'Retail Point of Sales',
+        },
+        gallery: [
+          {
+            src: '/images/moneta-dashboard.jpg',
+            title: 'Daily Revenue & 7-Day Sales Trend',
+            desc: 'Live turnover, net profit, restock alerts, and interactive 7-day bar chart powered by local SQLite queries.',
+          },
+          {
+            src: '/images/moneta-analytics.jpg',
+            title: 'Top Products & Recent Receipts',
+            desc: 'Best-selling SKU leaderboard ranked by volume alongside quick-access recent transaction logs.',
+          },
+          {
+            src: '/images/moneta-pos.jpg',
+            title: 'POS Cashier & Product Grid',
+            desc: 'Instant search, category pills, live stock indicators, and one-tap cart addition for fast checkout.',
+          },
+          {
+            src: '/images/moneta-inventory.jpg',
+            title: 'Inventory & Profit Margin Control',
+            desc: 'Filter by low-stock or out-of-stock items, inspect unit margin badges, and adjust stock with a single tap.',
+          },
+          {
+            src: '/images/moneta-history.jpg',
+            title: 'Grouped Transaction History',
+            desc: 'Filterable Tunai & QRIS receipts grouped by day with per-transaction net profit and receipt numbers.',
+          },
+          {
+            src: '/images/moneta-scanner.jpg',
+            title: 'GTIN / EAN-13 Barcode Scanner',
+            desc: 'Expo Camera viewfinder with flashlight toggle to scan products directly into the cart or register new SKUs.',
           },
         ],
       },
@@ -754,12 +814,17 @@ export const profiles: Record<Locale, ProfileContent> = {
       work: {
         title: `Karya Pilihan — ${identity.shortName}`,
         description:
-          'Jelajahi proyek Ahmad Syam Farijal Hammi termasuk Roomio (Sistem Front-Desk Hotel Tauri v2 + SQLite), sistem POS toko mandiri, dan desain e-commerce.',
+          'Jelajahi proyek Ahmad Syam Farijal Hammi termasuk Roomio (Sistem Front-Desk Hotel Tauri v2 + SQLite) dan Moneta (Aplikasi Kasir POS Mobile Expo + SQLite).',
       },
       roomio: {
         title: `Studi Kasus Roomio — Sistem Front-Desk Hotel | ${identity.shortName}`,
         description:
           'Studi kasus mendalam Roomio, aplikasi desktop front-desk hotel butik yang dibangun dengan Tauri v2, React 19, TypeScript, Tailwind CSS v4, dan SQLite lokal.',
+      },
+      moneta: {
+        title: `Studi Kasus Moneta — Aplikasi Kasir POS Mobile | ${identity.shortName}`,
+        description:
+          'Studi kasus mendalam Moneta, aplikasi Point of Sales mobile offline-first yang dibangun dengan Expo SDK 58, React Native, TypeScript, Expo Router, pemindai barcode GTIN, dan SQLite lokal.',
       },
       about: {
         title: `Tentang & Pengalaman — ${identity.shortName}`,
@@ -807,7 +872,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       bentoKicker: 'Ringkasan',
       bentoHeading: 'Ketertiban, provenance, dan karya praktis',
       spotlightKicker: 'Studi Kasus Utama',
-      spotlightHeading: 'Roomio — Sistem Front-Desk Hotel',
+      spotlightHeading: 'Roomio & Moneta — Sistem Praktis',
       spotlightCta: 'Lihat Studi Kasus & Demo Lengkap',
       spotlightAllWork: 'Semua Karya',
       capabilitiesKicker: 'Bidang Utama',
@@ -893,7 +958,6 @@ export const profiles: Record<Locale, ProfileContent> = {
       filters: [
         { key: 'app', label: 'Aplikasi' },
         { key: 'operations', label: 'Operasional & POS' },
-        { key: 'design', label: 'Desain Visual' },
       ],
       readCaseStudy: 'Baca Studi Kasus',
       items: [
@@ -901,6 +965,8 @@ export const profiles: Record<Locale, ProfileContent> = {
           slug: 'roomio',
           featured: true,
           hasCaseStudy: true,
+          caseStudyRoute: 'roomio',
+          mediaType: 'desktop',
           title: 'Roomio — Hotel Front-Desk Management System',
           shortTitle: 'Roomio Front-Desk System',
           category: 'Hospitality Desktop & Web App',
@@ -922,46 +988,32 @@ export const profiles: Record<Locale, ProfileContent> = {
           tags: ['Tauri v2', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'SQLite', 'Desktop App', 'Hospitality'],
         },
         {
-          slug: 'solo-store-pos',
-          hasCaseStudy: false,
-          title: 'Sistem POS Retail Mandiri & Buku Kas Harian',
-          shortTitle: 'POS Retail & Buku Kas',
-          category: 'Alat Operasional Internal',
-          filterKey: 'operations',
-          year: '2024–2025',
-          role: 'Pengelola Toko Mandiri & Pengembang',
+          slug: 'moneta',
+          featured: true,
+          hasCaseStudy: true,
+          caseStudyRoute: 'moneta',
+          mediaType: 'mobile',
+          secondaryImage: '/images/moneta-pos.jpg',
+          title: 'Moneta — Aplikasi Kasir POS & Inventaris Mobile',
+          shortTitle: 'Moneta Mobile POS',
+          category: 'Aplikasi Mobile Point of Sales',
+          filterKey: 'app',
+          filterKeys: ['app', 'operations'],
+          year: '2026',
+          role: 'Desain UI & Pengembangan Mobile Full-Stack',
           summary:
-            'Aplikasi Point of Sales khusus dan pencatatan Google Sheets terstruktur untuk mengelola operasional toko keluarga seorang diri—menyatukan kasir, stok barang, pembelian, dan rekam jejak pengeluaran harian.',
-          impact: 'Memperlancar operasional toko mandiri dengan rekonsiliasi harian yang jelas tanpa catatan stok hilang.',
-          coverImage: '/images/atelier-still.jpg',
-          coverAlt: 'Meja kerja dan buku catatan terstruktur yang melambangkan operasional toko dan pencatatan harian',
+            'Aplikasi kasir Point of Sales mobile offline-first untuk operasional warung dan toko retail harian, dibangun dengan Expo SDK 58, React Native, TypeScript, Expo Router, pemindai barcode GTIN via Expo Camera, dan SQLite lokal (mode WAL).',
+          impact: 'Transaksi cepat dengan scan barcode, pantauan laba bersih harian, dan pembukuan SQLite lokal tanpa internet di Android & iOS.',
+          coverImage: '/images/moneta-dashboard.jpg',
+          coverAlt: 'Dasbor aplikasi POS mobile Moneta menampilkan omzet harian, laba, peringatan restok, dan grafik tren 7 hari',
           highlights: [
-            'Aplikasi POS ringan yang disesuaikan khusus dengan katalog produk dan kecepatan kasir harian',
-            'Log transaksi Google Sheets terstruktur untuk pembelian, pengecekan stok, dan ringkasan harian',
-            'Pencatatan struk dan pengeluaran terperinci untuk transparansi laporan usaha keluarga',
+            'Pemindai barcode EAN-13 / GTIN berbasis kamera via Expo Camera untuk input keranjang kasir dan pencarian atau registrasi SKU instan',
+            'Layar kasir POS cepat dengan filter kategori, pencarian, pembayaran Tunai (dengan kalkulator kembalian) & QRIS, serta struk digital terstruktur',
+            'Kontrol inventaris real-time dengan lencana margin laba per produk, filter stok menipis/habis, dan penyesuaian stok satu ketukan',
+            'Dasbor analitik SQLite lokal lengkap dengan grafik omzet 7 hari interaktif, produk terlaris, dan riwayat transaksi terkelompok per hari',
+            'Pengalaman mobile responsif dengan floating tab bar, umpan balik haptik, animasi Reanimated, dan 6 pilihan tema warna aksen',
           ],
-          tags: ['Point of Sales', 'Web App', 'Google Sheets', 'Inventaris', 'Operasional'],
-        },
-        {
-          slug: 'ecommerce-brand-visuals',
-          hasCaseStudy: false,
-          title: 'Sistem Visual E-Commerce & Media Sosial',
-          shortTitle: 'Sistem Visual E-Commerce',
-          category: 'Desain Grafis & Dukungan Klien',
-          filterKey: 'design',
-          year: '2021–2024',
-          role: 'Desainer Grafis Lepas',
-          summary:
-            'Tiga tahun kerja mandiri menghasilkan grafis promosi yang rapi, banner produk, konten media sosial, dan penyuntingan video singkat disertai komunikasi pelanggan e-commerce yang responsif.',
-          impact: 'Identitas visual konsisten di toko daring dipadukan dengan komunikasi klien yang ramah dan jelas.',
-          coverImage: '/images/hospitality-hero.jpg',
-          coverAlt: 'Estetika editorial hangat yang merepresentasikan arahan visual bersih dan tata letak rapi',
-          highlights: [
-            'Banner promosi, carousel media sosial, dan visual produk toko daring yang bersih',
-            'Penyuntingan video promosi singkat menggunakan CapCut',
-            'Pengelolaan versi aset desain yang rapi dan komunikasi pelanggan e-commerce yang responsif',
-          ],
-          tags: ['Photoshop', 'Illustrator', 'Canva', 'CapCut', 'E-Commerce'],
+          tags: ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router', 'SQLite', 'Expo Camera', 'Mobile POS'],
         },
       ],
       roomioCaseStudy: {
@@ -1016,6 +1068,66 @@ export const profiles: Record<Locale, ProfileContent> = {
             src: '/images/roomio-staff-shifts.png',
             title: 'Manajemen Staf & Jadwal Tugas',
             desc: 'Pelacakan kehadiran concierge, front desk, housekeeping, dan manajer.',
+          },
+        ],
+      },
+      monetaCaseStudy: {
+        backLabel: 'Kembali ke Karya Pilihan',
+        badge: 'Aplikasi Mobile Native (Expo + SQLite)',
+        overviewKicker: 'Studi Kasus',
+        overviewHeading: 'Merancang aplikasi kasir mobile offline-first yang cepat untuk operasional toko harian',
+        challengeTitle: 'Tantangan Operasional',
+        challengeBody:
+          'Toko retail skala kecil dan usaha keluarga membutuhkan aplikasi kasir yang tetap andal tanpa koneksi internet stabil, mampu menghitung margin laba harian secara akurat, dan mendukung pemindaian barcode cepat—tanpa biaya langganan cloud yang rumit.',
+        solutionTitle: 'Pendekatan Arsitektur',
+        solutionBody:
+          'Moneta berjalan 100% lokal di perangkat menggunakan Expo SQLite mode WAL dengan pemotongan stok transaksional. Dibangun dengan React Native 0.88, Expo Router, dan Expo Camera, aplikasi ini memadukan pemindaian GTIN instan dengan antarmuka bersih berkontras tinggi, umpan balik haptik, dan 6 tema warna aksen.',
+        demoCaption:
+          'Rekaman layar langsung aplikasi POS mobile Moneta yang berjalan native di Android (Expo + SQLite).',
+        highlightsTitle: 'Sorotan Fitur & Alur Kerja',
+        stackTitle: 'Teknologi & Arsitektur',
+        galleryTitle: 'Tangkapan Layar Antarmuka & Modul',
+        galleryHint: 'Klik tangkapan layar untuk memperbesar',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Android & iOS (Expo SDK 58)',
+          databaseLabel: 'Penyimpanan',
+          databaseValue: 'SQLite Lokal (Mode WAL)',
+          roleLabel: 'Peran',
+          roleValue: 'Desain UI & Rekayasa Mobile',
+          domainLabel: 'Bidang',
+          domainValue: 'Point of Sales Retail',
+        },
+        gallery: [
+          {
+            src: '/images/moneta-dashboard.jpg',
+            title: 'Omzet Harian & Tren Penjualan 7 Hari',
+            desc: 'Ringkasan omzet, laba bersih, peringatan restok, dan grafik batang 7 hari interaktif dari SQLite lokal.',
+          },
+          {
+            src: '/images/moneta-analytics.jpg',
+            title: 'Produk Terlaris & Transaksi Terbaru',
+            desc: 'Peringkat SKU terlaris berdasarkan volume penjualan beserta daftar struk transaksi terakhir.',
+          },
+          {
+            src: '/images/moneta-pos.jpg',
+            title: 'Kasir POS & Katalog Produk',
+            desc: 'Pencarian cepat, filter kategori, indikator stok langsung, dan tombol tambah keranjang satu ketukan.',
+          },
+          {
+            src: '/images/moneta-inventory.jpg',
+            title: 'Kontrol Inventaris & Margin Laba',
+            desc: 'Filter stok menipis atau habis, lencana margin keuntungan per unit, dan penyesuaian stok cepat.',
+          },
+          {
+            src: '/images/moneta-history.jpg',
+            title: 'Riwayat Transaksi Terkelompok',
+            desc: 'Filter struk Tunai & QRIS terkelompok per hari lengkap dengan nomor struk dan laba bersih transaksi.',
+          },
+          {
+            src: '/images/moneta-scanner.jpg',
+            title: 'Pemindai Barcode GTIN / EAN-13',
+            desc: 'Jendela bidik Expo Camera dengan tombol senter untuk memindai produk langsung ke kasir atau mendaftarkan SKU baru.',
           },
         ],
       },

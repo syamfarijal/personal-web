@@ -20,7 +20,7 @@ const navItems: { key: RouteKey; label: string; href: string }[] = [
 ];
 
 const isNavActive = (key: RouteKey) => {
-  if (key === 'work' && (currentRoute === 'work' || currentRoute === 'roomio')) {
+  if (key === 'work' && (currentRoute === 'work' || currentRoute === 'roomio' || currentRoute === 'moneta')) {
     return true;
   }
   return currentRoute === key;

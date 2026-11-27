@@ -59,80 +59,116 @@ const jsonLd = [
     <section class="section">
       <div class="container">
         <div class="projects-stack">
-          {works.items.map((project, index) => (
-            <article
-              class:list={['work-card surface-card', { 'is-featured': project.featured }]}
-              data-work-card={project.filterKey}
-              data-reveal
-              style={`--reveal-delay: ${index * 90}ms`}
-            >
-              <div class="work-media">
-                {project.hasCaseStudy ? (
-                  <a href={getRoutePath('roomio', locale)} class="media-link" aria-label={project.title}>
-                    <img
-                      src={project.coverImage}
-                      alt={project.coverAlt}
-                      width="1200"
-                      height="750"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </a>
-                ) : (
-                  <div class="media-link">
-                    <img
-                      src={project.coverImage}
-                      alt={project.coverAlt}
-                      width="1200"
-                      height="750"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                )}
-              </div>
+          {works.items.map((project, index) => {
+            const caseStudyHref =
+              project.hasCaseStudy && project.caseStudyRoute
+                ? getRoutePath(project.caseStudyRoute, locale)
+                : null;
+            const filterTokens = (project.filterKeys ?? [project.filterKey]).join(' ');
+            const isMobile = project.mediaType === 'mobile';
 
-              <div class="work-body">
-                <div class="work-meta-top">
-                  <span class="work-cat">{project.category}</span>
-                  <span class="work-year">{project.year}</span>
-                </div>
-
-                <h2 class="work-title">
-                  {project.hasCaseStudy ? (
-                    <a href={getRoutePath('roomio', locale)}>{project.title}</a>
-                  ) : (
-                    project.title
-                  )}
-                </h2>
-
-                <p class="work-role">{project.role}</p>
-                <p class="work-summary">{project.summary}</p>
-
-                <ul class="work-highlights">
-                  {project.highlights.slice(0, 3).map((hl) => (
-                    <li>{hl}</li>
-                  ))}
-                </ul>
-
-                <div class="work-footer">
-                  <div class="work-tags">
-                    {project.tags.map((tag) => (
-                      <span class="tag-pill">{tag}</span>
-                    ))}
-                  </div>
-
-                  {project.hasCaseStudy && (
-                    <a href={getRoutePath('roomio', locale)} class="btn-primary work-cta">
-                      <Sparkles size={15} stroke-width={1.7} />
-                      <span>{works.readCaseStudy}</span>
-                      <ArrowUpRight size={16} stroke-width={1.8} />
+            return (
+              <article
+                class:list={['work-card surface-card', { 'is-featured': project.featured }]}
+                data-work-card={filterTokens}
+                data-reveal
+                style={`--reveal-delay: ${index * 90}ms`}
+              >
+                <div class:list={['work-media', { 'is-mobile-media': isMobile }]}>
+                  {caseStudyHref ? (
+                    <a href={caseStudyHref} class="media-link" aria-label={project.title}>
+                      {isMobile ? (
+                        <div class="mobile-stage">
+                          <div class="mobile-phone primary-phone">
+                            <img
+                              src={project.coverImage}
+                              alt={project.coverAlt}
+                              width="540"
+                              height="1200"
+                              loading={index <= 1 ? 'eager' : 'lazy'}
+                              decoding="async"
+                            />
+                          </div>
+                          {project.secondaryImage && (
+                            <div class="mobile-phone secondary-phone" aria-hidden="true">
+                              <img
+                                src={project.secondaryImage}
+                                alt=""
+                                width="540"
+                                height="1200"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <img
+                          src={project.coverImage}
+                          alt={project.coverAlt}
+                          width="1200"
+                          height="750"
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      )}
                     </a>
+                  ) : (
+                    <div class="media-link">
+                      <img
+                        src={project.coverImage}
+                        alt={project.coverAlt}
+                        width="1200"
+                        height="750"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   )}
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div class="work-body">
+                  <div class="work-meta-top">
+                    <span class="work-cat">{project.category}</span>
+                    <span class="work-year">{project.year}</span>
+                  </div>
+
+                  <h2 class="work-title">
+                    {caseStudyHref ? (
+                      <a href={caseStudyHref}>{project.title}</a>
+                    ) : (
+                      project.title
+                    )}
+                  </h2>
+
+                  <p class="work-role">{project.role}</p>
+                  <p class="work-summary">{project.summary}</p>
+
+                  <ul class="work-highlights">
+                    {project.highlights.slice(0, 3).map((hl) => (
+                      <li>{hl}</li>
+                    ))}
+                  </ul>
+
+                  <div class="work-footer">
+                    <div class="work-tags">
+                      {project.tags.map((tag) => (
+                        <span class="tag-pill">{tag}</span>
+                      ))}
+                    </div>
+
+                    {caseStudyHref && (
+                      <a href={caseStudyHref} class="btn-primary work-cta">
+                        <Sparkles size={15} stroke-width={1.7} />
+                        <span>{works.readCaseStudy}</span>
+                        <ArrowUpRight size={16} stroke-width={1.8} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -160,7 +196,8 @@ const jsonLd = [
         });
 
         workCards.forEach((card) => {
-          const matches = target === 'all' || card.dataset.workCard === target;
+          const tokens = (card.dataset.workCard || '').split(/\s+/).filter(Boolean);
+          const matches = target === 'all' || tokens.includes(target);
           card.classList.toggle('is-hidden', !matches);
         });
       });
@@ -228,6 +265,12 @@ const jsonLd = [
     border-right: 1px solid var(--border-subtle);
   }
 
+  .work-media.is-mobile-media {
+    background:
+      radial-gradient(ellipse 70% 65% at 35% 40%, rgba(6, 149, 105, 0.22) 0%, transparent 72%),
+      linear-gradient(145deg, #0d1c15 0%, #152b21 55%, #0c1712 100%);
+  }
+
   .media-link {
     display: block;
     width: 100%;
@@ -235,7 +278,58 @@ const jsonLd = [
     overflow: hidden;
   }
 
-  .media-link img {
+  .mobile-stage {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    padding: 1.75rem 1.5rem 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .mobile-phone {
+    border-radius: 22px 22px 0 0;
+    overflow: hidden;
+    border: 4px solid #1d2b24;
+    border-bottom: none;
+    background-color: #0b0f0d;
+    box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.65);
+    transition: transform var(--transition-slow);
+  }
+
+  .primary-phone {
+    width: 52%;
+    max-width: 210px;
+    aspect-ratio: 9 / 17.5;
+    z-index: 2;
+  }
+
+  .secondary-phone {
+    width: 44%;
+    max-width: 178px;
+    aspect-ratio: 9 / 16;
+    opacity: 0.92;
+  }
+
+  .mobile-phone img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .work-card:hover .primary-phone {
+    transform: translateY(-4px);
+  }
+
+  .work-card:hover .secondary-phone {
+    transform: translateY(-2px);
+  }
+
+  .media-link > img {
     width: 100%;
     height: 100%;
     min-height: 280px;
@@ -243,7 +337,7 @@ const jsonLd = [
     transition: transform var(--transition-slow);
   }
 
-  .work-card:hover .media-link img {
+  .work-card:hover .media-link > img {
     transform: scale(1.03);
   }
 
@@ -352,9 +446,14 @@ const jsonLd = [
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .media-link img {
+    .media-link > img {
       aspect-ratio: 16 / 10;
       min-height: 0;
+    }
+
+    .mobile-stage {
+      min-height: 300px;
+      padding: 1.5rem 1.25rem 0;
     }
   }
 </style>

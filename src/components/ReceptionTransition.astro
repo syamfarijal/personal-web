@@ -19,13 +19,15 @@ const initialWing =
       : 'ARCHIVE · 101'
     : routeKey === 'roomio'
       ? 'ROOMIO · 101A'
-      : routeKey === 'about'
-        ? 'FOLIO · 102'
-        : routeKey === 'contact'
-          ? 'CONCIERGE · 103'
-          : isId
-            ? 'RESEPSIONIS · 00'
-            : 'RECEPTION · 00';
+      : routeKey === 'moneta'
+        ? 'MONETA · 101B'
+        : routeKey === 'about'
+          ? 'FOLIO · 102'
+          : routeKey === 'contact'
+            ? 'CONCIERGE · 103'
+            : isId
+              ? 'RESEPSIONIS · 00'
+              : 'RECEPTION · 00';
 
 const initialGreeting = isHome
   ? isId
@@ -42,17 +44,19 @@ const initialTitle =
       : 'Selected Works.'
     : routeKey === 'roomio'
       ? 'Roomio.'
-      : routeKey === 'about'
-        ? isId
-          ? 'Profil & Kisah.'
-          : 'Profile & Story.'
-        : routeKey === 'contact'
+      : routeKey === 'moneta'
+        ? 'Moneta.'
+        : routeKey === 'about'
           ? isId
-            ? 'Meja Concierge.'
-            : 'Concierge Desk.'
-          : isId
-            ? 'di Resepsionis.'
-            : 'to Reception.';
+            ? 'Profil & Kisah.'
+            : 'Profile & Story.'
+          : routeKey === 'contact'
+            ? isId
+              ? 'Meja Concierge.'
+              : 'Concierge Desk.'
+            : isId
+              ? 'di Resepsionis.'
+              : 'to Reception.';
 
 const initialFoot = isId
   ? 'SYAM FARIJAL · RESEPSIONIS'
@@ -127,7 +131,7 @@ const initialFoot = isId
 </div>
 
 <script>
-  type RouteKey = 'home' | 'work' | 'roomio' | 'about' | 'contact';
+  type RouteKey = 'home' | 'work' | 'roomio' | 'moneta' | 'about' | 'contact';
   type Locale = 'en' | 'id';
 
   interface RoutePlaque {
@@ -156,6 +160,12 @@ const initialFoot = isId
       title: { en: 'Roomio.', id: 'Roomio.' },
       foot: { en: 'PRODUCT ARCHITECTURE', id: 'ARSITEKTUR PRODUK' },
     },
+    moneta: {
+      kicker: { en: 'MONETA · 101B', id: 'MONETA · 101B' },
+      greeting: { en: 'Opening Folio', id: 'Membuka Folio' },
+      title: { en: 'Moneta.', id: 'Moneta.' },
+      foot: { en: 'MOBILE POS ARCHITECTURE', id: 'ARSITEKTUR POS MOBILE' },
+    },
     about: {
       kicker: { en: 'FOLIO · 102', id: 'FOLIO · 102' },
       greeting: { en: 'The Resident', id: 'Mengenal' },
@@ -177,6 +187,7 @@ const initialFoot = isId
     const stripped = isEn ? clean.replace(/^\/en/, '') || '/' : clean;
 
     if (stripped === '/work/roomio') return { route: 'roomio', locale };
+    if (stripped === '/work/moneta') return { route: 'moneta', locale };
     if (stripped === '/work') return { route: 'work', locale };
     if (stripped === '/about') return { route: 'about', locale };
     if (stripped === '/contact') return { route: 'contact', locale };
