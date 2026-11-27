@@ -87,6 +87,25 @@ const { about } = getProfile(locale);
             <span class="jp-target-pill">{about.japanFocus.targetBadge}</span>
           </div>
 
+          {about.japanFocus.currentStatus && (
+            <div class="japan-tracker">
+              <div class="tracker-top">
+                <div class="tracker-badge-row">
+                  <span class="tracker-live-dot" aria-hidden="true"></span>
+                  <span class="tracker-badge">{about.japanFocus.currentStatus.label}</span>
+                </div>
+                <span class="tracker-pct">{about.japanFocus.currentStatus.progress}%</span>
+              </div>
+              <div class="tracker-info">
+                <span class="tracker-book">{about.japanFocus.currentStatus.source}</span>
+                <span class="tracker-status">{about.japanFocus.currentStatus.statusText}</span>
+              </div>
+              <div class="tracker-bar-bg" role="progressbar" aria-valuenow={about.japanFocus.currentStatus.progress} aria-valuemin="0" aria-valuemax="100">
+                <div class="tracker-bar-fill" style={`width: ${Math.max(about.japanFocus.currentStatus.progress, 3)}%`}></div>
+              </div>
+            </div>
+          )}
+
           <ul class="japan-steps">
             {about.japanFocus.items.map((item) => (
               <li class="japan-step">
@@ -339,6 +358,101 @@ const { about } = getProfile(locale);
     padding: 0.28rem 0.72rem;
     border-radius: var(--radius-pill);
     white-space: nowrap;
+  }
+
+  /* Current Active Learning Tracker */
+  .japan-tracker {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .tracker-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .tracker-badge-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .tracker-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background-color: var(--forest);
+    box-shadow: 0 0 0 2px var(--forest-soft);
+    animation: pulseDot 2s infinite ease-in-out;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.9);
+    }
+  }
+
+  .tracker-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  .tracker-pct {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  .tracker-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .tracker-book {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.35;
+  }
+
+  .tracker-status {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+  }
+
+  .tracker-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: var(--forest-soft);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .tracker-bar-fill {
+    height: 100%;
+    background-color: var(--forest);
+    border-radius: var(--radius-pill);
+    transition: width 0.4s ease;
   }
 
   .japan-steps {

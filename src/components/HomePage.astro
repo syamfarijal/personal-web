@@ -131,9 +131,23 @@ const jsonLd = [
               {about.goals[1].jpNote && <span class="jp-note">{about.goals[1].jpNote}</span>}
             </div>
             <p class="bento-body">{about.goals[1].description}</p>
+            {about.japanFocus.currentStatus && (
+              <div class="bento-jp-progress">
+                <div class="bento-jp-row">
+                  <span class="bento-jp-label">
+                    <span class="bento-jp-dot" aria-hidden="true"></span>
+                    {locale === 'ja' ? '学習中' : locale === 'id' ? 'Sedang Dipelajari' : 'Currently Learning'}: Irodori A1
+                  </span>
+                  <span class="bento-jp-pct">{about.japanFocus.currentStatus.progress}%</span>
+                </div>
+                <div class="bento-jp-bar">
+                  <div class="bento-jp-fill" style={`width: ${Math.max(about.japanFocus.currentStatus.progress, 4)}%`}></div>
+                </div>
+              </div>
+            )}
             <div class="jp-footer">
               <Languages size={15} stroke-width={1.7} />
-              <span>Hiragana · Katakana · JLPT N4</span>
+              <span>Hiragana · Katakana · JLPT N4 / JFT-Basic A2</span>
             </div>
           </article>
         </div>
@@ -426,6 +440,63 @@ const jsonLd = [
     font-family: var(--font-jp);
     font-size: 0.85rem;
     color: var(--ink-muted);
+  }
+
+  /* Bento Japan Learning Progress */
+  .bento-jp-progress {
+    margin-top: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .bento-jp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .bento-jp-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .bento-jp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background-color: var(--forest);
+  }
+
+  .bento-jp-pct {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  .bento-jp-bar {
+    width: 100%;
+    height: 4px;
+    background-color: var(--forest-soft);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .bento-jp-fill {
+    height: 100%;
+    background-color: var(--forest);
+    border-radius: var(--radius-pill);
   }
 
   .jp-footer {

@@ -162,6 +162,13 @@ export interface ProfileContent {
       kicker: string;
       title: string;
       targetBadge: string;
+      currentStatus?: {
+        label: string;
+        source: string;
+        progress: number;
+        statusText: string;
+        date: string;
+      };
       items: {
         label: string;
         desc: string;
@@ -294,7 +301,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       about: {
         title: `About & Experience — ${identity.shortName}`,
         description:
-          'Learn about Ahmad Syam Farijal Hammi (Syam): experience across solo store management, freelance web development & graphic design, JLPT N4 Japan readiness, education, and skills.',
+          'Learn about Ahmad Syam Farijal Hammi (Syam): experience across solo store management, freelance web development & graphic design, JLPT N4 / JFT-Basic A2 Japan readiness, education, and skills.',
       },
       contact: {
         title: `Contact — ${identity.shortName}`,
@@ -326,7 +333,7 @@ export const profiles: Record<Locale, ProfileContent> = {
         { value: '3 yrs', label: 'Freelance Graphic Design' },
         { value: '2 yrs', label: 'Freelance Web Development' },
         { value: '6 mos', label: 'Solo Store Management' },
-        { value: 'N4', label: 'JLPT Japanese Target' },
+        { value: 'N4 / A2', label: 'JLPT N4 / JFT-Basic A2 Target' },
       ],
       photoAlt:
         'Calm sunlit boutique hotel interior with warm ivory walls, oak bench, and a forest green botanical accent',
@@ -385,15 +392,22 @@ export const profiles: Record<Locale, ProfileContent> = {
       japanFocus: {
         kicker: 'Japan Readiness & Language Study',
         title: 'Step-by-step preparation for working in Japan',
-        targetBadge: 'Target: JLPT N4',
+        targetBadge: 'Target: JLPT N4 / JFT-Basic A2',
+        currentStatus: {
+          label: 'Currently Learning',
+          source: 'Irodori: Japanese for Life in Japan (Starter A1)',
+          progress: 0,
+          statusText: 'Just started learning today (0%)',
+          date: 'Nov 2026',
+        },
         items: [
           {
-            label: 'Daily Practice',
-            desc: 'Consistent daily study using dedicated language apps to build listening and vocabulary fundamentals.',
+            label: 'Daily Practice & Curriculum',
+            desc: 'Consistent daily study using Irodori A1 materials and language apps to develop practical conversational listening and everyday vocabulary.',
           },
           {
             label: 'Reading & Writing',
-            desc: 'Comfortable with Hiragana and Katakana reading. Solidifying daily sentence structures before progressing to Kanji.',
+            desc: 'Comfortable with Hiragana and Katakana reading. Solidifying daily sentence structures and functional expressions before progressing to Kanji.',
           },
           {
             label: 'Cultural Discipline',
@@ -829,7 +843,7 @@ export const profiles: Record<Locale, ProfileContent> = {
       about: {
         title: `Tentang & Pengalaman — ${identity.shortName}`,
         description:
-          'Kenali Ahmad Syam Farijal Hammi (Syam): pengalaman mengelola toko mandiri, web development & desain grafis lepas, persiapan JLPT N4 Jepang, pendidikan, dan keahlian.',
+          'Kenali Ahmad Syam Farijal Hammi (Syam): pengalaman mengelola toko mandiri, web development & desain grafis lepas, persiapan JLPT N4 / JFT-Basic A2 Jepang, pendidikan, dan keahlian.',
       },
       contact: {
         title: `Kontak — ${identity.shortName}`,
@@ -861,7 +875,7 @@ export const profiles: Record<Locale, ProfileContent> = {
         { value: '3 thn', label: 'Desain Grafis Lepas' },
         { value: '2 thn', label: 'Pengembangan Web Lepas' },
         { value: '6 bln', label: 'Pengelola Toko Mandiri' },
-        { value: 'N4', label: 'Target JLPT Jepang' },
+        { value: 'N4 / A2', label: 'Target JLPT N4 / JFT-Basic A2' },
       ],
       photoAlt:
         'Interior lobi hotel butik bernuansa gading hangat dengan bangku kayu ek, vas keramik hijau tua, dan cahaya pagi yang tenang',
@@ -920,15 +934,22 @@ export const profiles: Record<Locale, ProfileContent> = {
       japanFocus: {
         kicker: 'Kesiapan & Pembelajaran Bahasa Jepang',
         title: 'Langkah bertahap menuju impian bekerja di Jepang',
-        targetBadge: 'Target: JLPT N4',
+        targetBadge: 'Target: JLPT N4 / JFT-Basic A2',
+        currentStatus: {
+          label: 'Sedang Dipelajari',
+          source: 'Irodori: Bahasa Jepang untuk Kehidupan di Jepang (Starter A1)',
+          progress: 0,
+          statusText: 'Baru mulai belajar di Irodori A1 hari ini (0%)',
+          date: 'Nov 2026',
+        },
         items: [
           {
-            label: 'Latihan Harian',
-            desc: 'Belajar rutin setiap hari menggunakan aplikasi khusus bahasa untuk memperkuat kosakata dan pemahaman mendengar.',
+            label: 'Latihan Harian & Kurikulum',
+            desc: 'Belajar rutin setiap hari menggunakan materi Irodori A1 dan aplikasi bahasa untuk memperkuat percakapan praktis dan kosakata harian.',
           },
           {
             label: 'Membaca & Menulis',
-            desc: 'Sudah menguasai pembacaan Hiragana dan Katakana. Saat ini memperkuat pemahaman pola kalimat sebelum lanjut ke Kanji.',
+            desc: 'Sudah menguasai pembacaan Hiragana dan Katakana. Saat ini memperkuat pemahaman pola kalimat dan ekspresi praktis sebelum lanjut ke Kanji.',
           },
           {
             label: 'Kedisiplinan & Etika',
