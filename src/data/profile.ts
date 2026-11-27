@@ -17,7 +17,9 @@ export interface ProjectItem {
   slug: string;
   featured?: boolean;
   hasCaseStudy?: boolean;
-  caseStudyRoute?: 'roomio' | 'moneta';
+  caseStudyRoute?: 'roomio' | 'moneta' | 'expense-tracker';
+  externalUrl?: string;
+  externalLabel?: string;
   mediaType?: 'desktop' | 'mobile';
   secondaryImage?: string;
   title: string;
@@ -92,6 +94,7 @@ export interface ProfileContent {
     work: { title: string; description: string };
     roomio: { title: string; description: string };
     moneta: { title: string; description: string };
+    expenseTracker: { title: string; description: string };
     about: { title: string; description: string };
     contact: { title: string; description: string };
   };
@@ -192,6 +195,7 @@ export interface ProfileContent {
     items: ProjectItem[];
     roomioCaseStudy: CaseStudyContent;
     monetaCaseStudy: CaseStudyContent;
+    expenseTrackerCaseStudy: CaseStudyContent;
   };
   education: {
     kicker: string;
@@ -297,6 +301,11 @@ export const profiles: Record<Locale, ProfileContent> = {
         title: `Moneta Case Study — Offline-First Mobile POS App | ${identity.shortName}`,
         description:
           'Deep-dive case study of Moneta, an offline-first retail Point of Sales mobile application built with Expo SDK 58, React Native, TypeScript, Expo Router, Expo Camera GTIN scanning, and local SQLite.',
+      },
+      expenseTracker: {
+        title: `Daily Expense Tracker — Google Sheets Template | ${identity.shortName}`,
+        description:
+          'Explore the minimalist dual-currency daily expense tracker template crafted in Google Sheets by Ahmad Syam Farijal Hammi. Built with category rollups, live budget burn-rate indicators, and audit-ready receipt reconciliation.',
       },
       about: {
         title: `About & Experience — ${identity.shortName}`,
@@ -494,6 +503,34 @@ export const profiles: Record<Locale, ProfileContent> = {
           ],
           tags: ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router', 'SQLite', 'Expo Camera', 'Mobile POS'],
         },
+        {
+          slug: 'expense-tracker',
+          featured: true,
+          hasCaseStudy: true,
+          caseStudyRoute: 'expense-tracker',
+          externalUrl: 'https://docs.google.com/spreadsheets/d/1wMoOPFRGkk-XgVknXUC5ANwDRZaRiyTy7wHNZyKyCvQ/copy',
+          externalLabel: 'Make a Copy (Google Sheets)',
+          mediaType: 'desktop',
+          title: 'Daily Expense Tracker — Dual-Currency Template',
+          shortTitle: 'Daily Expense Tracker',
+          category: 'Spreadsheet System & Financial Architecture',
+          filterKey: 'operations',
+          filterKeys: ['operations'],
+          year: '2026',
+          role: 'Spreadsheet UX Design & Financial Modeling',
+          summary:
+            'A minimalist, calm dual-currency daily expense tracker crafted in Google Sheets (USD & IDR editions). Built with category aggregation, live budget burn-rate indicators, automated spending breakdown charts, and audit-ready receipt reconciliation.',
+          impact: 'Zero-clutter daily expense tracking with instant Google Sheets duplication, retaining formulas, pill tags, and visual formatting.',
+          coverImage: '/images/expense-tracker-en.png',
+          coverAlt: 'Daily Expense Tracker spreadsheet dashboard showing monthly budget, remaining budget, and category spending breakdown',
+          highlights: [
+            'Dual-tab currency architecture: dedicated sheets for USD ($) and Indonesian Rupiah (Rp) with localized data formatting',
+            'Live budget intelligence: real-time cards for Total Spent, Monthly Budget, Remaining Budget, and Daily Average Spend',
+            'Automatic category roll-ups: dynamic formula aggregation showing spending totals, transaction counts, and percentage share',
+            'Integrated audit trail: reimbursable expense checklists, receipt verification tags, and zero formula degradation on direct copy',
+          ],
+          tags: ['Google Sheets', 'Spreadsheet Architecture', 'Budgeting & P&L', 'Data Sanitization', 'Operations'],
+        },
       ],
       roomioCaseStudy: {
         backLabel: 'Back to Selected Work',
@@ -607,6 +644,46 @@ export const profiles: Record<Locale, ProfileContent> = {
             src: '/images/moneta-scanner.jpg',
             title: 'GTIN / EAN-13 Barcode Scanner',
             desc: 'Expo Camera viewfinder with flashlight toggle to scan products directly into the cart or register new SKUs.',
+          },
+        ],
+      },
+      expenseTrackerCaseStudy: {
+        backLabel: 'Back to Selected Work',
+        badge: 'Spreadsheet Template (Google Sheets)',
+        overviewKicker: 'Financial Template Showcase',
+        overviewHeading: 'Designing a calm, tactile personal expense ledger with zero formula clutter',
+        challengeTitle: 'The Spreadsheet Problem',
+        challengeBody:
+          'Most personal budgeting spreadsheets fail because they are overly intricate, visually chaotic with neon alerts, or break immediately when customized. Users need a clean, dependable tool where logging a transaction takes five seconds, budget headroom is visible at a glance, and formatting stays crisp across any screen.',
+        solutionTitle: 'The Architecture & UX Approach',
+        solutionBody:
+          'This template applies tactile UI principles to Google Sheets. Using custom pill chips for dropdown validation, structured formula roll-ups for category totals, and a dedicated provenance checkbox for reimbursable items, it balances functional rigor with an uncluttered, distraction-free aesthetic.',
+        demoCaption:
+          'Full-screen preview of the Daily Expense Tracker Google Sheets template (available in USD and IDR editions).',
+        highlightsTitle: 'Key Architecture & Spreadsheet Features',
+        stackTitle: 'Spreadsheet Stack & Mechanics',
+        galleryTitle: 'Template Sheets & Module Showcase',
+        galleryHint: 'Click any screenshot to inspect full-screen without cropping',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Google Sheets & Excel',
+          databaseLabel: 'Formula Engine',
+          databaseValue: 'Dynamic Array Rollups',
+          roleLabel: 'Role',
+          roleValue: 'UX & Financial Modeling',
+          domainLabel: 'Domain',
+          domainValue: 'Expense & Budgeting',
+        },
+        gallery: [
+          {
+            src: '/images/expense-tracker-en.png',
+            title: 'Daily Expenses — USD ($) Edition',
+            desc: 'Clean dashboard with KPI cards for total spend, monthly target, remaining balance, daily average, and category bar chart.',
+          },
+          {
+            src: '/images/expense-tracker-id.png',
+            title: 'Pengeluaran Harian — IDR (Rp) Edition',
+            desc: 'Localized Indonesian Rupiah edition with category pill chips, reimbursement checkboxes, and instant budget headroom calculation.',
           },
         ],
       },
@@ -840,6 +917,11 @@ export const profiles: Record<Locale, ProfileContent> = {
         description:
           'Studi kasus mendalam Moneta, aplikasi Point of Sales mobile offline-first yang dibangun dengan Expo SDK 58, React Native, TypeScript, Expo Router, pemindai barcode GTIN, dan SQLite lokal.',
       },
+      expenseTracker: {
+        title: `Pelacak Pengeluaran Harian — Template Google Sheets | ${identity.shortName}`,
+        description:
+          'Eksplorasi template pelacak pengeluaran harian dua mata uang minimalis rancangan Ahmad Syam Farijal Hammi di Google Sheets. Dilengkapi ringkasan kategori otomatis, indikator sisa anggaran, dan verifikasi nota.',
+      },
       about: {
         title: `Tentang & Pengalaman — ${identity.shortName}`,
         description:
@@ -1036,6 +1118,34 @@ export const profiles: Record<Locale, ProfileContent> = {
           ],
           tags: ['Expo SDK 58', 'React Native', 'TypeScript', 'Expo Router', 'SQLite', 'Expo Camera', 'Mobile POS'],
         },
+        {
+          slug: 'expense-tracker',
+          featured: true,
+          hasCaseStudy: true,
+          caseStudyRoute: 'expense-tracker',
+          externalUrl: 'https://docs.google.com/spreadsheets/d/1wMoOPFRGkk-XgVknXUC5ANwDRZaRiyTy7wHNZyKyCvQ/copy',
+          externalLabel: 'Salin Template (Google Sheets)',
+          mediaType: 'desktop',
+          title: 'Pelacak Pengeluaran Harian — Template Dua Mata Uang',
+          shortTitle: 'Pelacak Pengeluaran Harian',
+          category: 'Sistem Spreadsheet & Arsitektur Keuangan',
+          filterKey: 'operations',
+          filterKeys: ['operations'],
+          year: '2026',
+          role: 'Desain UX Spreadsheet & Pemodelan Finansial',
+          summary:
+            'Template pelacak pengeluaran harian minimalis dan tenang di Google Sheets (tersedia edisi Rupiah Rp dan USD $). Dilengkapi agregasi kategori otomatis, indikator sisa anggaran real-time, grafik komposisi pengeluaran, serta audit jejak pengeluaran.',
+          impact: 'Pencatatan pengeluaran harian rapi dan bebas repot dengan fitur duplikasi instan Google Sheets tanpa merusak formula, font, atau format visual.',
+          coverImage: '/images/expense-tracker-id.png',
+          coverAlt: 'Dasbor pelacak pengeluaran harian Google Sheets menampilkan anggaran bulanan, sisa anggaran, dan grafik pengeluaran per kategori',
+          highlights: [
+            'Arsitektur tab ganda: lembar khusus Rupiah (Rp) dan Dolar AS ($) dengan format data lokal yang rapi',
+            'Indikator anggaran real-time: kartu ringkasan Total Pengeluaran, Target Anggaran, Sisa Anggaran, dan Rata-rata Harian',
+            'Agregasi kategori otomatis: formula dinamis untuk menghitung total belanja, jumlah transaksi, dan persentase per pos pengeluaran',
+            'Jejak audit terintegrasi: checklist pengeluaran dapat diklaim, label verifikasi struk/nota, dan tata letak tetap utuh saat disalin',
+          ],
+          tags: ['Google Sheets', 'Spreadsheet Architecture', 'Budgeting & P&L', 'Data Sanitization', 'Operasional Toko'],
+        },
       ],
       roomioCaseStudy: {
         backLabel: 'Kembali ke Karya Pilihan',
@@ -1149,6 +1259,46 @@ export const profiles: Record<Locale, ProfileContent> = {
             src: '/images/moneta-scanner.jpg',
             title: 'Pemindai Barcode GTIN / EAN-13',
             desc: 'Jendela bidik Expo Camera dengan tombol senter untuk memindai produk langsung ke kasir atau mendaftarkan SKU baru.',
+          },
+        ],
+      },
+      expenseTrackerCaseStudy: {
+        backLabel: 'Kembali ke Karya Pilihan',
+        badge: 'Template Spreadsheet (Google Sheets)',
+        overviewKicker: 'Showcase Template Finansial',
+        overviewHeading: 'Merancang pelacak pengeluaran yang tenang dan taktil dengan formula rapi tanpa kekacauan visual',
+        challengeTitle: 'Tantangan Spreadsheet Pengeluaran',
+        challengeBody:
+          'Banyak template anggaran pribadi gagal digunakan jangka panjang karena terlalu rumit, penuh warna neon yang mengganggu, atau langsung rusak formulanya saat diedit. Pengguna membutuhkan alat yang tenang dan andal: mencatat transaksi hanya butuh 5 detik, sisa anggaran terlihat jelas sekilas, dan tata letak tetap rapi di layar apa pun.',
+        solutionTitle: 'Pendekatan Arsitektur & Desain UX',
+        solutionBody:
+          'Template ini menerapkan prinsip antarmuka taktil ke dalam Google Sheets. Memanfaatkan pill chips khusus untuk validasi dropdown, formula roll-up dinamis untuk total per kategori, serta checkbox verifikasi untuk pengeluaran yang dapat diklaim (reimburse), template ini menyeimbangkan ketelitian akuntansi dengan estetika yang bersih.',
+        demoCaption:
+          'Tampilan layar penuh template Pelacak Pengeluaran Harian di Google Sheets (tersedia edisi Rupiah dan USD).',
+        highlightsTitle: 'Sorotan Arsitektur & Fitur Spreadsheet',
+        stackTitle: 'Teknologi & Mekanisme Spreadsheet',
+        galleryTitle: 'Tangkapan Layar & Pratinjau Lembar Kerja',
+        galleryHint: 'Klik tangkapan layar untuk melihat ukuran penuh tanpa terpotong',
+        meta: {
+          platformLabel: 'Platform',
+          platformValue: 'Google Sheets & Excel',
+          databaseLabel: 'Mesin Formula',
+          databaseValue: 'Dynamic Array Rollups',
+          roleLabel: 'Peran',
+          roleValue: 'Desain UX & Pemodelan Finansial',
+          domainLabel: 'Bidang',
+          domainValue: 'Anggaran & Pelacak Pengeluaran',
+        },
+        gallery: [
+          {
+            src: '/images/expense-tracker-id.png',
+            title: 'Pengeluaran Harian — Edisi Rupiah (Rp)',
+            desc: 'Dasbor bersih dengan kartu KPI total pengeluaran, target bulanan, sisa anggaran, rata-rata harian, serta grafik batang pengeluaran per kategori.',
+          },
+          {
+            src: '/images/expense-tracker-en.png',
+            title: 'Daily Expenses — Edisi USD ($)',
+            desc: 'Edisi mata uang Dolar AS dengan pill chip kategori, checkbox reimburse, dan kalkulasi otomatis kapasitas anggaran.',
           },
         ],
       },

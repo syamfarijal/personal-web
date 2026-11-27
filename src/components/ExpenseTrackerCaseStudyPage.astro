@@ -1,0 +1,988 @@
+---
+import {
+  ArrowLeft,
+  FileSpreadsheet,
+  Layers,
+  Image as ImageIcon,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Copy,
+  CheckCircle2,
+  Sparkles,
+} from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import { getProfile, identity, type Locale } from '../data/profile';
+import { buildBreadcrumbSchema, getAbsoluteUrl, getRoutePath } from '../data/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getProfile(locale);
+const project = content.works.items.find((item) => item.slug === 'expense-tracker') || content.works.items[2];
+const cs = content.works.expenseTrackerCaseStudy;
+
+const jsonLd = [
+  buildBreadcrumbSchema([
+    { name: content.nav.home, path: getRoutePath('home', locale) },
+    { name: content.nav.work, path: getRoutePath('work', locale) },
+    { name: project.shortTitle, path: getRoutePath('expense-tracker', locale) },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.summary,
+    image: getAbsoluteUrl(project.coverImage),
+    url: getAbsoluteUrl(getRoutePath('expense-tracker', locale)),
+    author: {
+      '@type': 'Person',
+      name: identity.fullName,
+    },
+  },
+];
+---
+
+<Layout
+  locale={locale}
+  routeKey="expense-tracker"
+  title={content.pages.expenseTracker.title}
+  description={content.pages.expenseTracker.description}
+  ogImage={project.coverImage}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <Navbar locale={locale} currentRoute="expense-tracker" />
+
+  <main id="main-content">
+    <!-- Case Study Hero Header -->
+    <section class="page-hero">
+      <div class="container">
+        <a href={getRoutePath('work', locale)} class="back-link" data-reveal>
+          <ArrowLeft size={15} stroke-width={1.75} />
+          <span>{cs.backLabel}</span>
+        </a>
+
+        <div class="cs-badge-row" data-reveal style="--reveal-delay: 50ms">
+          <span class="section-kicker">{cs.overviewKicker}</span>
+          <span class="desktop-badge">
+            <FileSpreadsheet size={14} stroke-width={1.7} />
+            <span>{cs.badge}</span>
+          </span>
+        </div>
+
+        <h1 class="page-hero-title cs-title" data-reveal style="--reveal-delay: 100ms">
+          {project.title}
+        </h1>
+        <p class="page-hero-lead" data-reveal style="--reveal-delay: 150ms">
+          {project.summary}
+        </p>
+
+        <!-- Template Action CTA Strip -->
+        <div class="template-cta-banner" data-reveal style="--reveal-delay: 180ms">
+          <div class="cta-banner-content">
+            <div class="cta-banner-badge">
+              <Sparkles size={14} stroke-width={1.8} />
+              <span>{locale === 'id' ? 'Tersedia Gratis' : 'Free Google Sheets Template'}</span>
+            </div>
+            <h3 class="cta-banner-title">
+              {locale === 'id' ? 'Gunakan & Salin Template ke Akun Google Anda' : 'Make a Copy to Your Google Drive'}
+            </h3>
+            <p class="cta-banner-desc">
+              {locale === 'id'
+                ? 'Gunakan opsi "Make a Copy" untuk menduplikasi template secara instan. Format warna, formula roll-up, dan pill dropdown tetap 100% utuh tanpa perlu instalasi tambahan.'
+                : 'Copying the template retains all pristine styling, dropdown validation pill chips, and formulas. No software installation needed.'}
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a
+              href="https://docs.google.com/spreadsheets/d/1wMoOPFRGkk-XgVknXUC5ANwDRZaRiyTy7wHNZyKyCvQ/copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary banner-btn"
+            >
+              <Copy size={16} stroke-width={1.8} />
+              <span>{locale === 'id' ? 'Salin Template (Make a Copy)' : 'Make a Copy (Google Sheets)'}</span>
+              <ExternalLink size={15} stroke-width={1.8} />
+            </a>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1wMoOPFRGkk-XgVknXUC5ANwDRZaRiyTy7wHNZyKyCvQ/edit?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary banner-btn"
+            >
+              <FileSpreadsheet size={16} stroke-width={1.8} />
+              <span>{locale === 'id' ? 'Pratinjau Langsung (Preview)' : 'Preview in Google Sheets'}</span>
+              <ExternalLink size={14} stroke-width={1.8} />
+            </a>
+          </div>
+        </div>
+
+        <dl class="cs-meta-strip" data-reveal style="--reveal-delay: 220ms">
+          <div class="cs-meta-item">
+            <dt>{cs.meta.platformLabel}</dt>
+            <dd>{cs.meta.platformValue}</dd>
+          </div>
+          <div class="cs-meta-item">
+            <dt>{cs.meta.databaseLabel}</dt>
+            <dd>{cs.meta.databaseValue}</dd>
+          </div>
+          <div class="cs-meta-item">
+            <dt>{cs.meta.roleLabel}</dt>
+            <dd>{cs.meta.roleValue}</dd>
+          </div>
+          <div class="cs-meta-item">
+            <dt>{cs.meta.domainLabel}</dt>
+            <dd>{cs.meta.domainValue}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Full-Width Uncropped Showcase Preview Frame -->
+    <section class="section">
+      <div class="container">
+        <div class="sheet-showcase" data-reveal>
+          <div class="sheet-window-frame">
+            <div class="sheet-window-bar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="control-dot dot-red"></span>
+                <span class="control-dot dot-amber"></span>
+                <span class="control-dot dot-green"></span>
+              </div>
+              <span class="window-title">
+                {locale === 'id'
+                  ? 'Expense Tracker Template — Pratinjau Lembar Kerja Penuh (Google Sheets)'
+                  : 'Expense Tracker Template — Full Uncropped Worksheet View (Google Sheets)'}
+              </span>
+            </div>
+
+            <div class="sheet-image-container">
+              <img
+                src={project.coverImage}
+                alt={project.coverAlt}
+                class="sheet-primary-preview"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <p class="sheet-caption">{cs.demoCaption}</p>
+        </div>
+
+        <!-- Narrative: Challenge & Approach -->
+        <div class="narrative-grid" data-reveal style="--reveal-delay: 80ms">
+          <article class="narrative-card surface-card">
+            <h2 class="narrative-title">{cs.challengeTitle}</h2>
+            <p class="narrative-body">{cs.challengeBody}</p>
+          </article>
+
+          <article class="narrative-card surface-card narrative-accent">
+            <h2 class="narrative-title">{cs.solutionTitle}</h2>
+            <p class="narrative-body">{cs.solutionBody}</p>
+          </article>
+        </div>
+
+        <!-- Highlights & Mechanics -->
+        <div class="details-grid" data-reveal style="--reveal-delay: 120ms">
+          <div class="highlights-box">
+            <h2 class="box-kicker">
+              <Layers size={15} stroke-width={1.7} />
+              <span>{cs.highlightsTitle}</span>
+            </h2>
+            <ul class="project-highlights">
+              {project.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="tags-box surface-card">
+            <h2 class="box-kicker">{cs.stackTitle}</h2>
+            <div class="project-tags">
+              {project.tags.map((tag) => (
+                <span class="tag-pill">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshot Gallery with Uncropped Modal Lightbox -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="gallery-head" data-reveal>
+          <div>
+            <p class="section-kicker">
+              <ImageIcon size={14} stroke-width={1.7} />
+              <span>{cs.galleryTitle}</span>
+            </p>
+            <h2 class="section-heading">{cs.overviewHeading}</h2>
+          </div>
+          <p class="gallery-hint">{cs.galleryHint}</p>
+        </div>
+
+        <div class="gallery-grid">
+          {cs.gallery.map((item, idx) => (
+            <button
+              type="button"
+              class="gallery-card surface-card"
+              data-lightbox-trigger={idx}
+              data-src={item.src}
+              data-title={item.title}
+              data-desc={item.desc}
+              data-reveal
+              style={`--reveal-delay: ${idx * 70}ms`}
+            >
+              <div class="gallery-frame">
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="zoom-badge" aria-hidden="true">
+                  <Maximize2 size={14} stroke-width={1.8} />
+                </span>
+              </div>
+              <div class="gallery-meta">
+                <span class="gallery-item-title">{item.title}</span>
+                <span class="gallery-item-desc">{item.desc}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="bottom-banner surface-card" data-reveal>
+          <div class="bottom-banner-left">
+            <span class="section-kicker">{locale === 'id' ? 'Dapatkan Akses Langsung' : 'Instant Template Copy'}</span>
+            <h2 class="bottom-banner-title">
+              {locale === 'id' ? 'Siap merapikan pencatatan keuangan harian Anda?' : 'Ready for a calmer, orderly expense ledger?'}
+            </h2>
+            <p class="bottom-banner-lead">
+              {locale === 'id'
+                ? 'Klik tombol di samping untuk langsung menyalin template ke Google Drive Anda secara instan dan gratis.'
+                : 'Click to make your personal copy on Google Sheets. Free, no subscription, zero clutter.'}
+            </p>
+          </div>
+          <div class="bottom-banner-right">
+            <a
+              href="https://docs.google.com/spreadsheets/d/1wMoOPFRGkk-XgVknXUC5ANwDRZaRiyTy7wHNZyKyCvQ/copy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary banner-primary-btn"
+            >
+              <Copy size={16} stroke-width={1.8} />
+              <span>{locale === 'id' ? 'Salin Template (Google Sheets)' : 'Make a Copy (Google Sheets)'}</span>
+              <ExternalLink size={15} stroke-width={1.8} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer locale={locale} />
+
+  <!-- Full-Screen Uncropped Lightbox Dialog Modal -->
+  <dialog id="cs-lightbox" class="lightbox-modal" aria-label="Screenshot lightbox">
+    <div class="lightbox-inner">
+      <div class="lightbox-topbar">
+        <div class="lightbox-info">
+          <p id="lightbox-title" class="lightbox-title"></p>
+          <p id="lightbox-desc" class="lightbox-desc"></p>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close dialog">
+          <X size={20} stroke-width={1.8} />
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+          <ChevronLeft size={24} stroke-width={1.8} />
+        </button>
+
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+          <ChevronRight size={24} stroke-width={1.8} />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  function initLightbox() {
+    const dialog = document.getElementById('cs-lightbox') as HTMLDialogElement | null;
+    const triggers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const titleEl = document.getElementById('lightbox-title');
+    const descEl = document.getElementById('lightbox-desc');
+
+    if (!dialog || !triggers.length || !imgEl) return;
+
+    const items = Array.from(triggers).map((btn) => ({
+      src: btn.dataset.src || '',
+      title: btn.dataset.title || '',
+      desc: btn.dataset.desc || '',
+    }));
+
+    let currentIndex = 0;
+
+    function showItem(idx: number) {
+      currentIndex = (idx + items.length) % items.length;
+      const item = items[currentIndex];
+      if (!item) return;
+
+      imgEl!.src = item.src;
+      imgEl!.alt = item.title;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        showItem(idx);
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      dialog?.close();
+      document.body.style.overflow = '';
+    }
+
+    closeBtn?.addEventListener('click', closeLightbox);
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeLightbox();
+    });
+
+    prevBtn?.addEventListener('click', () => showItem(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => showItem(currentIndex + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (!dialog.open) return;
+      if (e.key === 'ArrowLeft') showItem(currentIndex - 1);
+      if (e.key === 'ArrowRight') showItem(currentIndex + 1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+
+  initLightbox();
+  document.addEventListener('astro:page-load', initLightbox);
+</script>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color 0.18s ease;
+  }
+
+  .back-link:hover {
+    color: var(--color-ink);
+  }
+
+  .cs-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+  }
+
+  .desktop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.65rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+
+  .cs-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
+  }
+
+  /* Template CTA Banner */
+  .template-cta-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 1.75rem 0 2rem;
+    padding: 1.5rem 1.75rem;
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.08) 0%, rgba(15, 118, 110, 0.02) 100%);
+    border: 1px solid rgba(15, 118, 110, 0.25);
+    border-radius: var(--radius-lg);
+  }
+
+  @media (max-width: 860px) {
+    .template-cta-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+  }
+
+  .cta-banner-content {
+    max-width: 640px;
+  }
+
+  .cta-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0f766e;
+    margin-bottom: 0.45rem;
+  }
+
+  .cta-banner-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.015em;
+  }
+
+  .cta-banner-desc {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+  }
+
+  .cta-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.7rem 1.15rem;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-ink-muted);
+  }
+
+  .cs-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cs-meta-item dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    color: var(--color-ink-subtle);
+    margin-bottom: 0.25rem;
+  }
+
+  .cs-meta-item dd {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  /* Sheet Showcase Frame */
+  .sheet-showcase {
+    margin-bottom: 3.5rem;
+  }
+
+  .sheet-window-frame {
+    background: #0f172a;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.22);
+    border: 1px solid var(--color-border);
+  }
+
+  .sheet-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: #1e293b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .window-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .control-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #ef4444; }
+  .dot-amber { background: #f59e0b; }
+  .dot-green { background: #10b981; }
+
+  .window-title {
+    font-size: 0.76rem;
+    font-family: var(--font-mono, monospace);
+    color: #94a3b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sheet-image-container {
+    width: 100%;
+    background: #f8fafc;
+    overflow: hidden;
+  }
+
+  .sheet-primary-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .sheet-caption {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    text-align: center;
+    margin-top: 0.85rem;
+  }
+
+  /* Narrative Grid */
+  .narrative-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .narrative-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .narrative-card {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .narrative-accent {
+    border-left: 3px solid #0f766e;
+  }
+
+  .narrative-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+  }
+
+  .narrative-body {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+  }
+
+  /* Highlights & Tags */
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .highlights-box, .tags-box {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .highlights-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .box-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .project-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .project-highlights li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  .project-highlights li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: #0f766e;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag-pill {
+    padding: 0.35rem 0.75rem;
+    background: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+
+  /* Gallery Grid */
+  .gallery-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .gallery-hint {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 520px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .gallery-card {
+    text-align: left;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
+  }
+
+  .gallery-frame {
+    position: relative;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gallery-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .zoom-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .gallery-card:hover .zoom-badge {
+    opacity: 1;
+  }
+
+  .gallery-meta {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .gallery-item-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .gallery-item-desc {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    line-height: 1.5;
+  }
+
+  /* Bottom Banner */
+  .bottom-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 860px) {
+    .bottom-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.75rem;
+    }
+  }
+
+  .bottom-banner-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin: 0.35rem 0 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .bottom-banner-lead {
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .banner-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Lightbox Modal */
+  .lightbox-modal {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+    outline: none;
+  }
+
+  .lightbox-modal::backdrop {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    max-width: 1400px;
+    width: 92vw;
+  }
+
+  .lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: #1e293b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lightbox-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 0.15rem;
+  }
+
+  .lightbox-desc {
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+
+  .lightbox-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color 0.18s ease;
+  }
+
+  .lightbox-close:hover {
+    color: #fff;
+  }
+
+  .lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #090d16;
+    max-height: 80vh;
+  }
+
+  .lightbox-img-wrap {
+    width: 100%;
+    max-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    z-index: 10;
+  }
+
+  .lightbox-nav:hover {
+    background: rgba(15, 118, 110, 0.9);
+  }
+
+  .lightbox-prev {
+    left: 1.25rem;
+  }
+
+  .lightbox-next {
+    right: 1.25rem;
+  }
+</style>

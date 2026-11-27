@@ -113,6 +113,23 @@ const jsonLd = [
                         />
                       )}
                     </a>
+                  ) : project.externalUrl ? (
+                    <a
+                      href={project.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="media-link"
+                      aria-label={project.title}
+                    >
+                      <img
+                        src={project.coverImage}
+                        alt={project.coverAlt}
+                        width="1200"
+                        height="750"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    </a>
                   ) : (
                     <div class="media-link">
                       <img
@@ -145,7 +162,7 @@ const jsonLd = [
                   <p class="work-summary">{project.summary}</p>
 
                   <ul class="work-highlights">
-                    {project.highlights.slice(0, 3).map((hl) => (
+                    {project.highlights.slice(0, 4).map((hl) => (
                       <li>{hl}</li>
                     ))}
                   </ul>

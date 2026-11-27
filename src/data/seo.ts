@@ -7,6 +7,7 @@ export const ROUTES = [
   { key: 'work', en: '/en/work/', id: '/work/' },
   { key: 'roomio', en: '/en/work/roomio/', id: '/work/roomio/' },
   { key: 'moneta', en: '/en/work/moneta/', id: '/work/moneta/' },
+  { key: 'expense-tracker', en: '/en/work/expense-tracker/', id: '/work/expense-tracker/' },
   { key: 'about', en: '/en/about/', id: '/about/' },
   { key: 'contact', en: '/en/contact/', id: '/contact/' },
 ] as const;
