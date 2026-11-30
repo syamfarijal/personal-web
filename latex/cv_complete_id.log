@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.26)  26 NOV 2026 23:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.26)  30 NOV 2026 14:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**C:/Users/Syam/Projects/personal-web/latex/cv_complete_id.tex
-(C:/Users/Syam/Projects/personal-web/latex/cv_complete_id.tex
+**./cv_complete_id.tex
+(cv_complete_id.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Users\Syam\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -57,7 +57,7 @@ Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 ex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count283
-) (C:\Users\Syam\Projects\personal-web\latex\cv_complete_id.aux)
+) (cv_complete_id.aux)
 \openout1 = `cv_complete_id.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 54.
@@ -117,20 +117,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 154--155
 
  []
 
-[2] (C:\Users\Syam\Projects\personal-web\latex\cv_complete_id.aux)
+[2] (cv_complete_id.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 1534 strings out of 467871
- 24205 string characters out of 5418859
+ 1532 strings out of 467871
+ 23911 string characters out of 5418859
  445733 words of memory out of 5000000
  30454 multiletter control sequences out of 15000+600000
  631253 words of font info for 51 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 38i,5n,62p,561b,153s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 38i,5n,62p,521b,153s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Syam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1
 000.pk> <C:\Users\Syam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 tcrm0900.pk> <C:\Users\Syam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dp
@@ -142,8 +142,7 @@ s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Syam/AppData/Local/
 Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Syam/AppData
 /Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/Syam/A
 ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on C:\Users\Syam\Projects\personal-web\latex\cv_complete_id.pdf 
-(2 pages, 134784 bytes).
+Output written on cv_complete_id.pdf (2 pages, 135527 bytes).
 PDF statistics:
  61 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.26)  26 NOV 2026 21:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.26)  30 NOV 2026 14:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**C:/Users/Syam/Projects/personal-web/latex/resume_id.tex
-(C:/Users/Syam/Projects/personal-web/latex/resume_id.tex
+**./resume_id.tex
+(resume_id.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Users\Syam\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
@@ -57,7 +57,7 @@ Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 ex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count283
-) (C:\Users\Syam\Projects\personal-web\latex\resume_id.aux)
+) (resume_id.aux)
 \openout1 = `resume_id.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 55.
@@ -112,20 +112,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 138--140
 [1
 
 {C:/Users/Syam/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
-(C:\Users\Syam\Projects\personal-web\latex\resume_id.aux)
+(resume_id.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 1526 strings out of 467871
- 24014 string characters out of 5418859
+ 1524 strings out of 467871
+ 23720 string characters out of 5418859
  448733 words of memory out of 5000000
  30448 multiletter control sequences out of 15000+600000
  630562 words of font info for 49 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 38i,5n,62p,536b,176s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 38i,5n,62p,496b,176s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Syam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0
 900.pk> <C:\Users\Syam\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
 tcbx1200.pk><C:/Users/Syam/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
@@ -133,8 +133,7 @@ fonts/cm/cmbx12.pfb><C:/Users/Syam/AppData/Local/Programs/MiKTeX/fonts/type1/pu
 blic/amsfonts/cm/cmbx9.pfb><C:/Users/Syam/AppData/Local/Programs/MiKTeX/fonts/t
 ype1/public/amsfonts/cm/cmr9.pfb><C:/Users/Syam/AppData/Local/Programs/MiKTeX/f
 onts/type1/public/amsfonts/cm/cmti9.pfb>
-Output written on C:\Users\Syam\Projects\personal-web\latex\resume_id.pdf (1 pa
-ge, 85233 bytes).
+Output written on resume_id.pdf (1 page, 85522 bytes).
 PDF statistics:
  38 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
