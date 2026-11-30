@@ -1,4 +1,4 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage{xcolor}
 \usepackage{url}
@@ -10,17 +10,17 @@
 \definecolor{muted}{RGB}{90, 95, 105}
 \definecolor{rulecolor}{RGB}{190, 205, 218}
 
-% Page dimensions using native TeX registers (2-page detailed CV)
+% Page dimensions using native TeX registers (calibrated for 2-page detailed CV)
 \setlength{\paperwidth}{210mm}
 \setlength{\paperheight}{297mm}
-\setlength{\textwidth}{175mm}
-\setlength{\textheight}{245mm}
-\setlength{\oddsidemargin}{-7mm}
-\setlength{\evensidemargin}{-7mm}
-\setlength{\topmargin}{-12mm}
+\setlength{\textwidth}{176mm}
+\setlength{\textheight}{254mm}
+\setlength{\oddsidemargin}{-8mm}
+\setlength{\evensidemargin}{-8mm}
+\setlength{\topmargin}{-14mm}
 \setlength{\headheight}{0mm}
 \setlength{\headsep}{0mm}
-\setlength{\footskip}{10mm}
+\setlength{\footskip}{8mm}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
@@ -33,21 +33,21 @@
 
 % Section formatting
 \newcommand{\cvsection}[1]{%
-    \vspace{11pt}%
-    {\large\bfseries\color{primary}\uppercase{#1}}\\[-3pt]%
-    {\color{rulecolor}\rule{\textwidth}{1pt}}\\[5pt]%
+    \vspace{8pt}%
+    {\large\bfseries\color{primary}\uppercase{#1}}\\[-3.5pt]%
+    {\color{rulecolor}\rule{\textwidth}{0.9pt}}\\[3.5pt]%
 }
 
 % List environment
 \newenvironment{cvitems}{%
     \begin{list}{\textbullet}{%
-        \setlength{\topsep}{2pt}%
+        \setlength{\topsep}{1.5pt}%
         \setlength{\partopsep}{0pt}%
-        \setlength{\itemsep}{2pt}%
+        \setlength{\itemsep}{1.2pt}%
         \setlength{\parsep}{0pt}%
-        \setlength{\leftmargin}{14pt}%
+        \setlength{\leftmargin}{13pt}%
         \setlength{\labelwidth}{8pt}%
-        \setlength{\labelsep}{6pt}%
+        \setlength{\labelsep}{5pt}%
     }%
 }{\end{list}}
 
@@ -128,11 +128,12 @@ Multidisciplinary professional combining rigorous operational discipline, full-s
 
 \vspace{7pt}
 \noindent
-\textbf{Custom Retail POS \& Operations Ledger} \hfill \textit{2024 – 2025} \\
-\textit{Stack: Web Technologies, Google Sheets, Operational Workflow Modeling}
+\textbf{Moneta — Offline-First Mobile POS \& Inventory App} \hfill \textit{2025 – 2026} \\
+\textit{Architecture: Expo SDK 58, React Native, TypeScript, Expo Camera, SQLite (WAL)}
 \begin{cvitems}
-    \item Developed a bespoke cashiering and stock monitoring utility for sole-proprietor retail environments.
-    \item Integrated structured Google Sheets spreadsheets for tracking daily margins, category revenues, and verifiable expense receipts.
+    \item Developed a native mobile POS and retail management system designed for solo and small retail operations with 100\% offline local persistence.
+    \item Integrated fast camera-based barcode scanning (EAN-13 / GTIN) for instant cart checkout, product lookup, and direct SKU onboarding.
+    \item Implemented transactional inventory stock deductions, multi-method cashier settlement (Cash and QRIS), and automated gross/net profit tracking.
 \end{cvitems}
 
 % CORE CAPABILITIES
